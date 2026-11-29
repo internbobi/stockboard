@@ -427,7 +427,7 @@ function drawVNChart(canvasId) {
   items.forEach((it, i) => {
     const x = X(i);
     ctx.strokeStyle = it.color;
-    ctx.lineWidth = 1.5;
+    ctx.lineWidth = 1; // bar mỏng (Đạt 29/11): để thấy rõ vạch ngang giá đóng cửa
     ctx.beginPath();
     ctx.moveTo(x, Y(it.high));
     ctx.lineTo(x, Y(it.low));
@@ -1254,7 +1254,7 @@ function drawStockChart() {
     bars.forEach((b, i) => {
       const x = X(p.cv, i);
       p.ctx.strokeStyle = b.color;
-      p.ctx.lineWidth = 1.5;
+      p.ctx.lineWidth = 1; // bar mỏng (Đạt 29/11): để thấy rõ vạch ngang giá đóng cửa
       p.ctx.beginPath();
       p.ctx.moveTo(x, Y(b.high));
       p.ctx.lineTo(x, Y(b.low));
