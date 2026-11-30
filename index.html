@@ -1586,11 +1586,16 @@ function selectStock(sym) {
 function selectDefaultStock() {
   // Show the top-ranked symbol by default once both the Setup 1 list and
   // the OHLC data are loaded. Never overrides a symbol the user clicked.
+  // If the top symbol has no chart data yet (a DKKL entrant whose history
+  // has not been fetched), fall back to the next ranked symbol that does —
+  // Block 3 must never stay empty just because rank 1 is new (Đạt 30/11:
+  // LLM hạng 1 chưa có đồ thị nên Block 3 trống).
   if (selectedStock) return;
   if (!stockOHLC || !setupData || !setupData.items || !setupData.items.length) return;
-  const top = setupData.items.filter(it => it.group)
-    .sort((a, b) => a.rank - b.rank)[0];
-  if (top && stockOHLC[top.symbol]) selectStock(top.symbol);
+  const ranked = setupData.items.filter(it => it.group)
+    .sort((a, b) => a.rank - b.rank);
+  const top = ranked.find(it => stockOHLC[it.symbol]);
+  if (top) selectStock(top.symbol);
 }
 function loadStockData() {
   fetch('stock_ohlc.json?t=' + Date.now()).then(r => {
