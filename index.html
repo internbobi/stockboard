@@ -695,14 +695,13 @@ function drawVN30Volume() {
   drawIndexVolume(vn30Data, 'vn30volchart', 'vn30volinfo');
 }
 // ---- VN30 tab, Layer 1: VN30 daily price chart (Dat, 2026-12-06) ----
-// Bar colors by the TMA phase (Dat's AFL, 2026-12-06):
-//   color = IIf(V1T OR V2T OR V3Tbatdau OR V3Txacnhan, colorBrightGreen,
-//           IIf(V1G OR V2G OR V3Gbatdau OR V3Gxacnhan, colorRed, colorWhite))
+// Bar colors come precomputed per bar (it.price_color) from the data
+// file — the coloring rule itself lives in the data pipeline, not here.
 // No MA lines on this chart (he has not asked for any). Same OHLC bar
 // shape, same 1-year time axis, same month labels and timeframe slicing
-// as the VNINDEX chart; only the latest-close chip (white bg, black
-// text) on the right axis. The per-bar `color` (same AFL ROC rule as
-// VNINDEX) is stored in vn30.json for the VOLUME layer, not used here.
+// as the VNINDEX chart; only the latest-close chip on the right axis.
+// The per-bar `color` (same AFL ROC rule as VNINDEX) is stored in
+// vn30.json for the VOLUME layer, not used here.
 let vn30Data = null;
 function drawVN30Chart() {
   if (!vn30Data) return;
@@ -768,11 +767,8 @@ function drawVN30Chart() {
       prevLx = lx; prevW = w;
     }
   }
-  // Price bars colored by the TMA phase (Dat 2026-12-06, his AFL):
-  // V1T/V2T/V3T (incl. xacnhan, a subset of batdau) -> bright green,
-  // V1G/V2G/V3G -> red, no phase (exact equality) -> white. Stored in
-  // it.price_color (vn30.json); fallback white if an old cached file
-  // has no price_color yet. Same bar shape as VNINDEX.
+  // Price bars colored per bar (it.price_color, precomputed in the data
+  // file). Same bar shape as VNINDEX.
   const bw = Math.max(1, plotW / (n + PAD_BARS) * 0.6);
   items.forEach((it, i) => {
     const x = X(i);
@@ -1278,7 +1274,8 @@ loadTMA();
 let stockOHLC = null;   // stock_ohlc.json: {symbol: {dates, opens, highs, lows, closes, volumes}}
 let scoreHistory = null; // score_history.json: {symbol: {dates, score, group}}
 let scoreLongHistory = null; // score_long_history.json: same structure
-let sintstrHistory = null; // sintstr_history.json: {symbol: {dates, value}} (Noi cong Layer 3)
+let sintstrHistory = null; // sintstr_history.json: {symbol: {dates, value, dot, arrow}} (Noi cong Layer 3)
+let momentumHistory = null; // momentum_history.json: {symbol: {dates, rsi, green, vol_ma20}} (Momentum + volume MA)
 // Block 3 active tab (Dat 2026-11-21): 'sucmanh' (default), 'thanphap',
 // 'sinhkhi', 'noicong. All tabs show the selected symbol's data.
 let activeStockTab = 'sucmanh';
@@ -1298,54 +1295,30 @@ function stockBarColor(close, prev) {
   if (close > prev) return (close / prev - 1) >= 0.05 ? '#FF00FF' : '#00FF22';
   return (prev / close - 1) >= 0.05 ? '#00FFFF' : '#C40000';
 }
-function computeRSI(closes, period) {
-  // Wilder's RSI: first value = simple avg gain/loss over `period`,
-  // then smoothed (prev*13 + current)/14. Returns array same length as
-  // closes, with null for the first `period` bars (no RSI yet).
-  const n = closes.length;
-  const rsi = new Array(n).fill(null);
-  if (n <= period) return rsi;
-  let gain = 0, loss = 0;
-  for (let i = 1; i <= period; i++) {
-    const ch = closes[i] - closes[i - 1];
-    if (ch > 0) gain += ch; else loss -= ch;
-  }
-  let avgG = gain / period, avgL = loss / period;
-  rsi[period] = avgL === 0 ? 100 : (avgG === 0 ? 0 : 100 - 100 / (1 + avgG / avgL));
-  for (let i = period + 1; i < n; i++) {
-    const ch = closes[i] - closes[i - 1];
-    const g = ch > 0 ? ch : 0, l = ch < 0 ? -ch : 0;
-    avgG = (avgG * (period - 1) + g) / period;
-    avgL = (avgL * (period - 1) + l) / period;
-    rsi[i] = avgL === 0 ? 100 : (avgG === 0 ? 0 : 100 - 100 / (1 + avgG / avgL));
-  }
-  return rsi;
-}
-function computeMA(values, period) {
-  // Simple moving average over the FULL history (null until warmed up).
-  const out = new Array(values.length).fill(null);
-  let sum = 0;
-  for (let i = 0; i < values.length; i++) {
-    const v = values[i] || 0;
-    sum += v;
-    if (i >= period) sum -= (values[i - period] || 0);
-    if (i >= period - 1) out[i] = sum / period;
-  }
-  return out;
-}
 function stockDisplayBars(h) {
-  // Last tfBars(b3Timeframe) bars. RSI and the volume MA(20) are computed
-  // over the FULL history first, so the displayed values are properly
-  // warmed up.
+  // Last tfBars(b3Timeframe) bars. RSI, its green flag and the volume
+  // MA come precomputed per day from momentum_history.json (the values
+  // are computed in the data pipeline; the page only reads them), so
+  // the displayed values are properly warmed up over the full history.
   const n = h.dates.length;
   const start = Math.max(0, n - tfBars(b3Timeframe));
-  const rsi = computeRSI(h.closes, 14);
-  const ma20vol = computeMA(h.volumes, 20);
+  const m = momentumHistory ? momentumHistory[selectedStock] : null;
+  const byDate = {};
+  if (m && m.dates) {
+    m.dates.forEach((dt, k) => {
+      byDate[dt] = { rsi: m.rsi[k],
+                     green: m.green ? m.green[k] : null,
+                     ma20vol: m.vol_ma20[k] };
+    });
+  }
   const bars = [];
   for (let i = start; i < n; i++) {
+    const d = byDate[h.dates[i]] || {};
     bars.push({ date: h.dates[i], open: h.opens[i], high: h.highs[i],
                 low: h.lows[i], close: h.closes[i], volume: h.volumes[i],
-                rsi: rsi[i], ma20vol: ma20vol[i],
+                rsi: d.rsi != null ? d.rsi : null,
+                green: d.green != null ? d.green : null,
+                ma20vol: d.ma20vol != null ? d.ma20vol : null,
                 color: stockBarColor(h.closes[i], i > 0 ? h.closes[i - 1] : null) });
   }
   return bars;
@@ -1608,9 +1581,8 @@ function drawStockChart() {
   if (r) {
     const plotW = r.cssW - L - R, plotH = r.cssH - T - B;
     const Y = val => T + (1 - val / 100) * plotH;
-    // Reference lines (Dat 2026-11-21, corrected: green pair is 40/80):
-    // red dashed at 20 and 60, green dashed at 40 and 80, grey dashed
-    // at 30 and 70. All thin dashed, same dash as before.
+    // Reference lines (thin dashed). Levels and colors are display
+    // constants for this chart.
     r.ctx.lineWidth = 1;
     r.ctx.setLineDash([4, 4]);
     [['#FF0000', 20], ['#FF0000', 60], ['#00FF22', 40], ['#00FF22', 80], ['#444', 30], ['#444', 70]].forEach(([col, lv]) => {
@@ -1628,17 +1600,15 @@ function drawStockChart() {
       r.ctx.fillText(String(lv), r.cssW - R + 6, Y(lv));
     });
     monthLabels(r.ctx, r.cv, plotH);
-    // RSI line: white, but green while RSI > 67 (Dat 2026-11-21). Each
-    // segment takes the color of its end point, so the green stretch runs
-    // from the first session above 67 until the session where RSI crosses
-    // back below 67. Round caps keep the joints smooth.
+    // Momentum line: white, but green on the days flagged green in the
+    // data file. Each segment takes the color of its end point.
     r.ctx.lineWidth = 1.5;
     r.ctx.lineCap = 'round';
     let prev = null;
     bars.forEach((b, i) => {
       if (b.rsi == null) { prev = null; return; }
       if (prev) {
-        r.ctx.strokeStyle = b.rsi > 67 ? '#00FF22' : '#FFFFFF';
+        r.ctx.strokeStyle = b.green === '1' ? '#00FF22' : '#FFFFFF';
         r.ctx.beginPath();
         r.ctx.moveTo(X(r.cv, prev.i), Y(prev.rsi));
         r.ctx.lineTo(X(r.cv, i), Y(b.rsi));
@@ -1736,14 +1706,9 @@ function drawStockChart() {
   // The symbol's daily RS value (precomputed on the VM into
   // sintstr_history.json — the page holds values only, no formula).
   // Line: WHITE thin line (Đạt 2026-12-06) — only the dots on the line
-  // change color by value; the line itself never turns red/green.
-  // Dots: <= 0 cyan, 0-9.5 pink, 9.5-16.5 green, 16.5-22 yellow,
-  // 22-50 bright green, >= 50 magenta. Green (#00FF22) and yellow
-  // (#FFCC00) are the S-Score (Suc manh Layer 4) colors (Đạt 2026-12-06).
-  // (radius 1.2) colored by value: <= 0 cyan, 0-9.5 pink, 9.5-16.5
-  // green, 16.5-22 light orange, 22-50 bright green, >= 50 magenta.
-  // Yellow up arrow below the point when the value jumped >= 5 from
-  // yesterday AND is > 9.5. Same 1-year time axis as Layers 1-2.
+  // change color; the line itself never turns red/green. Dot colors and
+  // yellow up-arrows come precomputed per day from the data file.
+  // Same 1-year time axis as Layers 1-2.
   // Returns the latest value (for the info line above the chart).
   function drawSintStrLayer(canvasId, hist) {
     const c = setupCanvas(canvasId);
@@ -1752,15 +1717,19 @@ function drawStockChart() {
     if (!e || !e.dates || !e.dates.length) return null;
     const plotW = c.cssW - L - R, plotH = c.cssH - T - B;
     const byDate = {};
-    e.dates.forEach((dt, k) => { byDate[dt] = e.value[k]; });
+    e.dates.forEach((dt, k) => {
+      byDate[dt] = { v: e.value[k],
+                     dot: e.dot ? e.dot[k] : null,
+                     arrow: e.arrow ? e.arrow[k] : null };
+    });
     const pts = [];
     let mn = 0, mx = 0; // always include 0 (the red zero line)
     bars.forEach((b, i) => {
-      const v = byDate[b.date];
-      if (v == null) return;
-      pts.push({ i, v });
-      mn = Math.min(mn, v);
-      mx = Math.max(mx, v);
+      const d = byDate[b.date];
+      if (d == null || d.v == null) return;
+      pts.push({ i, v: d.v, dot: d.dot, arrow: d.arrow });
+      mn = Math.min(mn, d.v);
+      mx = Math.max(mx, d.v);
     });
     if (!pts.length) return null;
     if (mx - mn < 1) { mx += 1; mn -= 1; }
@@ -1795,39 +1764,29 @@ function drawStockChart() {
       else c.ctx.lineTo(X(c.cv, pt.i), Y(pt.v));
     });
     c.ctx.stroke();
-    // Dots (radius 1.2) colored by value threshold. Green and yellow
-    // use the S-Score (Suc manh Layer 4) colors (Dat 2026-12-06) —
-    // the old medium green / light orange were hard to see.
+    // Dots (radius 1.2). The color code comes precomputed per day from
+    // the data file (dot); the page only maps the code to a color.
+    // Fallback white if an old cached file has no dot yet.
+    const DOT_COLORS = { C: '#00FFFF', P: '#FF8080', G: '#00FF22',
+                         Y: '#FFCC00', M: '#FF00FF' };
     pts.forEach(pt => {
-      const v = pt.v;
-      let col;
-      if (v <= 0) col = '#00FFFF';
-      else if (v < 9.5) col = '#FF8080';
-      else if (v < 16.5) col = '#00FF22';
-      else if (v < 22) col = '#FFCC00';
-      else if (v < 50) col = '#00FF22';
-      else col = '#FF00FF';
-      c.ctx.fillStyle = col;
+      c.ctx.fillStyle = DOT_COLORS[pt.dot] || '#FFFFFF';
       c.ctx.beginPath();
-      c.ctx.arc(X(c.cv, pt.i), Y(v), 1.2, 0, Math.PI * 2);
+      c.ctx.arc(X(c.cv, pt.i), Y(pt.v), 1.2, 0, Math.PI * 2);
       c.ctx.fill();
     });
-    // Yellow up arrows: value jumped >= 5 from the previous day AND is
-    // > 9.5. The arrow sits below the point (offset +10px).
-    pts.forEach((pt, k) => {
-      if (k === 0) return;
-      const prevPt = pts[k - 1];
-      if (pt.i - prevPt.i !== 1) return; // must be the previous day
-      if (pt.v - prevPt.v >= 5 && pt.v > 9.5) {
-        const x = X(c.cv, pt.i), y = Y(pt.v) + 10;
-        c.ctx.fillStyle = '#FFFF00';
-        c.ctx.beginPath();
-        c.ctx.moveTo(x, y - 5);
-        c.ctx.lineTo(x - 4, y + 3);
-        c.ctx.lineTo(x + 4, y + 3);
-        c.ctx.closePath();
-        c.ctx.fill();
-      }
+    // Yellow up arrows: precomputed per day in the data file (arrow).
+    // The arrow sits below the point (offset +10px).
+    pts.forEach(pt => {
+      if (pt.arrow !== '1') return;
+      const x = X(c.cv, pt.i), y = Y(pt.v) + 10;
+      c.ctx.fillStyle = '#FFFF00';
+      c.ctx.beginPath();
+      c.ctx.moveTo(x, y - 5);
+      c.ctx.lineTo(x - 4, y + 3);
+      c.ctx.lineTo(x + 4, y + 3);
+      c.ctx.closePath();
+      c.ctx.fill();
     });
     // Right-axis label: latest value chip (line color). No chip for 0 —
     // the red zero line is only a reference (Đạt 2026-12-06).
@@ -1983,7 +1942,7 @@ function selectStock(sym) {
 function selectDefaultStock() {
   // Show the top-ranked symbol by default once both the Setup 1 list and
   // the OHLC data are loaded. Never overrides a symbol the user clicked.
-  // If the top symbol has no chart data yet (a DKKL entrant whose history
+  // If the top symbol has no chart data yet (a new entrant whose history
   // has not been fetched), fall back to the next ranked symbol that does —
   // Block 3 must never stay empty just because rank 1 is new (Đạt 30/11:
   // LLM hạng 1 chưa có đồ thị nên Block 3 trống).
@@ -2049,6 +2008,18 @@ function loadSintStrData() {
   });
 }
 loadSintStrData();
+function loadMomentumData() {
+  fetch('momentum_history.json?t=' + Date.now()).then(r => {
+    if (!r.ok) throw new Error('Không tải được momentum_history.json');
+    return r.json();
+  }).then(data => {
+    momentumHistory = data;
+    if (selectedStock) drawStockChart();
+  }).catch(e => {
+    console.warn('Momentum history not loaded: ' + e.message);
+  });
+}
+loadMomentumData();
 </script>
 </body>
 </html>
