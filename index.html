@@ -73,6 +73,12 @@
   .tf-toggle { display: flex; gap: 6px; justify-content: center; margin: 0 0 6px; }
   .tf-toggle button { background: #333; color: #fff; border: 1px solid #666; border-radius: 6px; font-size: 1.8cqw; font-weight: bold; padding: 2px 10px; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
   .tf-toggle button.on { background: #fff; color: #000; border-color: #fff; }
+  /* Symbol input (Dat 2026-12-06): a small box to type any symbol code
+     outside the Setup 1 list. Same button style as the tab row. */
+  .stock-input { display: flex; gap: 6px; justify-content: center; align-items: center; margin: 0 0 6px; }
+  .stock-input input { width: 96px; padding: 3px 8px; font-size: 2.2cqw; font-weight: bold; text-transform: uppercase; text-align: center; background: #111; color: #fff; border: 1px solid #666; border-radius: 6px; }
+  .stock-input button { background: #333; color: #fff; border: 1px solid #666; border-radius: 6px; font-size: 2.2cqw; font-weight: bold; padding: 3px 12px; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+  .stock-input span { color: #FF8080; font-size: 2cqw; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   /* Block 3 (new, Dat 2026-11-20): per-symbol chart for the symbol clicked
      in Block 2 (Setup 1). Layer 1 = price bars (same frame as the VNINDEX
      chart, 30vh), Layer 2 = matched volume, Layer 3 = Momentum. All three
@@ -124,7 +130,7 @@
 <div class="market" id="b1">
 <h1>Trạng thái TTCKVN</h1>
 <div class="zoom-controls"><button class="zoom-btn" id="b1ZoomBtn" title="Phóng to">[ ]</button><button class="zoom-btn zoom-close" id="b1CloseBtn" title="Thu lại">[X]</button></div>
-<div class="tab-toggle"><button id="b1TabTTCK" class="on">TTCK</button><button id="b1TabGDNN">GDNN</button><button id="b1TabVN30">VN30</button></div>
+<div class="tab-toggle"><button id="b1TabTTCK" class="on">TTCK</button><button id="b1TabVN30">VN30</button></div>
 <div class="tf-toggle"><button id="b1Tf3M">3M</button><button id="b1Tf6M">6M</button><button id="b1Tf1Y" class="on">1Y</button></div>
 <div id="b1-ttck">
 <div id="vninfo" class="vninfo">Đang tải dữ liệu…</div>
@@ -137,12 +143,6 @@
 <canvas id="tma4chart" class="pct-chart"></canvas>
 <div id="tma5info" class="vninfo">Đang tải dữ liệu…</div>
 <canvas id="tma5chart" class="pct-chart"></canvas>
-</div>
-<div id="b1-gdnn" style="display:none">
-<div id="gdnninfo" class="vninfo">Đang tải dữ liệu…</div>
-<canvas id="gdnnchart"></canvas>
-<div id="gdnnvolinfo" class="vninfo">Đang tải dữ liệu…</div>
-<canvas id="gdnnvolchart" class="pct-chart"></canvas>
 </div>
 <div id="b1-vn30" style="display:none">
 <div id="vn30info" class="vninfo">Đang tải dữ liệu…</div>
@@ -161,6 +161,7 @@
 <div class="zoom-controls"><button class="zoom-btn" id="b3ZoomBtn" title="Phóng to">[ ]</button><button class="zoom-btn zoom-close" id="b3CloseBtn" title="Thu lại">[X]</button></div>
 <div class="tab-toggle"><button id="b3TabSucManh" class="on">Sức mạnh</button><button id="b3TabThanPhap">Thân pháp</button><button id="b3TabSinhKhi">Sinh khí</button><button id="b3TabNoiCong">Nội công</button></div>
 <div class="tf-toggle"><button id="b3Tf3M">3M</button><button id="b3Tf6M">6M</button><button id="b3Tf1Y" class="on">1Y</button></div>
+<div class="stock-input"><input id="stockInput" type="text" placeholder="Nhập mã" maxlength="10" autocomplete="off" spellcheck="false"><button id="stockInputBtn">Xem</button><span id="stockInputMsg"></span></div>
 <div id="b3-sucmanh">
 <div id="stockinfo" class="stockinfo">Bấm vào một mã trong danh sách Setup 1 để xem chart.</div>
 <canvas id="stockchart"></canvas>
@@ -227,6 +228,7 @@ function loadData() {
 function refreshAll() {
   loadData();
   loadSetup();
+  if (typeof loadDkklSymbols === 'function') loadDkklSymbols();
   // Block 2 layers: re-fetch so the 5 layers update every 5 min.
   // BUG (Dat, 2026-11-12): the Block 2 JSONs were only loaded once on
   // page load, so the countdown counted down but the 5 layers never
@@ -536,28 +538,20 @@ function loadVNChart() {
       ', Low ' + fmtNum(l.low, 2) +
       ', Close ' + fmtNum(l.close, 2) +
       ' (' + (l.change_pct > 0 ? '+' : '') + l.change_pct.toFixed(2) + '%)';
-    // GDNN tab (Dat 2026-11-21): same VNINDEX price chart on its own
-    // canvas, with the same OHLC info line.
-    document.getElementById('gdnninfo').innerHTML =
-      document.getElementById('vninfo').innerHTML;
     drawVNChart();
-    if (typeof activeB1Tab !== 'undefined' && activeB1Tab === 'gdnn') {
-      drawVNChart('gdnnchart');
-      drawGDNNVolume();
-    }
   }).catch(e => {
     document.getElementById('vninfo').textContent = 'Chưa có dữ liệu: ' + e.message;
   });
 }
 loadVNChart();
-// ---- Block 1 tabs (Dat 2026-11-21): TTCK / GDNN / VN30. Tab buttons use
+// ---- Block 1 tabs (Dat 2026-11-21; GDNN removed 2026-12-06 at Dat's
+// request): TTCK / VN30. Tab buttons use
 // the same style as the All/10B toggle in Block 2. Only the active tab's
 // layers are drawn — a hidden canvas has 0 size, so a layer must be drawn
 // after its tab becomes visible (on switch, on resize, on data reload).
 let activeB1Tab = 'ttck';
-const B1_TABS = { ttck: 'b1TabTTCK', gdnn: 'b1TabGDNN', vn30: 'b1TabVN30' };
-// Index volume layer, shared by the GDNN tab (VNINDEX) and the VN30 tab
-// (Dat 2026-12-06): bars colored by that day's index bar color (same AFL
+const B1_TABS = { ttck: 'b1TabTTCK', vn30: 'b1TabVN30' };
+// Index volume layer (VN30 tab, Dat 2026-12-06): bars colored by that day's index bar color (same AFL
 // rules as the price bars — stored in it.color), same 1-year time axis,
 // MA(20) of volume as a white thin line + latest-volume / MA(20) chips,
 // same placement as Block 3 Layer 2 (larger value on top, never overlap).
@@ -687,9 +681,6 @@ function drawIndexVolume(data, canvasId, infoId) {
     volInfo.textContent = 'Vol: ' + fmtNum(last.volume, 0) +
       (last.vol_ma20 != null ? ' | MA(20): ' + fmtNum(last.vol_ma20, 0) : '');
   }
-}
-function drawGDNNVolume() {
-  drawIndexVolume(vnData, 'gdnnvolchart', 'gdnnvolinfo');
 }
 function drawVN30Volume() {
   drawIndexVolume(vn30Data, 'vn30volchart', 'vn30volinfo');
@@ -824,10 +815,7 @@ function loadVN30Chart() {
 }
 loadVN30Chart();
 function drawActiveB1Tab() {
-  if (activeB1Tab === 'gdnn') {
-    drawVNChart('gdnnchart');
-    drawGDNNVolume();
-  } else if (activeB1Tab === 'ttck') {
+  if (activeB1Tab === 'ttck') {
     drawVNChart();
     if (typeof pctLayers !== 'undefined') {
       Object.keys(pctLayers).forEach(id => {
@@ -1505,7 +1493,7 @@ function drawStockChart() {
     // Max-volume label (grey text) at the top, only if it does not touch
     // a chip label (the latest volume already shows the max when it is).
     // Right-aligned to the panel edge so a very large max (10+ digits)
-    // never clips at the panel edge (same fix as the GDNN volume layer).
+    // never clips at the panel edge (same fix as the index volume layer).
     const maxY = T + 5;
     if (chipYs.every(y => Math.abs(y - maxY) >= 17)) {
       v.ctx.font = '11px Arial';
@@ -1939,6 +1927,91 @@ function selectStock(sym) {
   if (stockOHLC) drawStockChart();
   if (typeof renderSetup === 'function') renderSetup();
 }
+// Today's DKKL list (dkkl_symbols.json, refreshed every 30s with the
+// rest of the page): used only to tell a typed symbol that is in the
+// basket but has no chart data yet apart from one that is outside it.
+let dkklSymbols = null;
+function loadDkklSymbols() {
+  fetch('dkkl_symbols.json?t=' + Date.now()).then(r => {
+    if (!r.ok) throw new Error('Không tải được dkkl_symbols.json');
+    return r.json();
+  }).then(data => {
+    dkklSymbols = data;
+  }).catch(e => {
+    console.warn('DKKL list not loaded: ' + e.message);
+  });
+}
+loadDkklSymbols();
+// Show an error on the Block 3 charts for a typed symbol with no chart
+// data: clears every Block 3 canvas and writes the message on the main
+// info line of each tab (the other info lines are cleared).
+function showStockError(sym, msg) {
+  selectedStock = sym;
+  document.getElementById('stockTitle').textContent = sym;
+  ['stockinfo', 'tpinfo', 'ncinfo'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = msg;
+  });
+  ['stockvolinfo', 'stockrsiinfo', 'stockscoreinfo', 'stockscorelonginfo',
+   'tpvolinfo', 'ncvolinfo', 'ncsintstrinfo'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = '';
+  });
+  ['stockchart', 'stockvolchart', 'stockrsichart', 'stockscorechart',
+   'stockscorelongchart', 'tpchart', 'tpvolchart', 'ncchart', 'ncvolchart',
+   'ncsintstrchart'].forEach(id => {
+    const cv = document.getElementById(id);
+    if (cv) cv.getContext('2d').clearRect(0, 0, cv.width, cv.height);
+  });
+  if (typeof renderSetup === 'function') renderSetup();
+}
+// Symbol input (Dat 2026-12-06): type any code, not just the Setup 1
+// list. The lookup reads only the files already precomputed for the
+// DKKL basket — it triggers NO new computation. If the symbol has chart
+// data, draw it. If it is in today's basket but has no chart data yet,
+// say so (the 15:05 check adds it). Otherwise it is outside the
+// database: 'Mã nằm ngoài CSDL'.
+function lookupStock(sym) {
+  sym = (sym || '').trim().toUpperCase();
+  const msgEl = document.getElementById('stockInputMsg');
+  if (!sym) return;
+  if (msgEl) msgEl.textContent = '';
+  if (stockOHLC && stockOHLC[sym]) {
+    selectStock(sym);
+    return;
+  }
+  // No chart data yet. Decide from today's basket list — fetch it first
+  // if it has not loaded yet (page just opened).
+  const decide = list => {
+    const inBasket = list && list.symbols && list.symbols.indexOf(sym) >= 0;
+    if (inBasket) {
+      // In the basket but no chart data yet: either a new entrant (the
+      // 15:05 check adds it) or a symbol with under 30 bars (added once
+      // it reaches 30 sessions). One neutral message covers both.
+      showStockError(sym, sym + ' chưa có dữ liệu đồ thị');
+    } else {
+      showStockError(sym, 'Mã nằm ngoài CSDL');
+      if (msgEl) msgEl.textContent = 'Mã nằm ngoài CSDL';
+    }
+  };
+  if (dkklSymbols) {
+    decide(dkklSymbols);
+  } else {
+    fetch('dkkl_symbols.json?t=' + Date.now()).then(r => r.json()).then(data => {
+      dkklSymbols = data;
+      decide(data);
+    }).catch(() => {
+      showStockError(sym, 'Mã nằm ngoài CSDL');
+      if (msgEl) msgEl.textContent = 'Mã nằm ngoài CSDL';
+    });
+  }
+}
+document.getElementById('stockInputBtn').addEventListener('click', () => {
+  lookupStock(document.getElementById('stockInput').value);
+});
+document.getElementById('stockInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') lookupStock(e.target.value);
+});
 function selectDefaultStock() {
   // Show the top-ranked symbol by default once both the Setup 1 list and
   // the OHLC data are loaded. Never overrides a symbol the user clicked.
