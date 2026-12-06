@@ -73,12 +73,14 @@
   .tf-toggle { display: flex; gap: 6px; justify-content: center; margin: 0 0 6px; }
   .tf-toggle button { background: #333; color: #fff; border: 1px solid #666; border-radius: 6px; font-size: 1.8cqw; font-weight: bold; padding: 2px 10px; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
   .tf-toggle button.on { background: #fff; color: #000; border-color: #fff; }
-  /* Symbol input (Dat 2026-12-06): a small box to type any symbol code
-     outside the Setup 1 list. Same button style as the tab row. */
-  .stock-input { display: flex; gap: 6px; justify-content: center; align-items: center; margin: 0 0 6px; }
-  .stock-input input { width: 96px; padding: 3px 8px; font-size: 2.2cqw; font-weight: bold; text-transform: uppercase; text-align: center; background: #111; color: #fff; border: 1px solid #666; border-radius: 6px; }
-  .stock-input button { background: #333; color: #fff; border: 1px solid #666; border-radius: 6px; font-size: 2.2cqw; font-weight: bold; padding: 3px 12px; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
-  .stock-input span { color: #FF8080; font-size: 2cqw; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* Block 3 title IS the symbol input (Dat 2026-12-06): it looks like
+     the block title (same font/size) but is editable — click it, type a
+     new code, press Enter to view that symbol's chart. The 1px
+     transparent border keeps the box size constant when focused. */
+  #stockTitle { display: block; width: 100%; box-sizing: border-box; text-align: center; font-size: 3.9cqw; margin: 0.8cqw 0 1.4cqw; line-height: 1.2; font-weight: bold; text-transform: uppercase; white-space: nowrap; background: transparent; color: #fff; border: 1px solid transparent; border-radius: 6px; padding: 0; cursor: text; }
+  #stockTitle::placeholder { color: #fff; opacity: 0.65; }
+  #stockTitle:hover { border-color: #444; }
+  #stockTitle:focus { outline: none; border-color: #888; background: #111; }
   /* Block 3 (new, Dat 2026-11-20): per-symbol chart for the symbol clicked
      in Block 2 (Setup 1). Layer 1 = price bars (same frame as the VNINDEX
      chart, 30vh), Layer 2 = matched volume, Layer 3 = Momentum. All three
@@ -108,6 +110,7 @@
      cap them in zoom mode — otherwise the title/buttons would balloon
      ~2.7x at 90vw and crowd out the charts. */
   .block-zoomed h1 { font-size: 24px; margin: 4px 0 6px; }
+  .block-zoomed #stockTitle { font-size: 24px; margin: 4px 0 6px; }
   .block-zoomed .tab-toggle { margin: 0 0 4px; }
   .block-zoomed .tab-toggle button, .block-zoomed .setup-toggle button { font-size: 15px; padding: 2px 10px; }
   .block-zoomed .tf-toggle { margin: 0 0 4px; }
@@ -157,11 +160,10 @@
 <div class="setup-grid" id="setupGrid"></div>
 </div>
 <div class="stock" id="b3">
-<h1 id="stockTitle">Chọn mã ở Block 2</h1>
+<input id="stockTitle" type="text" placeholder="Chọn mã ở Block 2" maxlength="10" autocomplete="off" spellcheck="false">
 <div class="zoom-controls"><button class="zoom-btn" id="b3ZoomBtn" title="Phóng to">[ ]</button><button class="zoom-btn zoom-close" id="b3CloseBtn" title="Thu lại">[X]</button></div>
 <div class="tab-toggle"><button id="b3TabSucManh" class="on">Sức mạnh</button><button id="b3TabThanPhap">Thân pháp</button><button id="b3TabSinhKhi">Sinh khí</button><button id="b3TabNoiCong">Nội công</button></div>
 <div class="tf-toggle"><button id="b3Tf3M">3M</button><button id="b3Tf6M">6M</button><button id="b3Tf1Y" class="on">1Y</button></div>
-<div class="stock-input"><input id="stockInput" type="text" placeholder="Nhập mã" maxlength="10" autocomplete="off" spellcheck="false"><button id="stockInputBtn">Xem</button><span id="stockInputMsg"></span></div>
 <div id="b3-sucmanh">
 <div id="stockinfo" class="stockinfo">Bấm vào một mã trong danh sách Setup 1 để xem chart.</div>
 <canvas id="stockchart"></canvas>
@@ -1923,7 +1925,7 @@ Object.keys(B3_TF).forEach(tf => {
 });
 function selectStock(sym) {
   selectedStock = sym;
-  document.getElementById('stockTitle').textContent = sym;
+  document.getElementById('stockTitle').value = sym;
   if (stockOHLC) drawStockChart();
   if (typeof renderSetup === 'function') renderSetup();
 }
@@ -1947,7 +1949,7 @@ loadDkklSymbols();
 // info line of each tab (the other info lines are cleared).
 function showStockError(sym, msg) {
   selectedStock = sym;
-  document.getElementById('stockTitle').textContent = sym;
+  document.getElementById('stockTitle').value = sym;
   ['stockinfo', 'tpinfo', 'ncinfo'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.textContent = msg;
@@ -1973,9 +1975,7 @@ function showStockError(sym, msg) {
 // database: 'Mã nằm ngoài CSDL'.
 function lookupStock(sym) {
   sym = (sym || '').trim().toUpperCase();
-  const msgEl = document.getElementById('stockInputMsg');
   if (!sym) return;
-  if (msgEl) msgEl.textContent = '';
   if (stockOHLC && stockOHLC[sym]) {
     selectStock(sym);
     return;
@@ -1991,7 +1991,6 @@ function lookupStock(sym) {
       showStockError(sym, sym + ' chưa có dữ liệu đồ thị');
     } else {
       showStockError(sym, 'Mã nằm ngoài CSDL');
-      if (msgEl) msgEl.textContent = 'Mã nằm ngoài CSDL';
     }
   };
   if (dkklSymbols) {
@@ -2002,15 +2001,26 @@ function lookupStock(sym) {
       decide(data);
     }).catch(() => {
       showStockError(sym, 'Mã nằm ngoài CSDL');
-      if (msgEl) msgEl.textContent = 'Mã nằm ngoài CSDL';
     });
   }
 }
-document.getElementById('stockInputBtn').addEventListener('click', () => {
-  lookupStock(document.getElementById('stockInput').value);
+// The Block 3 title is the symbol input itself (Dat 2026-12-06): click
+// it, type a new code, press Enter to view that symbol. Focus selects
+// the current code so typing replaces it at once. Clicking away without
+// pressing Enter reverts the box to the symbol actually shown.
+const stockTitleInput = document.getElementById('stockTitle');
+stockTitleInput.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    lookupStock(e.target.value);
+    e.target.blur();
+  }
 });
-document.getElementById('stockInput').addEventListener('keydown', e => {
-  if (e.key === 'Enter') lookupStock(e.target.value);
+stockTitleInput.addEventListener('focus', e => {
+  e.target.select();
+});
+stockTitleInput.addEventListener('blur', e => {
+  const cur = (selectedStock || '').toUpperCase();
+  if (e.target.value.trim().toUpperCase() !== cur) e.target.value = selectedStock || '';
 });
 function selectDefaultStock() {
   // Show the top-ranked symbol by default once both the Setup 1 list and
