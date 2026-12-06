@@ -695,13 +695,14 @@ function drawVN30Volume() {
   drawIndexVolume(vn30Data, 'vn30volchart', 'vn30volinfo');
 }
 // ---- VN30 tab, Layer 1: VN30 daily price chart (Dat, 2026-12-06) ----
-// TEMPORARY display rule (Dat): ALL bars WHITE — he will send the VN30
-// price-coloring rules later. No MA lines on this chart (he has not asked
-// for any). Same OHLC bar shape, same 1-year time axis, same month labels
-// and timeframe slicing as the VNINDEX chart; only the latest-close chip
-// (white bg, black text) on the right axis. The per-bar `color` (same AFL
-// ROC rule as VNINDEX) is stored in vn30.json for the VOLUME layer, not
-// used here.
+// Bar colors by the TMA phase (Dat's AFL, 2026-12-06):
+//   color = IIf(V1T OR V2T OR V3Tbatdau OR V3Txacnhan, colorBrightGreen,
+//           IIf(V1G OR V2G OR V3Gbatdau OR V3Gxacnhan, colorRed, colorWhite))
+// No MA lines on this chart (he has not asked for any). Same OHLC bar
+// shape, same 1-year time axis, same month labels and timeframe slicing
+// as the VNINDEX chart; only the latest-close chip (white bg, black
+// text) on the right axis. The per-bar `color` (same AFL ROC rule as
+// VNINDEX) is stored in vn30.json for the VOLUME layer, not used here.
 let vn30Data = null;
 function drawVN30Chart() {
   if (!vn30Data) return;
@@ -767,12 +768,15 @@ function drawVN30Chart() {
       prevLx = lx; prevW = w;
     }
   }
-  // Price bars: ALL WHITE for now (Dat 2026-12-06, temporary — he will
-  // send the VN30 coloring rules later). Same bar shape as VNINDEX.
+  // Price bars colored by the TMA phase (Dat 2026-12-06, his AFL):
+  // V1T/V2T/V3T (incl. xacnhan, a subset of batdau) -> bright green,
+  // V1G/V2G/V3G -> red, no phase (exact equality) -> white. Stored in
+  // it.price_color (vn30.json); fallback white if an old cached file
+  // has no price_color yet. Same bar shape as VNINDEX.
   const bw = Math.max(1, plotW / (n + PAD_BARS) * 0.6);
   items.forEach((it, i) => {
     const x = X(i);
-    ctx.strokeStyle = '#FFFFFF';
+    ctx.strokeStyle = it.price_color || '#FFFFFF';
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(x, Y(it.high));
