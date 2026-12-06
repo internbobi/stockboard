@@ -79,15 +79,38 @@
      share the same 1-year time axis. Heights are vh like Block 1, so the
      panel auto-scales to the viewport and Layer 1 always matches the
      VNINDEX frame height on any screen. */
-  .stock { width: 33.33%; min-height: 100vh; container-type: inline-size; padding: 1.5cqw 1.2cqw; }
+  .stock { width: 33.33%; min-height: 100vh; container-type: inline-size; padding: 1.5cqw 1.2cqw; position: relative; }
   .stock canvas { width: 100%; height: 30vh; display: block; background: #000; }
   .stock canvas.stock-sub { height: 10.5vh; }
   .stockinfo { text-align: center; color: #bbb; font-size: 1.6cqw; margin: 0.5cqw 0 1cqw; line-height: 1.5; }
+  /* Zoom (Dat 2026-12-06): a [ ] button on Block 1 and Block 3 expands
+     that block horizontally to 90% of the screen width (a fixed overlay,
+     like a popup). Heights stay the same — only the width grows, so the
+     charts get wider but not taller. The 3M/6M/1Y buttons stay inside
+     the block and keep working while zoomed (the charts are redrawn at
+     the new width). Clicking [ ] again, or [X], or the dimmed backdrop
+     returns to the default size. Only one block is zoomed at a time. */
+  .market { position: relative; }
+  .zoom-controls { position: absolute; top: 8px; right: 8px; display: flex; gap: 6px; z-index: 5; }
+  .zoom-btn { background: #333; color: #fff; border: 1px solid #666; border-radius: 6px; font-size: 13px; font-weight: bold; padding: 3px 8px; cursor: pointer; line-height: 1.3; }
+  .zoom-btn:hover { background: #555; }
+  .zoom-close { display: none; }
+  #zoomBackdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 1000; display: none; }
+  .block-zoomed { position: fixed !important; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 90vw !important; min-height: 0 !important; max-height: 96vh; overflow-y: auto; z-index: 1001; background: #000; border: 1px solid #555; border-radius: 10px; box-shadow: 0 0 60px rgba(0,0,0,0.9); padding: 12px 16px !important; }
+  .block-zoomed .zoom-close { display: inline-block; }
+  /* The block's fonts use cqw (they scale with the block's width), so
+     cap them in zoom mode — otherwise the title/buttons would balloon
+     ~2.7x at 90vw and crowd out the charts. */
+  .block-zoomed h1 { font-size: 28px; margin: 6px 0 10px; }
+  .block-zoomed .tab-toggle button, .block-zoomed .setup-toggle button { font-size: 16px; }
+  .block-zoomed .tf-toggle button { font-size: 13px; }
+  .block-zoomed .vninfo, .block-zoomed .stockinfo { font-size: 14px; }
 </style>
 </head>
 <body>
-<div class="market">
+<div class="market" id="b1">
 <h1>Trạng thái TTCKVN</h1>
+<div class="zoom-controls"><button class="zoom-btn" id="b1ZoomBtn" title="Phóng to">[ ]</button><button class="zoom-btn zoom-close" id="b1CloseBtn" title="Thu lại">[X]</button></div>
 <div class="tab-toggle"><button id="b1TabTTCK" class="on">TTCK</button><button id="b1TabGDNN">GDNN</button><button id="b1TabVN30">VN30</button></div>
 <div class="tf-toggle"><button id="b1Tf3M">3M</button><button id="b1Tf6M">6M</button><button id="b1Tf1Y" class="on">1Y</button></div>
 <div id="b1-ttck">
@@ -117,8 +140,9 @@
 <div class="setup-toggle"><button id="setupBtnAll" class="on">All</button><button id="setupBtn10B">10B</button></div>
 <div class="setup-grid" id="setupGrid"></div>
 </div>
-<div class="stock">
+<div class="stock" id="b3">
 <h1 id="stockTitle">Chọn mã ở Block 2</h1>
+<div class="zoom-controls"><button class="zoom-btn" id="b3ZoomBtn" title="Phóng to">[ ]</button><button class="zoom-btn zoom-close" id="b3CloseBtn" title="Thu lại">[X]</button></div>
 <div class="tab-toggle"><button id="b3TabSucManh" class="on">Sức mạnh</button><button id="b3TabThanPhap">Thân pháp</button><button id="b3TabSinhKhi">Sinh khí</button><button id="b3TabNoiCong">Nội công</button></div>
 <div class="tf-toggle"><button id="b3Tf3M">3M</button><button id="b3Tf6M">6M</button><button id="b3Tf1Y" class="on">1Y</button></div>
 <div id="b3-sucmanh">
@@ -152,6 +176,7 @@
 </div>
 </div>
 <div id="countdown"></div>
+<div id="zoomBackdrop"></div>
 <div id="counters"><div id="visitorCounter"><script async src="https://feed-pulse.com/api/embed/online-visitors.js?site_id=f705a8f4-2acf-43fd-89f0-cd7d7ffd9bd6&theme=obsidian&sz=micro"></script></div><div id="hitCounter"><script async src="https://feed-pulse.com/api/embed/hit-counter.js?site_id=f705a8f4-2acf-43fd-89f0-cd7d7ffd9bd6&theme=obsidian&style=card&base=0&reset_at=0&reset_to=0&digits=7"></script></div></div>
 <script>
 // Disable right-click (context menu) everywhere on the page (Dat 2026-11-20).
@@ -1737,6 +1762,41 @@ function switchB3Tab(tab) {
   });
   drawStockChart();
 }
+// Block zoom (Dat 2026-12-06): [ ] expands Block 1 or Block 3 to 90% of
+// the screen width (fixed overlay); [ ] again, [X], or the dimmed
+// backdrop returns to normal. Only one block is zoomed at a time. The
+// charts are redrawn after the size change (canvases size from
+// clientWidth), and the 3M/6M/1Y buttons keep working while zoomed
+// because they call the same draw functions.
+function redrawZoomedBlock(blockId) {
+  if (blockId === 'b1') { if (typeof drawActiveB1Tab === 'function') drawActiveB1Tab(); }
+  else { drawStockChart(); }
+}
+function setZoom(blockId, zoom) {
+  const block = document.getElementById(blockId);
+  const otherId = blockId === 'b1' ? 'b3' : 'b1';
+  const other = document.getElementById(otherId);
+  const otherWasZoomed = other.classList.contains('block-zoomed');
+  if (zoom) other.classList.remove('block-zoomed');
+  block.classList.toggle('block-zoomed', zoom);
+  const anyZoomed = document.querySelector('.block-zoomed') != null;
+  document.getElementById('zoomBackdrop').style.display = anyZoomed ? 'block' : 'none';
+  // Redraw after the layout settles so clientWidth is the new width.
+  requestAnimationFrame(() => {
+    redrawZoomedBlock(blockId);
+    if (otherWasZoomed) redrawZoomedBlock(otherId);
+  });
+}
+function toggleZoom(blockId) {
+  setZoom(blockId, !document.getElementById(blockId).classList.contains('block-zoomed'));
+}
+['b1', 'b3'].forEach(id => {
+  document.getElementById(id + 'ZoomBtn').addEventListener('click', () => toggleZoom(id));
+  document.getElementById(id + 'CloseBtn').addEventListener('click', () => setZoom(id, false));
+});
+document.getElementById('zoomBackdrop').addEventListener('click', () => {
+  document.querySelectorAll('.block-zoomed').forEach(el => setZoom(el.id, false));
+});
 Object.keys(B3_TABS).forEach(t => {
   document.getElementById(B3_TABS[t]).addEventListener('click', () => switchB3Tab(t));
 });
