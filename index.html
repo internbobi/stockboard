@@ -107,13 +107,17 @@
   .block-zoomed .tf-toggle { margin: 0 0 4px; }
   .block-zoomed .tf-toggle button { font-size: 12px; padding: 1px 8px; }
   .block-zoomed .vninfo, .block-zoomed .stockinfo { font-size: 13px; margin: 2px 0 4px; }
-  /* Fit all 5 layers without scrolling (Dat 2026-12-06): in zoom mode
-     the canvases are a little shorter (Layer 1 26vh, sub-layers 9vh)
-     and the title/buttons/info lines are tightened, so the whole block
-     fits in 96vh on ordinary screens. The draw code sizes canvases
-     from clientHeight, so it follows the new heights on redraw. */
-  .market.block-zoomed canvas, .stock.block-zoomed canvas { height: 26vh; }
-  .market.block-zoomed canvas.pct-chart, .stock.block-zoomed canvas.stock-sub { height: 9vh; }
+  /* Fit all 5 layers without scrolling, on ANY viewport (Dat 2026-12-06):
+     the canvas heights are computed from the viewport itself, not fixed
+     vh values — Layer 1 gets 42% and each sub-layer 14.5% of the space
+     left after the title/buttons/info lines (~280px, measured; fonts are
+     fixed px in zoom mode so this overhead is constant on every screen).
+     So the block always totals ~96vh: on a tall screen (2560x1440) the
+     charts grow to fill it, on a short one (iPad 768px) they shrink to
+     fit — no scroll, no empty overflow, on any resolution. The draw
+     code sizes canvases from clientHeight, so it follows on redraw. */
+  .market.block-zoomed canvas, .stock.block-zoomed canvas { height: calc((96vh - 280px) * 0.42); }
+  .market.block-zoomed canvas.pct-chart, .stock.block-zoomed canvas.stock-sub { height: calc((96vh - 280px) * 0.145); }
 </style>
 </head>
 <body>
