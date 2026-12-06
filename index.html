@@ -145,7 +145,10 @@
 <canvas id="gdnnvolchart" class="pct-chart"></canvas>
 </div>
 <div id="b1-vn30" style="display:none">
-<div class="vninfo">Tab VN30 — đang chờ nội dung.</div>
+<div id="vn30info" class="vninfo">Đang tải dữ liệu…</div>
+<canvas id="vn30chart"></canvas>
+<div id="vn30volinfo" class="vninfo">Đang tải dữ liệu…</div>
+<canvas id="vn30volchart" class="pct-chart"></canvas>
 </div>
 </div>
 <div class="setup">
@@ -229,6 +232,7 @@ function refreshAll() {
   // page load, so the countdown counted down but the 5 layers never
   // changed. The typeof guards cover a script block failing to load.
   if (typeof loadVNChart === 'function') loadVNChart();
+  if (typeof loadVN30Chart === 'function') loadVN30Chart();
   if (typeof loadPctChart === 'function') {
     loadPctChart('pct_ema50.json', 'ema50info', 'ema50chart', 'MidStrong', 'MidWeak');
     loadPctChart('pct_ema200.json', 'ema200info', 'ema200chart', 'LongStrong', 'LongWeak');
@@ -552,16 +556,15 @@ loadVNChart();
 // after its tab becomes visible (on switch, on resize, on data reload).
 let activeB1Tab = 'ttck';
 const B1_TABS = { ttck: 'b1TabTTCK', gdnn: 'b1TabGDNN', vn30: 'b1TabVN30' };
-// GDNN tab, Layer 2: VNINDEX daily volume. Bars are colored by that day's
-// VNINDEX bar color (same AFL rules as the price bars — flat yellow, up
-// >=5% magenta, up <5% green, down >=5% cyan, down <5% red — stored in
-// it.color). Same 1-year time axis as the price chart, MA(20) of volume
-// as a white thin line + latest-volume / MA(20) chips, same placement as
-// Block 3 Layer 2 (larger value on top, never overlap). Same height ratio
-// as the other sub-layers (10.5vh, class pct-chart).
-function drawGDNNVolume() {
-  if (!vnData) return;
-  const cv = document.getElementById('gdnnvolchart');
+// Index volume layer, shared by the GDNN tab (VNINDEX) and the VN30 tab
+// (Dat 2026-12-06): bars colored by that day's index bar color (same AFL
+// rules as the price bars — stored in it.color), same 1-year time axis,
+// MA(20) of volume as a white thin line + latest-volume / MA(20) chips,
+// same placement as Block 3 Layer 2 (larger value on top, never overlap).
+// Same height ratio as the other sub-layers (10.5vh, class pct-chart).
+function drawIndexVolume(data, canvasId, infoId) {
+  if (!data) return;
+  const cv = document.getElementById(canvasId);
   const cssW = cv.clientWidth, cssH = cv.clientHeight;
   if (!cssW || !cssH) return;
   const dpr = window.devicePixelRatio || 1;
@@ -570,7 +573,7 @@ function drawGDNNVolume() {
   const ctx = cv.getContext('2d');
   ctx.scale(dpr, dpr);
   ctx.clearRect(0, 0, cssW, cssH);
-  const items = vnData.items.slice(-tfBars(b1Timeframe)), n = items.length;
+  const items = data.items.slice(-tfBars(b1Timeframe)), n = items.length;
   const L = 6, R = 62, T = 8, B = 26;
   const plotW = cssW - L - R, plotH = cssH - T - B;
   let mx = 0;
@@ -679,12 +682,143 @@ function drawGDNNVolume() {
     ctx.fillText(c.text, cssW - R + 2 + w / 2, y + 0.5);
   });
   // Info line above the volume chart, like Block 3 Layer 2.
-  const volInfo = document.getElementById('gdnnvolinfo');
+  const volInfo = document.getElementById(infoId);
   if (volInfo) {
     volInfo.textContent = 'Vol: ' + fmtNum(last.volume, 0) +
       (last.vol_ma20 != null ? ' | MA(20): ' + fmtNum(last.vol_ma20, 0) : '');
   }
 }
+function drawGDNNVolume() {
+  drawIndexVolume(vnData, 'gdnnvolchart', 'gdnnvolinfo');
+}
+function drawVN30Volume() {
+  drawIndexVolume(vn30Data, 'vn30volchart', 'vn30volinfo');
+}
+// ---- VN30 tab, Layer 1: VN30 daily price chart (Dat, 2026-12-06) ----
+// TEMPORARY display rule (Dat): ALL bars WHITE — he will send the VN30
+// price-coloring rules later. No MA lines on this chart (he has not asked
+// for any). Same OHLC bar shape, same 1-year time axis, same month labels
+// and timeframe slicing as the VNINDEX chart; only the latest-close chip
+// (white bg, black text) on the right axis. The per-bar `color` (same AFL
+// ROC rule as VNINDEX) is stored in vn30.json for the VOLUME layer, not
+// used here.
+let vn30Data = null;
+function drawVN30Chart() {
+  if (!vn30Data) return;
+  const cv = document.getElementById('vn30chart');
+  const cssW = cv.clientWidth, cssH = cv.clientHeight;
+  if (!cssW || !cssH) return;
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = Math.round(cssW * dpr);
+  cv.height = Math.round(cssH * dpr);
+  const ctx = cv.getContext('2d');
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, cssW, cssH);
+  const items = vn30Data.items.slice(-tfBars(b1Timeframe)), n = items.length;
+  const L = 6, R = 62, T = 8, B = 26;
+  const plotW = cssW - L - R, plotH = cssH - T - B;
+  let mn = Infinity, mx = -Infinity;
+  items.forEach(it => {
+    mn = Math.min(mn, it.low);
+    mx = Math.max(mx, it.high);
+  });
+  const pad = (mx - mn) * 0.03;
+  mn -= pad; mx += pad;
+  const X = i => L + (i + 0.5) * plotW / (n + PAD_BARS);
+  const Y = p => T + (mx - p) / (mx - mn) * plotH;
+  const range = mx - mn;
+  const step = range > 400 ? 100 : range > 200 ? 50 : range > 100 ? 25 : 10;
+  ctx.font = '11px Arial';
+  ctx.textBaseline = 'middle';
+  for (let p = Math.ceil(mn / step) * step; p <= mx; p += step) {
+    const y = Y(p);
+    ctx.strokeStyle = '#222';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(cssW - R, y); ctx.stroke();
+    ctx.fillStyle = '#aaa';
+    ctx.textAlign = 'left';
+    ctx.fillText(fmtNum(p, 0), cssW - R + 6, y);
+  }
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+  // Month labels: same as the VNINDEX price chart (skip the first partial
+  // month when it has < 10 bars, skip any label that would overlap).
+  let prevLx = null, prevW = 0;
+  for (let i = 0; i < n; i++) {
+    const d = items[i].date;
+    const m = parseInt(d.slice(5, 7), 10);
+    const prevM = i > 0 ? parseInt(items[i - 1].date.slice(5, 7), 10) : null;
+    if (m !== prevM) {
+      if (i === 0) {
+        let cnt = 0;
+        for (let j = 0; j < n && items[j].date.slice(0, 7) === d.slice(0, 7); j++) cnt++;
+        if (cnt < 10) continue;
+      }
+      const x = X(i);
+      ctx.strokeStyle = '#222';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(x, T); ctx.lineTo(x, T + plotH); ctx.stroke();
+      ctx.fillStyle = '#aaa';
+      const label = (m === 1) ? d.slice(0, 4) : VN_MONTHS[m - 1];
+      const lx = Math.max(14, Math.min(cssW - R - 14, x));
+      const w = ctx.measureText(label).width;
+      if (prevLx !== null && lx - prevLx < (prevW + w) / 2 + 4) continue;
+      ctx.fillText(label, lx, T + plotH + 6);
+      prevLx = lx; prevW = w;
+    }
+  }
+  // Price bars: ALL WHITE for now (Dat 2026-12-06, temporary — he will
+  // send the VN30 coloring rules later). Same bar shape as VNINDEX.
+  const bw = Math.max(1, plotW / (n + PAD_BARS) * 0.6);
+  items.forEach((it, i) => {
+    const x = X(i);
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x, Y(it.high));
+    ctx.lineTo(x, Y(it.low));
+    ctx.moveTo(x - bw / 2, Y(it.close));
+    ctx.lineTo(x + bw / 2, Y(it.close));
+    ctx.stroke();
+  });
+  // Latest-close chip on the right axis (white bg, black text).
+  const last = items[n - 1];
+  const y = Y(last.close);
+  const LH = 15;
+  const txt = fmtNum(last.close, 2);
+  ctx.font = 'bold 10px Arial';
+  ctx.textBaseline = 'middle';
+  const w = Math.min(R - 4, ctx.measureText(txt).width + 8);
+  const x0 = cssW - R + 2;
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillRect(x0, y - LH / 2, w, LH);
+  ctx.fillStyle = '#000';
+  ctx.textAlign = 'center';
+  ctx.fillText(txt, x0 + w / 2, y + 0.5);
+}
+function loadVN30Chart() {
+  fetch('vn30.json?t=' + Date.now()).then(r => {
+    if (!r.ok) throw new Error('Không tải được vn30.json');
+    return r.json();
+  }).then(data => {
+    vn30Data = data;
+    const l = data.latest;
+    document.getElementById('vn30info').innerHTML =
+      'VN30 ' + l.date.split('-').reverse().join('/') +
+      ' &nbsp;|&nbsp; Open ' + fmtNum(l.open, 2) +
+      ', High ' + fmtNum(l.high, 2) +
+      ', Low ' + fmtNum(l.low, 2) +
+      ', Close ' + fmtNum(l.close, 2) +
+      ' (' + (l.change_pct > 0 ? '+' : '') + l.change_pct.toFixed(2) + '%)';
+    if (typeof activeB1Tab !== 'undefined' && activeB1Tab === 'vn30') {
+      drawVN30Chart();
+      drawVN30Volume();
+    }
+  }).catch(e => {
+    document.getElementById('vn30info').textContent = 'Chưa có dữ liệu: ' + e.message;
+  });
+}
+loadVN30Chart();
 function drawActiveB1Tab() {
   if (activeB1Tab === 'gdnn') {
     drawVNChart('gdnnchart');
@@ -699,8 +833,10 @@ function drawActiveB1Tab() {
     if (typeof tma5Data !== 'undefined' && tma5Data) {
       drawTMA5Chart(document.getElementById('tma5chart'), tma5Data);
     }
+  } else if (activeB1Tab === 'vn30') {
+    drawVN30Chart();
+    drawVN30Volume();
   }
-  // vn30: nothing to draw yet.
 }
 function switchB1Tab(tab) {
   activeB1Tab = tab;
