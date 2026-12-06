@@ -1553,8 +1553,8 @@ function drawStockChart() {
   // ---- Nội công Layer 3: S_IntStr (Dat 2026-12-06) ----
   // The symbol's daily RS value (precomputed on the VM into
   // sintstr_history.json — the page holds values only, no formula).
-  // Line: green while > 0, red while <= 0 (each segment takes its end
-  // point's color, like Momentum). Red horizontal line at 0. Dots
+  // Line: WHITE thin line (Đạt 2026-12-06) — only the dots on the line
+  // change color by value; the line itself never turns red/green.
   // (radius 1.2) colored by value: <= 0 cyan, 0-9.5 pink, 9.5-16.5
   // green, 16.5-22 light orange, 22-50 bright green, >= 50 magenta.
   // Yellow up arrow below the point when the value jumped >= 5 from
@@ -1598,20 +1598,18 @@ function drawStockChart() {
     c.ctx.strokeStyle = '#FF0000';
     c.ctx.lineWidth = 1;
     c.ctx.beginPath(); c.ctx.moveTo(L, y0); c.ctx.lineTo(c.cssW - R, y0); c.ctx.stroke();
-    // Line: green while > 0, red while <= 0 (segment by end point).
-    c.ctx.lineWidth = 1.5;
+    // Line: WHITE thin line (Đạt 2026-12-06) — only the dots on the
+    // line change color by value; the line itself never turns red/green.
+    c.ctx.strokeStyle = '#FFFFFF';
+    c.ctx.lineWidth = 1;
     c.ctx.lineCap = 'round';
-    let prev = null;
+    c.ctx.beginPath();
+    let started = false;
     pts.forEach(pt => {
-      if (prev) {
-        c.ctx.strokeStyle = pt.v > 0 ? '#00FF22' : '#FF0000';
-        c.ctx.beginPath();
-        c.ctx.moveTo(X(c.cv, prev.i), Y(prev.v));
-        c.ctx.lineTo(X(c.cv, pt.i), Y(pt.v));
-        c.ctx.stroke();
-      }
-      prev = pt;
+      if (!started) { c.ctx.moveTo(X(c.cv, pt.i), Y(pt.v)); started = true; }
+      else c.ctx.lineTo(X(c.cv, pt.i), Y(pt.v));
     });
+    c.ctx.stroke();
     // Dots (radius 1.2) colored by value threshold.
     pts.forEach(pt => {
       const v = pt.v;
