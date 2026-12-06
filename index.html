@@ -143,7 +143,12 @@
 <div class="stockinfo">Tab Sinh khí — đang chờ nội dung.</div>
 </div>
 <div id="b3-noicong" style="display:none">
-<div class="stockinfo">Tab Nội công — đang chờ nội dung.</div>
+<div id="ncinfo" class="stockinfo">Đang tải dữ liệu…</div>
+<canvas id="ncchart"></canvas>
+<div id="ncvolinfo" class="stockinfo">Đang tải dữ liệu…</div>
+<canvas id="ncvolchart" class="stock-sub"></canvas>
+<div id="ncsintstrinfo" class="stockinfo">Đang tải dữ liệu…</div>
+<canvas id="ncsintstrchart" class="stock-sub"></canvas>
 </div>
 </div>
 <div id="countdown"></div>
@@ -1091,6 +1096,7 @@ loadTMA();
 let stockOHLC = null;   // stock_ohlc.json: {symbol: {dates, opens, highs, lows, closes, volumes}}
 let scoreHistory = null; // score_history.json: {symbol: {dates, score, group}}
 let scoreLongHistory = null; // score_long_history.json: same structure
+let sintstrHistory = null; // sintstr_history.json: {symbol: {dates, value}} (Noi cong Layer 3)
 // Block 3 active tab (Dat 2026-11-21): 'sucmanh' (default), 'thanphap',
 // 'sinhkhi', 'noicong. All tabs show the selected symbol's data.
 let activeStockTab = 'sucmanh';
@@ -1172,9 +1178,12 @@ function drawStockChart() {
   // Block 3 tabs (Dat 2026-11-21): Sức mạnh draws all 5 layers to the
   // stock* canvases; Thân pháp draws only price + volume to its own
   // canvases (tpchart / tpvolchart), for the same selected symbol.
+  // Nội công (Dat 2026-12-06): price + volume to its own canvases
+  // (ncchart / ncvolchart) plus the S_IntStr layer (ncsintstrchart).
   const isTP = (activeStockTab === 'thanphap');
-  const priceId = isTP ? 'tpchart' : 'stockchart';
-  const volId = isTP ? 'tpvolchart' : 'stockvolchart';
+  const isNC = (activeStockTab === 'noicong');
+  const priceId = isTP ? 'tpchart' : isNC ? 'ncchart' : 'stockchart';
+  const volId = isTP ? 'tpvolchart' : isNC ? 'ncvolchart' : 'stockvolchart';
   const L = 6, R = 62, T = 8, B = 26;
   const X = (cv, i) => L + (i + 0.5) * (cv.clientWidth - L - R) / (n + PAD_BARS);
   // Shared month labels (drawn on price + RSI canvases).
@@ -1384,6 +1393,34 @@ function drawStockChart() {
     }
     return;
   }
+  // Nội công tab (Dat 2026-12-06): price + volume (same as Thân pháp)
+  // plus the S_IntStr layer below. Its info lines are the tab's own
+  // (ncinfo / ncvolinfo / ncsintstrinfo). Layers 3-5 below (Momentum,
+  // S-Score, L-Score) run only for Sức mạnh.
+  if (isNC) {
+    const lastNC = bars[n - 1];
+    const prevNC = n > 1 ? bars[n - 2] : null;
+    const chgNC = prevNC ? (lastNC.close / prevNC.close - 1) * 100 : 0;
+    const dstrNC = lastNC.date.split('-').reverse().join('/');
+    document.getElementById('ncinfo').textContent =
+      selectedStock + ' ' + dstrNC +
+      ' | O ' + fmtNum(lastNC.open, 2) + ', H ' + fmtNum(lastNC.high, 2) +
+      ', L ' + fmtNum(lastNC.low, 2) + ', C ' + fmtNum(lastNC.close, 2) +
+      ' (' + (chgNC >= 0 ? '+' : '') + chgNC.toFixed(2) + '%)' +
+      ' | Vol ' + fmtNum(lastNC.volume, 0) +
+      (lastNC.rsi != null ? ' | Momentum ' + lastNC.rsi.toFixed(1) : '');
+    const ncVolInfo = document.getElementById('ncvolinfo');
+    if (ncVolInfo) {
+      ncVolInfo.textContent = 'Vol: ' + fmtNum(lastNC.volume, 0) +
+        (lastNC.ma20vol != null ? ' | MA(20): ' + fmtNum(lastNC.ma20vol, 0) : '');
+    }
+    const latestSintStr = drawSintStrLayer('ncsintstrchart', sintstrHistory);
+    const ncSintStrInfo = document.getElementById('ncsintstrinfo');
+    if (ncSintStrInfo && latestSintStr != null) {
+      ncSintStrInfo.textContent = 'S_IntStr: ' + latestSintStr.toFixed(2);
+    }
+    return;
+  }
   // ---- Layer 3: Momentum, white line, 0-100 ----
   const r = setupCanvas('stockrsichart');
   if (r) {
@@ -1513,6 +1550,146 @@ function drawStockChart() {
     c.ctx.fillText(txt, c.cssW - R + 2 + w / 2, ly + 0.5);
     return lastPt.score;
   }
+  // ---- Nội công Layer 3: S_IntStr (Dat 2026-12-06) ----
+  // The symbol's daily RS value (precomputed on the VM into
+  // sintstr_history.json — the page holds values only, no formula).
+  // Line: green while > 0, red while <= 0 (each segment takes its end
+  // point's color, like Momentum). Red horizontal line at 0. Dots
+  // (radius 1.2) colored by value: <= 0 cyan, 0-9.5 pink, 9.5-16.5
+  // green, 16.5-22 light orange, 22-50 bright green, >= 50 magenta.
+  // Yellow up arrow below the point when the value jumped >= 5 from
+  // yesterday AND is > 9.5. Same 1-year time axis as Layers 1-2.
+  // Returns the latest value (for the info line above the chart).
+  function drawSintStrLayer(canvasId, hist) {
+    const c = setupCanvas(canvasId);
+    if (!c || !hist) return null;
+    const e = hist[selectedStock];
+    if (!e || !e.dates || !e.dates.length) return null;
+    const plotW = c.cssW - L - R, plotH = c.cssH - T - B;
+    const byDate = {};
+    e.dates.forEach((dt, k) => { byDate[dt] = e.value[k]; });
+    const pts = [];
+    let mn = 0, mx = 0; // always include 0 (the red zero line)
+    bars.forEach((b, i) => {
+      const v = byDate[b.date];
+      if (v == null) return;
+      pts.push({ i, v });
+      mn = Math.min(mn, v);
+      mx = Math.max(mx, v);
+    });
+    if (!pts.length) return null;
+    if (mx - mn < 1) { mx += 1; mn -= 1; }
+    const pad = (mx - mn) * 0.05; mn -= pad; mx += pad;
+    const Y = v => T + (mx - v) / (mx - mn) * plotH;
+    // Faint horizontal gridlines at round values (reference only).
+    const range = mx - mn;
+    const step = range > 200 ? 50 : range > 100 ? 25 : range > 50 ? 10 : range > 20 ? 5 : 2;
+    c.ctx.strokeStyle = '#222';
+    c.ctx.lineWidth = 1;
+    const gridVals = [];
+    for (let v = Math.ceil(mn / step) * step; v <= mx; v += step) {
+      const y = Y(v);
+      c.ctx.beginPath(); c.ctx.moveTo(L, y); c.ctx.lineTo(c.cssW - R, y); c.ctx.stroke();
+      gridVals.push({ v, y });
+    }
+    monthLabels(c.ctx, c.cv, plotH);
+    // Red horizontal line at 0.
+    const y0 = Y(0);
+    c.ctx.strokeStyle = '#FF0000';
+    c.ctx.lineWidth = 1;
+    c.ctx.beginPath(); c.ctx.moveTo(L, y0); c.ctx.lineTo(c.cssW - R, y0); c.ctx.stroke();
+    // Line: green while > 0, red while <= 0 (segment by end point).
+    c.ctx.lineWidth = 1.5;
+    c.ctx.lineCap = 'round';
+    let prev = null;
+    pts.forEach(pt => {
+      if (prev) {
+        c.ctx.strokeStyle = pt.v > 0 ? '#00FF22' : '#FF0000';
+        c.ctx.beginPath();
+        c.ctx.moveTo(X(c.cv, prev.i), Y(prev.v));
+        c.ctx.lineTo(X(c.cv, pt.i), Y(pt.v));
+        c.ctx.stroke();
+      }
+      prev = pt;
+    });
+    // Dots (radius 1.2) colored by value threshold.
+    pts.forEach(pt => {
+      const v = pt.v;
+      let col;
+      if (v <= 0) col = '#00FFFF';
+      else if (v < 9.5) col = '#FF8080';
+      else if (v < 16.5) col = '#00AA00';
+      else if (v < 22) col = '#FFA500';
+      else if (v < 50) col = '#00FF22';
+      else col = '#FF00FF';
+      c.ctx.fillStyle = col;
+      c.ctx.beginPath();
+      c.ctx.arc(X(c.cv, pt.i), Y(v), 1.2, 0, Math.PI * 2);
+      c.ctx.fill();
+    });
+    // Yellow up arrows: value jumped >= 5 from the previous day AND is
+    // > 9.5. The arrow sits below the point (offset +10px).
+    pts.forEach((pt, k) => {
+      if (k === 0) return;
+      const prevPt = pts[k - 1];
+      if (pt.i - prevPt.i !== 1) return; // must be the previous day
+      if (pt.v - prevPt.v >= 5 && pt.v > 9.5) {
+        const x = X(c.cv, pt.i), y = Y(pt.v) + 10;
+        c.ctx.fillStyle = '#FFFF00';
+        c.ctx.beginPath();
+        c.ctx.moveTo(x, y - 5);
+        c.ctx.lineTo(x - 4, y + 3);
+        c.ctx.lineTo(x + 4, y + 3);
+        c.ctx.closePath();
+        c.ctx.fill();
+      }
+    });
+    // Right-axis labels: latest value chip (line color) + 0 chip (red).
+    // Larger value on top; never overlap (same stack-shift as volume).
+    const lastPt = pts[pts.length - 1];
+    const chips = [
+      { val: lastPt.v, text: lastPt.v.toFixed(5),
+        bg: lastPt.v > 0 ? '#00FF22' : '#FF0000',
+        fg: lastPt.v > 0 ? '#000000' : '#FFFFFF' },
+      { val: 0, text: '0.00000', bg: '#FF0000', fg: '#FFFFFF' }
+    ];
+    chips.sort((a, b) => b.val - a.val);
+    const LH = 15, GAP = LH + 2;
+    const chipYs = chips.map(cc => Y(cc.val)).sort((a, b) => a - b);
+    for (let i = 1; i < chipYs.length; i++) {
+      if (chipYs[i] - chipYs[i - 1] < GAP) chipYs[i] = chipYs[i - 1] + GAP;
+    }
+    if (chipYs.length && chipYs[chipYs.length - 1] + LH / 2 > T + plotH) {
+      const shift = chipYs[chipYs.length - 1] + LH / 2 - (T + plotH);
+      for (let i = 0; i < chipYs.length; i++) chipYs[i] -= shift;
+    }
+    if (chipYs.length && chipYs[0] - LH / 2 < T) {
+      const shift = T - (chipYs[0] - LH / 2);
+      for (let i = 0; i < chipYs.length; i++) chipYs[i] += shift;
+    }
+    // Axis labels (grey) at the grid values, skipped when within 17px
+    // of a chip so no label is covered.
+    c.ctx.font = '11px Arial';
+    c.ctx.textBaseline = 'middle';
+    c.ctx.fillStyle = '#aaa';
+    c.ctx.textAlign = 'left';
+    gridVals.forEach(g => {
+      if (chipYs.some(y => Math.abs(y - g.y) < 17)) return;
+      c.ctx.fillText(fmtNum(g.v, 0), c.cssW - R + 6, g.y);
+    });
+    chips.forEach((cc, k) => {
+      const y = chipYs[k];
+      c.ctx.font = 'bold 10px Arial';
+      c.ctx.textBaseline = 'middle';
+      const w = Math.min(R - 4, c.ctx.measureText(cc.text).width + 8);
+      c.ctx.fillStyle = cc.bg;
+      c.ctx.fillRect(c.cssW - R + 2, y - 7.5, w, 15);
+      c.ctx.fillStyle = cc.fg;
+      c.ctx.textAlign = 'center';
+      c.ctx.fillText(cc.text, c.cssW - R + 2 + w / 2, y + 0.5);
+    });
+    return lastPt.v;
+  }
   const latestScore = drawScoreLayer('stockscorechart', scoreHistory);
   const latestScoreLong = drawScoreLayer('stockscorelongchart', scoreLongHistory);
   // Info line: symbol + latest OHLC + change.
@@ -1552,7 +1729,8 @@ function drawStockChart() {
 // Block 3 tabs (Dat 2026-11-21): Sức mạnh / Thân pháp / Sinh khí / Nội
 // công. All tabs show the selected symbol's data. Switching tabs redraws
 // the new tab's layers (a hidden canvas has 0 size, so it must be drawn
-// after it becomes visible). Sinh khí / Nội công have no content yet.
+// after it becomes visible). Sinh khí has no content yet; Nội công
+// (Dat 2026-12-06) has price + volume + S_IntStr.
 const B3_TABS = { sucmanh: 'b3TabSucManh', thanphap: 'b3TabThanPhap', sinhkhi: 'b3TabSinhKhi', noicong: 'b3TabNoiCong' };
 function switchB3Tab(tab) {
   activeStockTab = tab;
@@ -1637,6 +1815,21 @@ function loadScoreLongData() {
   });
 }
 loadScoreLongData();
+// S_IntStr history (Noi cong Layer 3). Loaded once on page load, like
+// stock_ohlc.json (NOT in the 30s refreshAll). If it fails, the S_IntStr
+// layer stays blank and the other layers still work.
+function loadSintStrData() {
+  fetch('sintstr_history.json?t=' + Date.now()).then(r => {
+    if (!r.ok) throw new Error('Không tải được sintstr_history.json');
+    return r.json();
+  }).then(data => {
+    sintstrHistory = data;
+    if (selectedStock) drawStockChart();
+  }).catch(e => {
+    console.warn('S_IntStr history not loaded: ' + e.message);
+  });
+}
+loadSintStrData();
 </script>
 </body>
 </html>
