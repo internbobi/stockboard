@@ -785,7 +785,10 @@ function drawVN30Chart() {
     ctx.lineTo(x + bw / 2, Y(it.close));
     ctx.stroke();
   });
-  // Latest-close chip on the right axis (white bg, black text).
+  // Latest-close chip on the right axis: background = the latest bar's
+  // color (Dat's AmiBroker screenshot, 2026-12-06 — the 1766.97 chip is
+  // red because the last bar is red). Red bg gets white text, green or
+  // white bg gets black text (same rule as the volume chips).
   const last = items[n - 1];
   const y = Y(last.close);
   const LH = 15;
@@ -794,9 +797,10 @@ function drawVN30Chart() {
   ctx.textBaseline = 'middle';
   const w = Math.min(R - 4, ctx.measureText(txt).width + 8);
   const x0 = cssW - R + 2;
-  ctx.fillStyle = '#FFFFFF';
+  const chipBg = last.price_color || '#FFFFFF';
+  ctx.fillStyle = chipBg;
   ctx.fillRect(x0, y - LH / 2, w, LH);
-  ctx.fillStyle = '#000';
+  ctx.fillStyle = chipBg === '#C40000' ? '#FFFFFF' : '#000000';
   ctx.textAlign = 'center';
   ctx.fillText(txt, x0 + w / 2, y + 0.5);
 }
