@@ -1580,6 +1580,9 @@ function drawStockChart() {
   // sintstr_history.json — the page holds values only, no formula).
   // Line: WHITE thin line (Đạt 2026-12-06) — only the dots on the line
   // change color by value; the line itself never turns red/green.
+  // Dots: <= 0 cyan, 0-9.5 pink, 9.5-16.5 green, 16.5-22 yellow,
+  // 22-50 bright green, >= 50 magenta. Green (#00FF22) and yellow
+  // (#FFCC00) are the S-Score (Suc manh Layer 4) colors (Đạt 2026-12-06).
   // (radius 1.2) colored by value: <= 0 cyan, 0-9.5 pink, 9.5-16.5
   // green, 16.5-22 light orange, 22-50 bright green, >= 50 magenta.
   // Yellow up arrow below the point when the value jumped >= 5 from
@@ -1635,14 +1638,16 @@ function drawStockChart() {
       else c.ctx.lineTo(X(c.cv, pt.i), Y(pt.v));
     });
     c.ctx.stroke();
-    // Dots (radius 1.2) colored by value threshold.
+    // Dots (radius 1.2) colored by value threshold. Green and yellow
+    // use the S-Score (Suc manh Layer 4) colors (Dat 2026-12-06) —
+    // the old medium green / light orange were hard to see.
     pts.forEach(pt => {
       const v = pt.v;
       let col;
       if (v <= 0) col = '#00FFFF';
       else if (v < 9.5) col = '#FF8080';
-      else if (v < 16.5) col = '#00AA00';
-      else if (v < 22) col = '#FFA500';
+      else if (v < 16.5) col = '#00FF22';
+      else if (v < 22) col = '#FFCC00';
       else if (v < 50) col = '#00FF22';
       else col = '#FF00FF';
       c.ctx.fillStyle = col;
