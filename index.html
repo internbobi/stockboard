@@ -96,15 +96,24 @@
   .zoom-btn:hover { background: #555; }
   .zoom-close { display: none; }
   #zoomBackdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 1000; display: none; }
-  .block-zoomed { position: fixed !important; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 90vw !important; min-height: 0 !important; max-height: 96vh; overflow-y: auto; z-index: 1001; background: #000; border: 1px solid #555; border-radius: 10px; box-shadow: 0 0 60px rgba(0,0,0,0.9); padding: 12px 16px !important; }
+  .block-zoomed { position: fixed !important; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 90vw !important; min-height: 0 !important; max-height: 96vh; overflow-y: auto; z-index: 1001; background: #000; border: 1px solid #555; border-radius: 10px; box-shadow: 0 0 60px rgba(0,0,0,0.9); padding: 10px 16px !important; }
   .block-zoomed .zoom-close { display: inline-block; }
   /* The block's fonts use cqw (they scale with the block's width), so
      cap them in zoom mode — otherwise the title/buttons would balloon
      ~2.7x at 90vw and crowd out the charts. */
-  .block-zoomed h1 { font-size: 28px; margin: 6px 0 10px; }
-  .block-zoomed .tab-toggle button, .block-zoomed .setup-toggle button { font-size: 16px; }
-  .block-zoomed .tf-toggle button { font-size: 13px; }
-  .block-zoomed .vninfo, .block-zoomed .stockinfo { font-size: 14px; }
+  .block-zoomed h1 { font-size: 24px; margin: 4px 0 6px; }
+  .block-zoomed .tab-toggle { margin: 0 0 4px; }
+  .block-zoomed .tab-toggle button, .block-zoomed .setup-toggle button { font-size: 15px; padding: 2px 10px; }
+  .block-zoomed .tf-toggle { margin: 0 0 4px; }
+  .block-zoomed .tf-toggle button { font-size: 12px; padding: 1px 8px; }
+  .block-zoomed .vninfo, .block-zoomed .stockinfo { font-size: 13px; margin: 2px 0 4px; }
+  /* Fit all 5 layers without scrolling (Dat 2026-12-06): in zoom mode
+     the canvases are a little shorter (Layer 1 26vh, sub-layers 9vh)
+     and the title/buttons/info lines are tightened, so the whole block
+     fits in 96vh on ordinary screens. The draw code sizes canvases
+     from clientHeight, so it follows the new heights on redraw. */
+  .market.block-zoomed canvas, .stock.block-zoomed canvas { height: 26vh; }
+  .market.block-zoomed canvas.pct-chart, .stock.block-zoomed canvas.stock-sub { height: 9vh; }
 </style>
 </head>
 <body>
