@@ -1644,14 +1644,13 @@ function drawStockChart() {
         c.ctx.fill();
       }
     });
-    // Right-axis labels: latest value chip (line color) + 0 chip (red).
-    // Larger value on top; never overlap (same stack-shift as volume).
+    // Right-axis label: latest value chip (line color). No chip for 0 —
+    // the red zero line is only a reference (Đạt 2026-12-06).
     const lastPt = pts[pts.length - 1];
     const chips = [
       { val: lastPt.v, text: lastPt.v.toFixed(5),
         bg: lastPt.v > 0 ? '#00FF22' : '#FF0000',
-        fg: lastPt.v > 0 ? '#000000' : '#FFFFFF' },
-      { val: 0, text: '0.00000', bg: '#FF0000', fg: '#FFFFFF' }
+        fg: lastPt.v > 0 ? '#000000' : '#FFFFFF' }
     ];
     chips.sort((a, b) => b.val - a.val);
     const LH = 15, GAP = LH + 2;
