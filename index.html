@@ -377,6 +377,30 @@ const PAD_BARS = 15;
 // window changes. 3M ~ 63 trading days, 6M ~ 126, 1Y ~ 250.
 const TF_BARS = { '3M': 63, '6M': 126, '1Y': 250 };
 function tfBars(tf) { return TF_BARS[tf] || 250; }
+// ---- Mouse hover crosshair (Dat 2026-12-07), like the PS-Test page ----
+// Hovering over any layer draws a dashed white vertical line on every
+// layer of the same block, and the info lines + right-axis value labels
+// show the hovered day's values instead of the latest day's. Moving the
+// mouse out returns to the latest day. Hover only — no click/drag.
+// All charts in a block share L=6, R=62 and the same bar window, so one
+// index maps to the same date on every layer.
+function hoverIdxFromX(mx, cssW, n) {
+  const plotW = cssW - 6 - 62;
+  if (mx < 6 || mx > cssW - 62) return null;
+  const idx = Math.floor((mx - 6) / plotW * (n + PAD_BARS));
+  if (idx < 0 || idx >= n) return null;
+  return idx;
+}
+function hoverX(cssW, n, idx) {
+  return 6 + (idx + 0.5) * (cssW - 6 - 62) / (n + PAD_BARS);
+}
+function drawHoverLine(ctx, x, T, plotH) {
+  ctx.strokeStyle = '#FFFFFF';
+  ctx.lineWidth = 1;
+  ctx.setLineDash([4, 4]);
+  ctx.beginPath(); ctx.moveTo(x, T); ctx.lineTo(x, T + plotH); ctx.stroke();
+  ctx.setLineDash([]);
+}
 let b1Timeframe = '1Y';
 function fmtNum(x, dec) {
   return x.toLocaleString('en-US', {minimumFractionDigits: dec, maximumFractionDigits: dec});
@@ -488,13 +512,14 @@ function drawVNChart(canvasId) {
   });
   // Value labels on the right price axis: VN Index (white bg) + 4 MA values
   // (bg = line color), black bold text. May overlap the axis tick marks.
-  const last = items[n - 1];
+  // On hover, the labels show the hovered day's values, not the latest.
+  const ref = (b1Hover != null && b1Hover < n) ? items[b1Hover] : items[n - 1];
   const vlabels = [
-    { v: last.close, bg: '#FFFFFF' },
-    { v: last.ma10, bg: last.ma10_color },
-    { v: last.ma50, bg: '#00FF22' },
-    { v: last.ma150, bg: '#FFCC00' },
-    { v: last.ma200, bg: '#C40000' },
+    { v: ref.close, bg: '#FFFFFF' },
+    { v: ref.ma10, bg: ref.ma10_color },
+    { v: ref.ma50, bg: '#00FF22' },
+    { v: ref.ma150, bg: '#FFCC00' },
+    { v: ref.ma200, bg: '#C40000' },
   ].filter(l => l.v != null);
   const LH = 15;
   const GAP = LH + 2; // 2px gap: labels never touch or overlap, all stay visible;
@@ -525,6 +550,8 @@ function drawVNChart(canvasId) {
     ctx.textAlign = 'center';
     ctx.fillText(txt, x0 + w / 2, y + 0.5);
   });
+  // Hover crosshair: dashed white vertical line through the hovered bar.
+  if (b1Hover != null && b1Hover < n) drawHoverLine(ctx, X(b1Hover), T, plotH);
 }
 function loadVNChart() {
   fetch('vnindex.json?t=' + Date.now()).then(r => {
@@ -532,14 +559,7 @@ function loadVNChart() {
     return r.json();
   }).then(data => {
     vnData = data;
-    const l = data.latest;
-    document.getElementById('vninfo').innerHTML =
-      'VNINDEX ' + l.date.split('-').reverse().join('/') +
-      ' &nbsp;|&nbsp; Open ' + fmtNum(l.open, 2) +
-      ', High ' + fmtNum(l.high, 2) +
-      ', Low ' + fmtNum(l.low, 2) +
-      ', Close ' + fmtNum(l.close, 2) +
-      ' (' + (l.change_pct > 0 ? '+' : '') + l.change_pct.toFixed(2) + '%)';
+    setVNInfo();
     drawVNChart();
   }).catch(e => {
     document.getElementById('vninfo').textContent = 'Chưa có dữ liệu: ' + e.message;
@@ -628,14 +648,15 @@ function drawIndexVolume(data, canvasId, infoId) {
   // Right-axis value labels: latest volume (chip colored with that bar's
   // color) + latest MA(20) (white chip). Larger value on top, never
   // overlap — same stack-shift placement as the VNINDEX right-axis labels.
-  const last = items[n - 1];
+  // On hover, the chips show the hovered day's values, not the latest.
+  const ref = (b1Hover != null && b1Hover < n) ? items[b1Hover] : items[n - 1];
   const chips = [];
-  if (last.volume != null) {
-    chips.push({ val: last.volume, text: fmtNum(last.volume, 0),
-                 bg: last.color, fg: last.color === '#C40000' ? '#FFFFFF' : '#000000' });
+  if (ref.volume != null) {
+    chips.push({ val: ref.volume, text: fmtNum(ref.volume, 0),
+                 bg: ref.color, fg: ref.color === '#C40000' ? '#FFFFFF' : '#000000' });
   }
-  if (last.vol_ma20 != null) {
-    chips.push({ val: last.vol_ma20, text: fmtNum(last.vol_ma20, 0),
+  if (ref.vol_ma20 != null) {
+    chips.push({ val: ref.vol_ma20, text: fmtNum(ref.vol_ma20, 0),
                  bg: '#FFFFFF', fg: '#000000' });
   }
   chips.sort((a, b) => b.val - a.val);
@@ -680,9 +701,11 @@ function drawIndexVolume(data, canvasId, infoId) {
   // Info line above the volume chart, like Block 3 Layer 2.
   const volInfo = document.getElementById(infoId);
   if (volInfo) {
-    volInfo.textContent = 'Vol: ' + fmtNum(last.volume, 0) +
-      (last.vol_ma20 != null ? ' | MA(20): ' + fmtNum(last.vol_ma20, 0) : '');
+    volInfo.textContent = 'Vol: ' + fmtNum(ref.volume, 0) +
+      (ref.vol_ma20 != null ? ' | MA(20): ' + fmtNum(ref.vol_ma20, 0) : '');
   }
+  // Hover crosshair: dashed white vertical line through the hovered bar.
+  if (b1Hover != null && b1Hover < n) drawHoverLine(ctx, X(b1Hover), T, plotH);
 }
 function drawVN30Volume() {
   drawIndexVolume(vn30Data, 'vn30volchart', 'vn30volinfo');
@@ -778,20 +801,23 @@ function drawVN30Chart() {
   // color (Dat's AmiBroker screenshot, 2026-12-06 — the 1766.97 chip is
   // red because the last bar is red). Red bg gets white text, green or
   // white bg gets black text (same rule as the volume chips).
-  const last = items[n - 1];
-  const y = Y(last.close);
+  // On hover, the chip shows the hovered day's close and color.
+  const ref = (b1Hover != null && b1Hover < n) ? items[b1Hover] : items[n - 1];
+  const y = Y(ref.close);
   const LH = 15;
-  const txt = fmtNum(last.close, 2);
+  const txt = fmtNum(ref.close, 2);
   ctx.font = 'bold 10px Arial';
   ctx.textBaseline = 'middle';
   const w = Math.min(R - 4, ctx.measureText(txt).width + 8);
   const x0 = cssW - R + 2;
-  const chipBg = last.price_color || '#FFFFFF';
+  const chipBg = ref.price_color || '#FFFFFF';
   ctx.fillStyle = chipBg;
   ctx.fillRect(x0, y - LH / 2, w, LH);
   ctx.fillStyle = chipBg === '#C40000' ? '#FFFFFF' : '#000000';
   ctx.textAlign = 'center';
   ctx.fillText(txt, x0 + w / 2, y + 0.5);
+  // Hover crosshair: dashed white vertical line through the hovered bar.
+  if (b1Hover != null && b1Hover < n) drawHoverLine(ctx, X(b1Hover), T, plotH);
 }
 function loadVN30Chart() {
   fetch('vn30.json?t=' + Date.now()).then(r => {
@@ -799,14 +825,7 @@ function loadVN30Chart() {
     return r.json();
   }).then(data => {
     vn30Data = data;
-    const l = data.latest;
-    document.getElementById('vn30info').innerHTML =
-      'VN30 ' + l.date.split('-').reverse().join('/') +
-      ' &nbsp;|&nbsp; Open ' + fmtNum(l.open, 2) +
-      ', High ' + fmtNum(l.high, 2) +
-      ', Low ' + fmtNum(l.low, 2) +
-      ', Close ' + fmtNum(l.close, 2) +
-      ' (' + (l.change_pct > 0 ? '+' : '') + l.change_pct.toFixed(2) + '%)';
+    setVN30Info();
     if (typeof activeB1Tab !== 'undefined' && activeB1Tab === 'vn30') {
       drawVN30Chart();
       drawVN30Volume();
@@ -850,11 +869,124 @@ const B1_TF = { '3M': 'b1Tf3M', '6M': 'b1Tf6M', '1Y': 'b1Tf1Y' };
 Object.keys(B1_TF).forEach(tf => {
   document.getElementById(B1_TF[tf]).addEventListener('click', () => {
     b1Timeframe = tf;
+    b1Hover = null; // new window — the hovered date no longer maps
     Object.values(B1_TF).forEach(id => document.getElementById(id).classList.remove('on'));
     document.getElementById(B1_TF[tf]).classList.add('on');
     drawActiveB1Tab();
   });
 });
+// ---- Block 1 hover crosshair (Dat 2026-12-07) ----
+let b1Hover = null; // sliced index into the current Block 1 window, or null
+function b1HoverN() {
+  const d = (typeof activeB1Tab !== 'undefined' && activeB1Tab === 'vn30') ? vn30Data : vnData;
+  if (!d || !d.items) return 0;
+  return d.items.slice(-tfBars(b1Timeframe)).length;
+}
+// The hovered (or latest) item of a full items array, with its previous
+// bar for the % change. `hoverIdx` is an index into the sliced window.
+function b1HoverItem(fullItems, hoverIdx) {
+  if (!fullItems || !fullItems.length) return null;
+  const n = Math.min(fullItems.length, tfBars(b1Timeframe));
+  const start = fullItems.length - n;
+  const fi = (hoverIdx != null && hoverIdx >= 0 && hoverIdx < n) ? start + hoverIdx : fullItems.length - 1;
+  return { item: fullItems[fi], prev: fi > 0 ? fullItems[fi - 1] : null };
+}
+function b1ChgPct(item, prev) {
+  if (!item || !prev || !prev.close) return 0;
+  return (item.close / prev.close - 1) * 100;
+}
+function setVNInfo() {
+  if (!vnData) return;
+  const r = b1HoverItem(vnData.items, b1Hover);
+  if (!r) return;
+  const l = r.item, chg = b1ChgPct(l, r.prev);
+  document.getElementById('vninfo').innerHTML =
+    'VNINDEX ' + l.date.split('-').reverse().join('/') +
+    ' &nbsp;|&nbsp; Open ' + fmtNum(l.open, 2) +
+    ', High ' + fmtNum(l.high, 2) +
+    ', Low ' + fmtNum(l.low, 2) +
+    ', Close ' + fmtNum(l.close, 2) +
+    ' (' + (chg > 0 ? '+' : '') + chg.toFixed(2) + '%)';
+}
+function setPctInfo(infoId, canvasId, strongName, weakName) {
+  const data = (typeof pctLayers !== 'undefined') ? pctLayers[canvasId] : null;
+  if (!data || !data.items) return;
+  const r = b1HoverItem(data.items, b1Hover);
+  if (!r) return;
+  const l = r.item;
+  document.getElementById(infoId).innerHTML =
+    strongName + ': <span style="color:#00FF22">' + l.pct_above.toFixed(2) + '%</span>' +
+    ' &nbsp;|&nbsp; ' + weakName + ': <span style="color:#C40000">' + l.pct_below.toFixed(2) + '%</span>';
+}
+function setTMA5Info() {
+  if (typeof tma5Data === 'undefined' || !tma5Data || !tma5Data.items) return;
+  const all = tma5Data.items, nAll = all.length;
+  const baseIdx = all.findIndex(it => it.date >= tma5Data.from);
+  const startIdx = Math.max(baseIdx >= 0 ? baseIdx : 0, nAll - tfBars(b1Timeframe));
+  const n = nAll - startIdx;
+  const fi = (b1Hover != null && b1Hover >= 0 && b1Hover < n) ? startIdx + b1Hover : nAll - 1;
+  const it = all[fi];
+  const prev = fi > 0 ? all[fi - 1] : null;
+  const chgT = prev ? it.v3t - prev.v3t : 0;
+  const chgG = prev ? it.v3g - prev.v3g : 0;
+  // HHV(260) up to the hovered day (same window as the drawn dashed lines).
+  let hhvT = 0, hhvG = 0;
+  for (let k = Math.max(0, fi - 259); k <= fi; k++) {
+    hhvT = Math.max(hhvT, all[k].v3t);
+    hhvG = Math.max(hhvG, all[k].v3g);
+  }
+  const fmtChg = c => '(' + (c > 0 ? '+' : '') + c + ')';
+  document.getElementById('tma5info').innerHTML =
+    'V3T: <span style="color:#FF00FF">' + it.v3t + fmtChg(chgT) + '</span>' +
+    ' &nbsp;|&nbsp; 52WH_V3T: <span style="color:#FF00FF">' + hhvT + '</span>' +
+    ' &nbsp;|&nbsp; V3G: <span style="color:#00FFFF">' + it.v3g + fmtChg(chgG) + '</span>' +
+    ' &nbsp;|&nbsp; 52WH_V3G: <span style="color:#00FFFF">' + hhvG + '</span>';
+}
+function setVN30Info() {
+  if (!vn30Data) return;
+  const r = b1HoverItem(vn30Data.items, b1Hover);
+  if (!r) return;
+  const l = r.item, chg = b1ChgPct(l, r.prev);
+  document.getElementById('vn30info').innerHTML =
+    'VN30 ' + l.date.split('-').reverse().join('/') +
+    ' &nbsp;|&nbsp; Open ' + fmtNum(l.open, 2) +
+    ', High ' + fmtNum(l.high, 2) +
+    ', Low ' + fmtNum(l.low, 2) +
+    ', Close ' + fmtNum(l.close, 2) +
+    ' (' + (chg > 0 ? '+' : '') + chg.toFixed(2) + '%)';
+}
+function updateB1HoverInfo() {
+  setVNInfo();
+  setPctInfo('ema50info', 'ema50chart', 'MidStrong', 'MidWeak');
+  setPctInfo('ema200info', 'ema200chart', 'LongStrong', 'LongWeak');
+  setPctInfo('tma4info', 'tma4chart', '%VT', '%VG');
+  setTMA5Info();
+  setVN30Info();
+}
+function setB1Hover(idx) {
+  if (idx === b1Hover) return;
+  b1Hover = idx;
+  updateB1HoverInfo();
+  drawActiveB1Tab();
+}
+function clearB1Hover() {
+  if (b1Hover === null) return;
+  b1Hover = null;
+  updateB1HoverInfo();
+  drawActiveB1Tab();
+}
+function attachB1Hover(canvasId) {
+  const cv = document.getElementById(canvasId);
+  if (!cv) return;
+  cv.addEventListener('mousemove', e => {
+    const r = cv.getBoundingClientRect();
+    const n = b1HoverN();
+    if (!n) return;
+    setB1Hover(hoverIdxFromX(e.clientX - r.left, r.width, n));
+  });
+  cv.addEventListener('mouseleave', () => clearB1Hover());
+}
+['vnchart', 'ema50chart', 'ema200chart', 'tma4chart', 'tma5chart', 'vn30chart', 'vn30volchart'].forEach(attachB1Hover);
 let vnResizeT = null;
 window.addEventListener('resize', () => {
   clearTimeout(vnResizeT);
@@ -981,10 +1113,11 @@ function drawPctChart(cv, data) {
   // Value labels on the right value axis: above (green bg) + below (red bg),
   // black bold text. Same rules as Layer 1: bg = line color, sorted by value
   // (larger on top), never overlap.
-  const last = items[n - 1];
+  // On hover, the labels show the hovered day's values, not the latest.
+  const ref = (b1Hover != null && b1Hover < n) ? items[b1Hover] : items[n - 1];
   const vlabels = [
-    { v: last.pct_above, bg: '#00FF22' },
-    { v: last.pct_below, bg: '#C40000' },
+    { v: ref.pct_above, bg: '#00FF22' },
+    { v: ref.pct_below, bg: '#C40000' },
   ].filter(l => l.v != null);
   const LH = 15;
   const GAP = LH + 2;
@@ -1014,6 +1147,8 @@ function drawPctChart(cv, data) {
     ctx.textAlign = 'center';
     ctx.fillText(txt, x0 + w / 2, y + 0.5);
   });
+  // Hover crosshair: dashed white vertical line through the hovered bar.
+  if (b1Hover != null && b1Hover < n) drawHoverLine(ctx, X(b1Hover), T, plotH);
 }
 function loadPctChart(file, infoId, canvasId, strongName, weakName) {
   fetch(file + '?t=' + Date.now()).then(r => {
@@ -1021,10 +1156,7 @@ function loadPctChart(file, infoId, canvasId, strongName, weakName) {
     return r.json();
   }).then(data => {
     pctLayers[canvasId] = data;
-    const l = data.latest;
-    document.getElementById(infoId).innerHTML =
-      strongName + ': <span style="color:#00FF22">' + l.pct_above.toFixed(2) + '%</span>' +
-      ' &nbsp;|&nbsp; ' + weakName + ': <span style="color:#C40000">' + l.pct_below.toFixed(2) + '%</span>';
+    setPctInfo(infoId, canvasId, strongName, weakName);
     drawPctChart(document.getElementById(canvasId), data);
   }).catch(e => {
     document.getElementById(infoId).textContent = 'Chưa có dữ liệu: ' + e.message;
@@ -1181,11 +1313,13 @@ function drawTMA5Chart(cv, data) {
   // Value labels on the right value axis: V3T + 52WH_V3T (magenta bg),
   // V3G + 52WH_V3G (cyan bg), black bold text. Same rules as Layer 1:
   // bg = line color, sorted by value (larger on top), never overlap.
-  const last = show[n - 1];
-  const fi = startIdx + n - 1;
+  // On hover, the labels show the hovered day's values, not the latest.
+  const refIdx = (b1Hover != null && b1Hover < n) ? b1Hover : n - 1;
+  const ref = show[refIdx];
+  const fi = startIdx + refIdx;
   const vlabels = [
-    { v: last.v3t, bg: '#FF00FF' },
-    { v: last.v3g, bg: '#00FFFF' },
+    { v: ref.v3t, bg: '#FF00FF' },
+    { v: ref.v3g, bg: '#00FFFF' },
     { v: hhv260t[fi], bg: '#FF00FF' },
     { v: hhv260g[fi], bg: '#00FFFF' },
   ].filter(l => l.v != null);
@@ -1217,6 +1351,8 @@ function drawTMA5Chart(cv, data) {
     ctx.textAlign = 'center';
     ctx.fillText(txt, x0 + w / 2, y + 0.5);
   });
+  // Hover crosshair: dashed white vertical line through the hovered bar.
+  if (b1Hover != null && b1Hover < n) drawHoverLine(ctx, X(b1Hover), T, plotH);
 }
 function loadTMA() {
   fetch('tma_counts.json?t=' + Date.now()).then(r => {
@@ -1229,19 +1365,11 @@ function loadTMA() {
       items: show.map(it => ({ date: it.date, pct_above: it.pct_vt, pct_below: it.pct_vg })),
     };
     pctLayers['tma4chart'] = pct4;
-    const l = data.latest;
-    document.getElementById('tma4info').innerHTML =
-      '%VT: <span style="color:#00FF22">' + l.pct_vt.toFixed(2) + '%</span>' +
-      ' &nbsp;|&nbsp; %VG: <span style="color:#C40000">' + l.pct_vg.toFixed(2) + '%</span>';
+    setPctInfo('tma4info', 'tma4chart', '%VT', '%VG');
     drawPctChart(document.getElementById('tma4chart'), pct4);
     // Layer 5: V3T / V3G counts.
     tma5Data = data;
-    const fmtChg = c => '(' + (c > 0 ? '+' : '') + c + ')';
-    document.getElementById('tma5info').innerHTML =
-      'V3T: <span style="color:#FF00FF">' + l.v3t + fmtChg(l.v3t_chg) + '</span>' +
-      ' &nbsp;|&nbsp; 52WH_V3T: <span style="color:#FF00FF">' + l.hhv260_v3t + '</span>' +
-      ' &nbsp;|&nbsp; V3G: <span style="color:#00FFFF">' + l.v3g + fmtChg(l.v3g_chg) + '</span>' +
-      ' &nbsp;|&nbsp; 52WH_V3G: <span style="color:#00FFFF">' + l.hhv260_v3g + '</span>';
+    setTMA5Info();
     drawTMA5Chart(document.getElementById('tma5chart'), data);
   }).catch(e => {
     document.getElementById('tma4info').textContent = 'Chưa có dữ liệu: ' + e.message;
@@ -1270,6 +1398,12 @@ let momentumHistory = null; // momentum_history.json: {symbol: {dates, rsi, gree
 // 'sinhkhi', 'noicong. All tabs show the selected symbol's data.
 let activeStockTab = 'sucmanh';
 let selectedStock = null;
+// Block 3 hover crosshair (Dat 2026-12-07), like Block 1: hovering over
+// any layer draws a dashed white vertical line on every layer of the
+// active tab, and the info lines + right-axis labels show the hovered
+// day's values. b3Hover is an index into the displayed bars (or null).
+let b3Hover = null;
+let b3BarCount = 0;
 // Score dot colors (Dat 2026-11-21): the day's Setup 1 group. A day the
 // symbol was ranked but below the top 30% (group null) gets cyan.
 const SCORE_DOT_COLORS = { 'Top 10%': '#FF00FF', 'Top 20%': '#00FF22', 'Top 30%': '#FFCC00' };
@@ -1320,6 +1454,12 @@ function drawStockChart() {
   const bars = stockDisplayBars(h);
   const n = bars.length;
   if (!n) return;
+  b3BarCount = n;
+  // Hovered (or latest) bar: info lines + right-axis labels show this
+  // bar's values, and the crosshair sits at its x on every layer.
+  const refIdx = (b3Hover != null && b3Hover < n) ? b3Hover : n - 1;
+  const ref = bars[refIdx];
+  const refPrev = refIdx > 0 ? bars[refIdx - 1] : null;
   // Block 3 tabs (Dat 2026-11-21): Sức mạnh draws all 5 layers to the
   // stock* canvases; Thân pháp draws only price + volume to its own
   // canvases (tpchart / tpvolchart), for the same selected symbol.
@@ -1417,17 +1557,19 @@ function drawStockChart() {
       p.ctx.stroke();
     });
     // Latest close label (white bg, black text) on the right axis.
-    const last = bars[n - 1];
-    const ly = Y(last.close);
+    // On hover, the label shows the hovered day's close.
+    const ly = Y(ref.close);
     p.ctx.font = 'bold 10px Arial';
     p.ctx.textBaseline = 'middle';
-    const txt = fmtNum(last.close, 2);
+    const txt = fmtNum(ref.close, 2);
     const w = Math.min(R - 4, p.ctx.measureText(txt).width + 8);
     p.ctx.fillStyle = '#FFFFFF';
     p.ctx.fillRect(p.cssW - R + 2, ly - 7.5, w, 15);
     p.ctx.fillStyle = '#000';
     p.ctx.textAlign = 'center';
     p.ctx.fillText(txt, p.cssW - R + 2 + w / 2, ly + 0.5);
+    // Hover crosshair: dashed white vertical line through the hovered bar.
+    if (b3Hover != null && b3Hover < n) drawHoverLine(p.ctx, X(p.cv, b3Hover), T, plotH);
   }
   // ---- Layer 2: daily matched volume (same time axis) ----
   const v = setupCanvas(volId);
@@ -1468,14 +1610,14 @@ function drawStockChart() {
     // stack up/down if it would run off the plot. (A per-label clamp
     // collapses two close values onto the same row at the bottom of the
     // chart — that was the overlap bug.)
-    const last = bars[n - 1];
+    // On hover, the chips show the hovered day's values, not the latest.
     const chips = [];
-    if (last.volume != null) {
-      chips.push({ val: last.volume, text: fmtNum(last.volume, 0),
-                   bg: last.color, fg: last.color === '#C40000' ? '#FFFFFF' : '#000000' });
+    if (ref.volume != null) {
+      chips.push({ val: ref.volume, text: fmtNum(ref.volume, 0),
+                   bg: ref.color, fg: ref.color === '#C40000' ? '#FFFFFF' : '#000000' });
     }
-    if (last.ma20vol != null) {
-      chips.push({ val: last.ma20vol, text: fmtNum(last.ma20vol, 0),
+    if (ref.ma20vol != null) {
+      chips.push({ val: ref.ma20vol, text: fmtNum(ref.ma20vol, 0),
                    bg: '#FFFFFF', fg: '#000000' });
     }
     chips.sort((a, b) => b.val - a.val);
@@ -1515,26 +1657,26 @@ function drawStockChart() {
       v.ctx.textAlign = 'center';
       v.ctx.fillText(c.text, v.cssW - R + 2 + w / 2, y + 0.5);
     });
+    // Hover crosshair: dashed white vertical line through the hovered bar.
+    if (b3Hover != null && b3Hover < n) drawHoverLine(v.ctx, X(v.cv, b3Hover), T, plotH);
   }
   // Thân pháp tab: price + volume only (Dat 2026-11-21). Its info lines
   // are the tab's own (tpinfo / tpvolinfo), same text as the Sức mạnh
   // ones. Layers 3-5 below run only for Sức mạnh.
   if (isTP) {
-    const lastTP = bars[n - 1];
-    const prevTP = n > 1 ? bars[n - 2] : null;
-    const chgTP = prevTP ? (lastTP.close / prevTP.close - 1) * 100 : 0;
-    const dstrTP = lastTP.date.split('-').reverse().join('/');
+    const chgTP = refPrev ? (ref.close / refPrev.close - 1) * 100 : 0;
+    const dstrTP = ref.date.split('-').reverse().join('/');
     document.getElementById('tpinfo').textContent =
       selectedStock + ' ' + dstrTP +
-      ' | O ' + fmtNum(lastTP.open, 2) + ', H ' + fmtNum(lastTP.high, 2) +
-      ', L ' + fmtNum(lastTP.low, 2) + ', C ' + fmtNum(lastTP.close, 2) +
+      ' | O ' + fmtNum(ref.open, 2) + ', H ' + fmtNum(ref.high, 2) +
+      ', L ' + fmtNum(ref.low, 2) + ', C ' + fmtNum(ref.close, 2) +
       ' (' + (chgTP >= 0 ? '+' : '') + chgTP.toFixed(2) + '%)' +
-      ' | Vol ' + fmtNum(lastTP.volume, 0) +
-      (lastTP.rsi != null ? ' | Momentum ' + lastTP.rsi.toFixed(1) : '');
+      ' | Vol ' + fmtNum(ref.volume, 0) +
+      (ref.rsi != null ? ' | Momentum ' + ref.rsi.toFixed(1) : '');
     const tpVolInfo = document.getElementById('tpvolinfo');
     if (tpVolInfo) {
-      tpVolInfo.textContent = 'Vol: ' + fmtNum(lastTP.volume, 0) +
-        (lastTP.ma20vol != null ? ' | MA(20): ' + fmtNum(lastTP.ma20vol, 0) : '');
+      tpVolInfo.textContent = 'Vol: ' + fmtNum(ref.volume, 0) +
+        (ref.ma20vol != null ? ' | MA(20): ' + fmtNum(ref.ma20vol, 0) : '');
     }
     return;
   }
@@ -1543,21 +1685,19 @@ function drawStockChart() {
   // (ncinfo / ncvolinfo / ncsintstrinfo). Layers 3-5 below (Momentum,
   // S-Score, L-Score) run only for Sức mạnh.
   if (isNC) {
-    const lastNC = bars[n - 1];
-    const prevNC = n > 1 ? bars[n - 2] : null;
-    const chgNC = prevNC ? (lastNC.close / prevNC.close - 1) * 100 : 0;
-    const dstrNC = lastNC.date.split('-').reverse().join('/');
+    const chgNC = refPrev ? (ref.close / refPrev.close - 1) * 100 : 0;
+    const dstrNC = ref.date.split('-').reverse().join('/');
     document.getElementById('ncinfo').textContent =
       selectedStock + ' ' + dstrNC +
-      ' | O ' + fmtNum(lastNC.open, 2) + ', H ' + fmtNum(lastNC.high, 2) +
-      ', L ' + fmtNum(lastNC.low, 2) + ', C ' + fmtNum(lastNC.close, 2) +
+      ' | O ' + fmtNum(ref.open, 2) + ', H ' + fmtNum(ref.high, 2) +
+      ', L ' + fmtNum(ref.low, 2) + ', C ' + fmtNum(ref.close, 2) +
       ' (' + (chgNC >= 0 ? '+' : '') + chgNC.toFixed(2) + '%)' +
-      ' | Vol ' + fmtNum(lastNC.volume, 0) +
-      (lastNC.rsi != null ? ' | Momentum ' + lastNC.rsi.toFixed(1) : '');
+      ' | Vol ' + fmtNum(ref.volume, 0) +
+      (ref.rsi != null ? ' | Momentum ' + ref.rsi.toFixed(1) : '');
     const ncVolInfo = document.getElementById('ncvolinfo');
     if (ncVolInfo) {
-      ncVolInfo.textContent = 'Vol: ' + fmtNum(lastNC.volume, 0) +
-        (lastNC.ma20vol != null ? ' | MA(20): ' + fmtNum(lastNC.ma20vol, 0) : '');
+      ncVolInfo.textContent = 'Vol: ' + fmtNum(ref.volume, 0) +
+        (ref.ma20vol != null ? ' | MA(20): ' + fmtNum(ref.ma20vol, 0) : '');
     }
     const latestSintStr = drawSintStrLayer('ncsintstrchart', sintstrHistory);
     const ncSintStrInfo = document.getElementById('ncsintstrinfo');
@@ -1607,12 +1747,12 @@ function drawStockChart() {
       prev = { i, rsi: b.rsi };
     });
     // Latest RSI label (white bg, black text).
-    const last = bars[n - 1];
-    if (last.rsi != null) {
-      const ly = Y(last.rsi);
+    // On hover, the label shows the hovered day's Momentum.
+    if (ref.rsi != null) {
+      const ly = Y(ref.rsi);
       r.ctx.font = 'bold 10px Arial';
       r.ctx.textBaseline = 'middle';
-      const txt = last.rsi.toFixed(1);
+      const txt = ref.rsi.toFixed(1);
       const w = Math.min(R - 4, r.ctx.measureText(txt).width + 8);
       r.ctx.fillStyle = '#FFFFFF';
       r.ctx.fillRect(r.cssW - R + 2, ly - 7.5, w, 15);
@@ -1620,6 +1760,8 @@ function drawStockChart() {
       r.ctx.textAlign = 'center';
       r.ctx.fillText(txt, r.cssW - R + 2 + w / 2, ly + 0.5);
     }
+    // Hover crosshair: dashed white vertical line through the hovered bar.
+    if (b3Hover != null && b3Hover < n) drawHoverLine(r.ctx, X(r.cv, b3Hover), T, plotH);
   }
   // ---- Layers 4 & 5: Score lines (Dat 2026-11-21) ----
   // The symbol's daily Score, white thin line; dots (radius 1.2, same
@@ -1679,7 +1821,11 @@ function drawStockChart() {
       c.ctx.fill();
     });
     // Latest Score label (white bg, black text) on the right axis.
-    const lastPt = pts[pts.length - 1];
+    // On hover, the label + returned value follow the hovered day (the
+    // most recent point at or before it), not the latest day.
+    const lastPt = (b3Hover != null)
+      ? ([...pts].reverse().find(pt => pt.i <= b3Hover) || pts[pts.length - 1])
+      : pts[pts.length - 1];
     const ly = Y(lastPt.score);
     c.ctx.font = 'bold 10px Arial';
     c.ctx.textBaseline = 'middle';
@@ -1690,6 +1836,8 @@ function drawStockChart() {
     c.ctx.fillStyle = '#000';
     c.ctx.textAlign = 'center';
     c.ctx.fillText(txt, c.cssW - R + 2 + w / 2, ly + 0.5);
+    // Hover crosshair: dashed white vertical line through the hovered bar.
+    if (b3Hover != null && b3Hover < n) drawHoverLine(c.ctx, X(c.cv, b3Hover), T, plotH);
     return lastPt.score;
   }
   // ---- Nội công Layer 3: S_IntStr (Dat 2026-12-06) ----
@@ -1780,7 +1928,11 @@ function drawStockChart() {
     });
     // Right-axis label: latest value chip (line color). No chip for 0 —
     // the red zero line is only a reference (Đạt 2026-12-06).
-    const lastPt = pts[pts.length - 1];
+    // On hover, the chip + returned value follow the hovered day (the
+    // most recent point at or before it), not the latest day.
+    const lastPt = (b3Hover != null)
+      ? ([...pts].reverse().find(pt => pt.i <= b3Hover) || pts[pts.length - 1])
+      : pts[pts.length - 1];
     const chips = [
       { val: lastPt.v, text: lastPt.v.toFixed(5),
         bg: lastPt.v > 0 ? '#00FF22' : '#FF0000',
@@ -1821,34 +1973,35 @@ function drawStockChart() {
       c.ctx.textAlign = 'center';
       c.ctx.fillText(cc.text, c.cssW - R + 2 + w / 2, y + 0.5);
     });
+    // Hover crosshair: dashed white vertical line through the hovered bar.
+    if (b3Hover != null && b3Hover < n) drawHoverLine(c.ctx, X(c.cv, b3Hover), T, plotH);
     return lastPt.v;
   }
   const latestScore = drawScoreLayer('stockscorechart', scoreHistory);
   const latestScoreLong = drawScoreLayer('stockscorelongchart', scoreLongHistory);
   // Info line: symbol + latest OHLC + change.
-  const last = bars[n - 1];
-  const prev = n > 1 ? bars[n - 2] : null;
-  const chg = prev ? (last.close / prev.close - 1) * 100 : 0;
-  const dstr = last.date.split('-').reverse().join('/');
+  // On hover, it shows the hovered day's values (ref / refPrev).
+  const chg = refPrev ? (ref.close / refPrev.close - 1) * 100 : 0;
+  const dstr = ref.date.split('-').reverse().join('/');
   document.getElementById('stockinfo').textContent =
     selectedStock + ' ' + dstr +
-    ' | O ' + fmtNum(last.open, 2) + ', H ' + fmtNum(last.high, 2) +
-    ', L ' + fmtNum(last.low, 2) + ', C ' + fmtNum(last.close, 2) +
+    ' | O ' + fmtNum(ref.open, 2) + ', H ' + fmtNum(ref.high, 2) +
+    ', L ' + fmtNum(ref.low, 2) + ', C ' + fmtNum(ref.close, 2) +
     ' (' + (chg >= 0 ? '+' : '') + chg.toFixed(2) + '%)' +
-    ' | Vol ' + fmtNum(last.volume, 0) +
-    (last.rsi != null ? ' | Momentum ' + last.rsi.toFixed(1) : '');
+    ' | Vol ' + fmtNum(ref.volume, 0) +
+    (ref.rsi != null ? ' | Momentum ' + ref.rsi.toFixed(1) : '');
   // Info lines above each sub-layer (Dat 2026-11-21): same centered style
   // and position as the Block 1 layer titles (MidStrong / LongStrong).
   // These lines are also what makes the Block 3 layers line up
   // horizontally with the Block 1 layers (one title line per layer).
   const volInfo = document.getElementById('stockvolinfo');
   if (volInfo) {
-    volInfo.textContent = 'Vol: ' + fmtNum(last.volume, 0) +
-      (last.ma20vol != null ? ' | MA(20): ' + fmtNum(last.ma20vol, 0) : '');
+    volInfo.textContent = 'Vol: ' + fmtNum(ref.volume, 0) +
+      (ref.ma20vol != null ? ' | MA(20): ' + fmtNum(ref.ma20vol, 0) : '');
   }
   const rsiInfo = document.getElementById('stockrsiinfo');
-  if (rsiInfo && last.rsi != null) {
-    rsiInfo.textContent = 'Momentum: ' + last.rsi.toFixed(1);
+  if (rsiInfo && ref.rsi != null) {
+    rsiInfo.textContent = 'Momentum: ' + ref.rsi.toFixed(1);
   }
   const scoreInfo = document.getElementById('stockscoreinfo');
   if (scoreInfo && latestScore != null) {
@@ -1918,13 +2071,38 @@ const B3_TF = { '3M': 'b3Tf3M', '6M': 'b3Tf6M', '1Y': 'b3Tf1Y' };
 Object.keys(B3_TF).forEach(tf => {
   document.getElementById(B3_TF[tf]).addEventListener('click', () => {
     b3Timeframe = tf;
+    b3Hover = null; // new window — the hovered date no longer maps
     Object.values(B3_TF).forEach(id => document.getElementById(id).classList.remove('on'));
     document.getElementById(B3_TF[tf]).classList.add('on');
     drawStockChart();
   });
 });
+// ---- Block 3 hover crosshair (Dat 2026-12-07) ----
+function setB3Hover(idx) {
+  if (idx === b3Hover) return;
+  b3Hover = idx;
+  drawStockChart();
+}
+function clearB3Hover() {
+  if (b3Hover === null) return;
+  b3Hover = null;
+  drawStockChart();
+}
+function attachB3Hover(canvasId) {
+  const cv = document.getElementById(canvasId);
+  if (!cv) return;
+  cv.addEventListener('mousemove', e => {
+    const r = cv.getBoundingClientRect();
+    if (!b3BarCount) return;
+    setB3Hover(hoverIdxFromX(e.clientX - r.left, r.width, b3BarCount));
+  });
+  cv.addEventListener('mouseleave', () => clearB3Hover());
+}
+['stockchart', 'stockvolchart', 'stockrsichart', 'stockscorechart', 'stockscorelongchart',
+ 'tpchart', 'tpvolchart', 'ncchart', 'ncvolchart', 'ncsintstrchart'].forEach(attachB3Hover);
 function selectStock(sym) {
   selectedStock = sym;
+  b3Hover = null; // new symbol — clear the hover
   document.getElementById('stockTitle').value = sym;
   if (stockOHLC) drawStockChart();
   if (typeof renderSetup === 'function') renderSetup();
