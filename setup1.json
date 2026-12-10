@@ -1,13 +1,13 @@
 {
  "date": "2026-12-10",
- "count": 251,
+ "count": 254,
  "cutoffs": {
   "top10": 26,
   "top20": 51,
-  "top30": 76
+  "top30": 77
  },
  "source": "Setup 1 ranking",
- "updated_at": "2026-12-10T14:00:06+07:00",
+ "updated_at": "2026-12-10T14:05:11+07:00",
  "items": [
   {
    "symbol": "KLB",
@@ -50,31 +50,31 @@
    "v10b": false
   },
   {
-   "symbol": "AVG",
+   "symbol": "VPL",
    "rank": 6,
    "diem": 95,
-   "group": "Top 10%",
-   "star": true,
-   "v10b": false
-  },
-  {
-   "symbol": "AMS",
-   "rank": 7,
-   "diem": 94,
-   "group": "Top 10%",
-   "star": false,
-   "v10b": false
-  },
-  {
-   "symbol": "VPL",
-   "rank": 8,
-   "diem": 93,
    "group": "Top 10%",
    "star": false,
    "v10b": true
   },
   {
+   "symbol": "AVG",
+   "rank": 7,
+   "diem": 94,
+   "group": "Top 10%",
+   "star": true,
+   "v10b": false
+  },
+  {
    "symbol": "HNM",
+   "rank": 8,
+   "diem": 93,
+   "group": "Top 10%",
+   "star": false,
+   "v10b": false
+  },
+  {
+   "symbol": "AMS",
    "rank": 9,
    "diem": 92,
    "group": "Top 10%",
@@ -114,15 +114,15 @@
    "v10b": true
   },
   {
-   "symbol": "KSF",
+   "symbol": "VGS",
    "rank": 14,
    "diem": 87,
    "group": "Top 10%",
-   "star": false,
+   "star": true,
    "v10b": false
   },
   {
-   "symbol": "DAH",
+   "symbol": "KSF",
    "rank": 15,
    "diem": 86,
    "group": "Top 10%",
@@ -130,15 +130,15 @@
    "v10b": false
   },
   {
-   "symbol": "ELC",
+   "symbol": "DAH",
    "rank": 16,
    "diem": 85,
    "group": "Top 10%",
-   "star": true,
+   "star": false,
    "v10b": false
   },
   {
-   "symbol": "VGS",
+   "symbol": "ELC",
    "rank": 17,
    "diem": 84,
    "group": "Top 10%",
@@ -146,20 +146,20 @@
    "v10b": false
   },
   {
-   "symbol": "SZC",
+   "symbol": "TLG",
    "rank": 18,
    "diem": 83,
    "group": "Top 10%",
    "star": false,
-   "v10b": false
+   "v10b": true
   },
   {
-   "symbol": "TLG",
+   "symbol": "SZC",
    "rank": 19,
    "diem": 82,
    "group": "Top 10%",
    "star": false,
-   "v10b": true
+   "v10b": false
   },
   {
    "symbol": "DLG",
@@ -170,20 +170,20 @@
    "v10b": false
   },
   {
-   "symbol": "NTP",
+   "symbol": "HDG",
    "rank": 21,
    "diem": 80,
    "group": "Top 10%",
    "star": true,
-   "v10b": false
+   "v10b": true
   },
   {
-   "symbol": "HDG",
+   "symbol": "NTP",
    "rank": 22,
    "diem": 79,
    "group": "Top 10%",
    "star": true,
-   "v10b": true
+   "v10b": false
   },
   {
    "symbol": "NAF",
@@ -210,7 +210,7 @@
    "v10b": true
   },
   {
-   "symbol": "NVB",
+   "symbol": "FRT",
    "rank": 26,
    "diem": 75,
    "group": "Top 10%",
@@ -218,12 +218,12 @@
    "v10b": true
   },
   {
-   "symbol": "FRT",
+   "symbol": "CSV",
    "rank": 27,
    "diem": 74,
    "group": "Top 20%",
-   "star": true,
-   "v10b": true
+   "star": false,
+   "v10b": false
   },
   {
    "symbol": "ANV",
@@ -234,36 +234,36 @@
    "v10b": true
   },
   {
-   "symbol": "VIC",
+   "symbol": "NVB",
    "rank": 29,
    "diem": 72,
+   "group": "Top 20%",
+   "star": true,
+   "v10b": true
+  },
+  {
+   "symbol": "VIC",
+   "rank": 30,
+   "diem": 71,
    "group": "Top 20%",
    "star": false,
    "v10b": true
   },
   {
    "symbol": "BKG",
-   "rank": 30,
-   "diem": 71,
+   "rank": 31,
+   "diem": 70,
    "group": "Top 20%",
    "star": true,
    "v10b": false
   },
   {
    "symbol": "STB",
-   "rank": 31,
-   "diem": 70,
-   "group": "Top 20%",
-   "star": false,
-   "v10b": true
-  },
-  {
-   "symbol": "PCH",
    "rank": 32,
    "diem": 69,
    "group": "Top 20%",
    "star": false,
-   "v10b": false
+   "v10b": true
   },
   {
    "symbol": "CTF",
@@ -274,23 +274,23 @@
    "v10b": false
   },
   {
-   "symbol": "VNM",
+   "symbol": "SBG",
    "rank": 34,
    "diem": 67,
-   "group": "Top 20%",
-   "star": false,
-   "v10b": true
-  },
-  {
-   "symbol": "CSV",
-   "rank": 35,
-   "diem": 66,
    "group": "Top 20%",
    "star": false,
    "v10b": false
   },
   {
-   "symbol": "SBG",
+   "symbol": "PVD",
+   "rank": 35,
+   "diem": 66,
+   "group": "Top 20%",
+   "star": false,
+   "v10b": true
+  },
+  {
+   "symbol": "PCH",
    "rank": 36,
    "diem": 65,
    "group": "Top 20%",
@@ -298,7 +298,7 @@
    "v10b": false
   },
   {
-   "symbol": "SAB",
+   "symbol": "VNM",
    "rank": 37,
    "diem": 64,
    "group": "Top 20%",
@@ -306,15 +306,15 @@
    "v10b": true
   },
   {
-   "symbol": "TPB",
+   "symbol": "SAB",
    "rank": 38,
    "diem": 63,
    "group": "Top 20%",
-   "star": true,
+   "star": false,
    "v10b": true
   },
   {
-   "symbol": "VGI",
+   "symbol": "TPB",
    "rank": 39,
    "diem": 62,
    "group": "Top 20%",
@@ -322,39 +322,39 @@
    "v10b": true
   },
   {
-   "symbol": "CLI",
+   "symbol": "GVR",
    "rank": 40,
    "diem": 61,
    "group": "Top 20%",
    "star": false,
-   "v10b": false
+   "v10b": true
   },
   {
-   "symbol": "GVR",
+   "symbol": "CLI",
    "rank": 41,
    "diem": 60,
    "group": "Top 20%",
    "star": false,
-   "v10b": true
-  },
-  {
-   "symbol": "LPS",
-   "rank": 42,
-   "diem": 59,
-   "group": "Top 20%",
-   "star": false,
    "v10b": false
   },
   {
-   "symbol": "PVD",
+   "symbol": "TVN",
+   "rank": 42,
+   "diem": 59,
+   "group": "Top 20%",
+   "star": true,
+   "v10b": false
+  },
+  {
+   "symbol": "VGI",
    "rank": 43,
    "diem": 58,
    "group": "Top 20%",
-   "star": false,
+   "star": true,
    "v10b": true
   },
   {
-   "symbol": "BVB",
+   "symbol": "TLD",
    "rank": 44,
    "diem": 57,
    "group": "Top 20%",
@@ -362,7 +362,7 @@
    "v10b": false
   },
   {
-   "symbol": "VAB",
+   "symbol": "LPS",
    "rank": 45,
    "diem": 56,
    "group": "Top 20%",
@@ -370,47 +370,47 @@
    "v10b": false
   },
   {
-   "symbol": "TLD",
+   "symbol": "HSG",
    "rank": 46,
    "diem": 55,
-   "group": "Top 20%",
-   "star": false,
-   "v10b": false
-  },
-  {
-   "symbol": "HSG",
-   "rank": 47,
-   "diem": 54,
    "group": "Top 20%",
    "star": true,
    "v10b": true
   },
   {
    "symbol": "TCB",
-   "rank": 48,
-   "diem": 53,
+   "rank": 47,
+   "diem": 54,
    "group": "Top 20%",
    "star": false,
    "v10b": true
   },
   {
    "symbol": "QNS",
-   "rank": 49,
-   "diem": 52,
+   "rank": 48,
+   "diem": 53,
    "group": "Top 20%",
    "star": true,
    "v10b": false
   },
   {
-   "symbol": "MSR",
+   "symbol": "VAB",
+   "rank": 49,
+   "diem": 52,
+   "group": "Top 20%",
+   "star": false,
+   "v10b": false
+  },
+  {
+   "symbol": "BVB",
    "rank": 50,
    "diem": 51,
    "group": "Top 20%",
-   "star": true,
-   "v10b": true
+   "star": false,
+   "v10b": false
   },
   {
-   "symbol": "VTP",
+   "symbol": "MSR",
    "rank": 51,
    "diem": 50,
    "group": "Top 20%",
@@ -418,7 +418,7 @@
    "v10b": true
   },
   {
-   "symbol": "NT2",
+   "symbol": "TVS",
    "rank": 52,
    "diem": 49,
    "group": "Top 30%",
@@ -434,31 +434,31 @@
    "v10b": true
   },
   {
-   "symbol": "IDC",
+   "symbol": "SAM",
    "rank": 54,
    "diem": 47,
-   "group": "Top 30%",
-   "star": true,
-   "v10b": true
-  },
-  {
-   "symbol": "SBT",
-   "rank": 55,
-   "diem": 46,
-   "group": "Top 30%",
-   "star": false,
-   "v10b": true
-  },
-  {
-   "symbol": "SAM",
-   "rank": 56,
-   "diem": 45,
    "group": "Top 30%",
    "star": false,
    "v10b": false
   },
   {
    "symbol": "PAN",
+   "rank": 55,
+   "diem": 46,
+   "group": "Top 30%",
+   "star": true,
+   "v10b": true
+  },
+  {
+   "symbol": "TCX",
+   "rank": 56,
+   "diem": 45,
+   "group": "Top 30%",
+   "star": false,
+   "v10b": true
+  },
+  {
+   "symbol": "VTP",
    "rank": 57,
    "diem": 44,
    "group": "Top 30%",
@@ -474,7 +474,7 @@
    "v10b": false
   },
   {
-   "symbol": "TVN",
+   "symbol": "NT2",
    "rank": 59,
    "diem": 42,
    "group": "Top 30%",
@@ -482,71 +482,71 @@
    "v10b": false
   },
   {
-   "symbol": "SCG",
+   "symbol": "SBT",
    "rank": 60,
    "diem": 41,
-   "group": "Top 30%",
-   "star": false,
-   "v10b": false
-  },
-  {
-   "symbol": "TCX",
-   "rank": 61,
-   "diem": 40,
    "group": "Top 30%",
    "star": false,
    "v10b": true
   },
   {
-   "symbol": "DMX",
+   "symbol": "VGC",
+   "rank": 61,
+   "diem": 40,
+   "group": "Top 30%",
+   "star": false,
+   "v10b": false
+  },
+  {
+   "symbol": "IDC",
    "rank": 62,
    "diem": 39,
+   "group": "Top 30%",
+   "star": true,
+   "v10b": true
+  },
+  {
+   "symbol": "SCG",
+   "rank": 63,
+   "diem": 38,
    "group": "Top 30%",
    "star": false,
    "v10b": false
   },
   {
    "symbol": "TNI",
-   "rank": 63,
-   "diem": 38,
+   "rank": 64,
+   "diem": 37,
    "group": "Top 30%",
    "star": true,
    "v10b": false
   },
   {
-   "symbol": "VGC",
-   "rank": 64,
-   "diem": 37,
-   "group": "Top 30%",
-   "star": false,
-   "v10b": false
-  },
-  {
-   "symbol": "BAF",
+   "symbol": "DMX",
    "rank": 65,
    "diem": 36,
-   "group": "Top 30%",
-   "star": false,
-   "v10b": true
-  },
-  {
-   "symbol": "HT1",
-   "rank": 66,
-   "diem": 35,
    "group": "Top 30%",
    "star": false,
    "v10b": false
   },
   {
    "symbol": "BSI",
-   "rank": 67,
-   "diem": 34,
+   "rank": 66,
+   "diem": 35,
    "group": "Top 30%",
    "star": true,
    "v10b": true
   },
   {
    "symbol": "ABS",
+   "rank": 67,
+   "diem": 34,
+   "group": "Top 30%",
+   "star": true,
+   "v10b": false
+  },
+  {
+   "symbol": "HTN",
    "rank": 68,
    "diem": 33,
    "group": "Top 30%",
@@ -554,7 +554,7 @@
    "v10b": false
   },
   {
-   "symbol": "HTN",
+   "symbol": "DRI",
    "rank": 69,
    "diem": 32,
    "group": "Top 30%",
@@ -562,51 +562,51 @@
    "v10b": false
   },
   {
-   "symbol": "TVS",
+   "symbol": "BAF",
    "rank": 70,
    "diem": 31,
    "group": "Top 30%",
-   "star": true,
-   "v10b": false
+   "star": false,
+   "v10b": true
   },
   {
-   "symbol": "CTI",
+   "symbol": "HCM",
    "rank": 71,
    "diem": 30,
+   "group": "Top 30%",
+   "star": false,
+   "v10b": true
+  },
+  {
+   "symbol": "HT1",
+   "rank": 72,
+   "diem": 29,
    "group": "Top 30%",
    "star": false,
    "v10b": false
   },
   {
-   "symbol": "DRI",
-   "rank": 72,
-   "diem": 29,
+   "symbol": "CTI",
+   "rank": 73,
+   "diem": 28,
    "group": "Top 30%",
-   "star": true,
+   "star": false,
    "v10b": false
   },
   {
-   "symbol": "HCM",
-   "rank": 73,
-   "diem": 28,
+   "symbol": "POW",
+   "rank": 74,
+   "diem": 27,
    "group": "Top 30%",
    "star": false,
    "v10b": true
   },
   {
    "symbol": "CTD",
-   "rank": 74,
-   "diem": 27,
-   "group": "Top 30%",
-   "star": true,
-   "v10b": true
-  },
-  {
-   "symbol": "POW",
    "rank": 75,
    "diem": 26,
    "group": "Top 30%",
-   "star": false,
+   "star": true,
    "v10b": true
   },
   {
@@ -618,15 +618,15 @@
    "v10b": true
   },
   {
-   "symbol": "NKG",
+   "symbol": "CTR",
    "rank": 77,
    "diem": 24,
-   "group": null,
-   "star": false,
+   "group": "Top 30%",
+   "star": true,
    "v10b": true
   },
   {
-   "symbol": "VTZ",
+   "symbol": "NKG",
    "rank": 78,
    "diem": 23,
    "group": null,
@@ -634,7 +634,7 @@
    "v10b": true
   },
   {
-   "symbol": "HPG",
+   "symbol": "VTZ",
    "rank": 79,
    "diem": 22,
    "group": null,
@@ -642,7 +642,7 @@
    "v10b": true
   },
   {
-   "symbol": "TCO",
+   "symbol": "KBC",
    "rank": 80,
    "diem": 21,
    "group": null,
@@ -650,31 +650,31 @@
    "v10b": false
   },
   {
-   "symbol": "TLH",
+   "symbol": "HPG",
    "rank": 81,
    "diem": 20,
    "group": null,
    "star": false,
-   "v10b": false
-  },
-  {
-   "symbol": "KBC",
-   "rank": 82,
-   "diem": 19,
-   "group": null,
-   "star": false,
-   "v10b": false
+   "v10b": true
   },
   {
    "symbol": "FPT",
-   "rank": 83,
-   "diem": 18,
+   "rank": 82,
+   "diem": 19,
    "group": null,
    "star": false,
    "v10b": true
   },
   {
    "symbol": "L40",
+   "rank": 83,
+   "diem": 18,
+   "group": null,
+   "star": false,
+   "v10b": false
+  },
+  {
+   "symbol": "TCO",
    "rank": 84,
    "diem": 17,
    "group": null,
@@ -698,7 +698,7 @@
    "v10b": true
   },
   {
-   "symbol": "CTR",
+   "symbol": "CTG",
    "rank": 87,
    "diem": 14,
    "group": null,
@@ -706,15 +706,15 @@
    "v10b": true
   },
   {
-   "symbol": "CTG",
+   "symbol": "TTA",
    "rank": 88,
    "diem": 13,
    "group": null,
    "star": false,
-   "v10b": true
+   "v10b": false
   },
   {
-   "symbol": "TTA",
+   "symbol": "HAH",
    "rank": 89,
    "diem": 12,
    "group": null,
@@ -722,15 +722,15 @@
    "v10b": false
   },
   {
-   "symbol": "HAH",
+   "symbol": "HAG",
    "rank": 90,
    "diem": 11,
    "group": null,
    "star": false,
-   "v10b": false
+   "v10b": true
   },
   {
-   "symbol": "DPG",
+   "symbol": "OCB",
    "rank": 91,
    "diem": 10,
    "group": null,
@@ -738,15 +738,15 @@
    "v10b": false
   },
   {
-   "symbol": "HAG",
+   "symbol": "TRC",
    "rank": 92,
    "diem": 9,
    "group": null,
    "star": false,
-   "v10b": true
+   "v10b": false
   },
   {
-   "symbol": "OCB",
+   "symbol": "NCT",
    "rank": 93,
    "diem": 8,
    "group": null,
@@ -754,7 +754,7 @@
    "v10b": false
   },
   {
-   "symbol": "TRC",
+   "symbol": "AAS",
    "rank": 94,
    "diem": 7,
    "group": null,
@@ -762,7 +762,7 @@
    "v10b": false
   },
   {
-   "symbol": "BMP",
+   "symbol": "KDC",
    "rank": 95,
    "diem": 6,
    "group": null,
@@ -770,15 +770,15 @@
    "v10b": false
   },
   {
-   "symbol": "NCT",
+   "symbol": "VRE",
    "rank": 96,
    "diem": 5,
    "group": null,
    "star": false,
-   "v10b": false
+   "v10b": true
   },
   {
-   "symbol": "AAS",
+   "symbol": "BMP",
    "rank": 97,
    "diem": 4,
    "group": null,
@@ -786,7 +786,7 @@
    "v10b": false
   },
   {
-   "symbol": "KDC",
+   "symbol": "AMV",
    "rank": 98,
    "diem": 3,
    "group": null,
@@ -794,7 +794,7 @@
    "v10b": false
   },
   {
-   "symbol": "VRE",
+   "symbol": "VJC",
    "rank": 99,
    "diem": 2,
    "group": null,
@@ -802,7 +802,7 @@
    "v10b": true
   },
   {
-   "symbol": "VJC",
+   "symbol": "MBB",
    "rank": 100,
    "diem": 1,
    "group": null,
@@ -810,7 +810,7 @@
    "v10b": true
   },
   {
-   "symbol": "AMV",
+   "symbol": "HHV",
    "rank": 101,
    "diem": 0,
    "group": null,
@@ -818,7 +818,7 @@
    "v10b": false
   },
   {
-   "symbol": "HHV",
+   "symbol": "GIL",
    "rank": 102,
    "diem": -1,
    "group": null,
@@ -826,12 +826,12 @@
    "v10b": false
   },
   {
-   "symbol": "MBB",
+   "symbol": "DPG",
    "rank": 103,
    "diem": -2,
    "group": null,
    "star": false,
-   "v10b": true
+   "v10b": false
   },
   {
    "symbol": "MWG",
@@ -842,7 +842,7 @@
    "v10b": true
   },
   {
-   "symbol": "GIL",
+   "symbol": "AGR",
    "rank": 105,
    "diem": -4,
    "group": null,
@@ -850,15 +850,15 @@
    "v10b": false
   },
   {
-   "symbol": "MSB",
+   "symbol": "BVS",
    "rank": 106,
    "diem": -5,
    "group": null,
    "star": false,
-   "v10b": true
+   "v10b": false
   },
   {
-   "symbol": "AGR",
+   "symbol": "PET",
    "rank": 107,
    "diem": -6,
    "group": null,
@@ -866,15 +866,15 @@
    "v10b": false
   },
   {
-   "symbol": "BVS",
+   "symbol": "GAS",
    "rank": 108,
    "diem": -7,
    "group": null,
    "star": false,
-   "v10b": false
+   "v10b": true
   },
   {
-   "symbol": "SJE",
+   "symbol": "HUT",
    "rank": 109,
    "diem": -8,
    "group": null,
@@ -882,7 +882,7 @@
    "v10b": false
   },
   {
-   "symbol": "PET",
+   "symbol": "CDC",
    "rank": 110,
    "diem": -9,
    "group": null,
@@ -890,12 +890,12 @@
    "v10b": false
   },
   {
-   "symbol": "HUT",
+   "symbol": "MSB",
    "rank": 111,
    "diem": -10,
    "group": null,
    "star": false,
-   "v10b": false
+   "v10b": true
   },
   {
    "symbol": "EIB",
@@ -914,23 +914,23 @@
    "v10b": false
   },
   {
-   "symbol": "NAB",
+   "symbol": "MBS",
    "rank": 114,
    "diem": -13,
+   "group": null,
+   "star": false,
+   "v10b": false
+  },
+  {
+   "symbol": "NAB",
+   "rank": 115,
+   "diem": -14,
    "group": null,
    "star": false,
    "v10b": true
   },
   {
    "symbol": "PHR",
-   "rank": 115,
-   "diem": -14,
-   "group": null,
-   "star": false,
-   "v10b": false
-  },
-  {
-   "symbol": "HDA",
    "rank": 116,
    "diem": -15,
    "group": null,
@@ -938,7 +938,7 @@
    "v10b": false
   },
   {
-   "symbol": "CDC",
+   "symbol": "HDA",
    "rank": 117,
    "diem": -16,
    "group": null,
@@ -946,7 +946,7 @@
    "v10b": false
   },
   {
-   "symbol": "CTS",
+   "symbol": "VND",
    "rank": 118,
    "diem": -17,
    "group": null,
@@ -954,23 +954,23 @@
    "v10b": true
   },
   {
-   "symbol": "VND",
+   "symbol": "HVN",
    "rank": 119,
    "diem": -18,
    "group": null,
    "star": false,
-   "v10b": true
+   "v10b": false
   },
   {
-   "symbol": "GAS",
+   "symbol": "TDP",
    "rank": 120,
    "diem": -19,
    "group": null,
    "star": false,
-   "v10b": true
+   "v10b": false
   },
   {
-   "symbol": "HVN",
+   "symbol": "TLH",
    "rank": 121,
    "diem": -20,
    "group": null,
@@ -978,15 +978,15 @@
    "v10b": false
   },
   {
-   "symbol": "TDP",
+   "symbol": "CTS",
    "rank": 122,
    "diem": -21,
    "group": null,
    "star": false,
-   "v10b": false
+   "v10b": true
   },
   {
-   "symbol": "MBS",
+   "symbol": "F88",
    "rank": 123,
    "diem": -22,
    "group": null,
@@ -994,7 +994,7 @@
    "v10b": false
   },
   {
-   "symbol": "VIX",
+   "symbol": "CEO",
    "rank": 124,
    "diem": -23,
    "group": null,
@@ -1002,7 +1002,7 @@
    "v10b": true
   },
   {
-   "symbol": "CEO",
+   "symbol": "DBC",
    "rank": 125,
    "diem": -24,
    "group": null,
@@ -1018,7 +1018,7 @@
    "v10b": true
   },
   {
-   "symbol": "PAC",
+   "symbol": "SJE",
    "rank": 127,
    "diem": -26,
    "group": null,
@@ -1026,7 +1026,7 @@
    "v10b": false
   },
   {
-   "symbol": "TAL",
+   "symbol": "PAC",
    "rank": 128,
    "diem": -27,
    "group": null,
@@ -1034,23 +1034,23 @@
    "v10b": false
   },
   {
-   "symbol": "SHB",
+   "symbol": "TAL",
    "rank": 129,
    "diem": -28,
+   "group": null,
+   "star": false,
+   "v10b": false
+  },
+  {
+   "symbol": "SHB",
+   "rank": 130,
+   "diem": -29,
    "group": null,
    "star": false,
    "v10b": true
   },
   {
    "symbol": "TNG",
-   "rank": 130,
-   "diem": -29,
-   "group": null,
-   "star": false,
-   "v10b": false
-  },
-  {
-   "symbol": "GEG",
    "rank": 131,
    "diem": -30,
    "group": null,
@@ -1058,7 +1058,7 @@
    "v10b": false
   },
   {
-   "symbol": "DBC",
+   "symbol": "VIX",
    "rank": 132,
    "diem": -31,
    "group": null,
@@ -1066,7 +1066,7 @@
    "v10b": true
   },
   {
-   "symbol": "DGW",
+   "symbol": "GEG",
    "rank": 133,
    "diem": -32,
    "group": null,
@@ -1082,15 +1082,15 @@
    "v10b": true
   },
   {
-   "symbol": "TCH",
+   "symbol": "VEA",
    "rank": 135,
    "diem": -34,
    "group": null,
    "star": false,
-   "v10b": true
+   "v10b": false
   },
   {
-   "symbol": "VEA",
+   "symbol": "TV2",
    "rank": 136,
    "diem": -35,
    "group": null,
@@ -1130,7 +1130,7 @@
    "v10b": true
   },
   {
-   "symbol": "TV2",
+   "symbol": "CQN",
    "rank": 141,
    "diem": -40,
    "group": null,
@@ -1138,15 +1138,15 @@
    "v10b": false
   },
   {
-   "symbol": "CQN",
+   "symbol": "VCK",
    "rank": 142,
    "diem": -41,
    "group": null,
    "star": false,
-   "v10b": false
+   "v10b": true
   },
   {
-   "symbol": "REE",
+   "symbol": "DXG",
    "rank": 143,
    "diem": -42,
    "group": null,
@@ -1154,7 +1154,7 @@
    "v10b": true
   },
   {
-   "symbol": "VCK",
+   "symbol": "REE",
    "rank": 144,
    "diem": -43,
    "group": null,
@@ -1162,7 +1162,7 @@
    "v10b": true
   },
   {
-   "symbol": "DXG",
+   "symbol": "TCH",
    "rank": 145,
    "diem": -44,
    "group": null,
@@ -1178,7 +1178,7 @@
    "v10b": false
   },
   {
-   "symbol": "EVF",
+   "symbol": "DGW",
    "rank": 147,
    "diem": -46,
    "group": null,
@@ -1186,39 +1186,39 @@
    "v10b": false
   },
   {
-   "symbol": "MSN",
+   "symbol": "EVF",
    "rank": 148,
    "diem": -47,
+   "group": null,
+   "star": false,
+   "v10b": false
+  },
+  {
+   "symbol": "MSN",
+   "rank": 149,
+   "diem": -48,
+   "group": null,
+   "star": false,
+   "v10b": true
+  },
+  {
+   "symbol": "PVS",
+   "rank": 150,
+   "diem": -49,
    "group": null,
    "star": false,
    "v10b": true
   },
   {
    "symbol": "SBS",
-   "rank": 149,
-   "diem": -48,
+   "rank": 151,
+   "diem": -50,
    "group": null,
    "star": false,
    "v10b": false
   },
   {
    "symbol": "VGT",
-   "rank": 150,
-   "diem": -49,
-   "group": null,
-   "star": false,
-   "v10b": false
-  },
-  {
-   "symbol": "VCI",
-   "rank": 151,
-   "diem": -50,
-   "group": null,
-   "star": false,
-   "v10b": true
-  },
-  {
-   "symbol": "VCG",
    "rank": 152,
    "diem": -51,
    "group": null,
@@ -1226,31 +1226,31 @@
    "v10b": false
   },
   {
-   "symbol": "SSB",
+   "symbol": "LCG",
    "rank": 153,
    "diem": -52,
-   "group": null,
-   "star": false,
-   "v10b": true
-  },
-  {
-   "symbol": "SSI",
-   "rank": 154,
-   "diem": -53,
-   "group": null,
-   "star": false,
-   "v10b": true
-  },
-  {
-   "symbol": "LCG",
-   "rank": 155,
-   "diem": -54,
    "group": null,
    "star": false,
    "v10b": false
   },
   {
    "symbol": "HII",
+   "rank": 154,
+   "diem": -53,
+   "group": null,
+   "star": false,
+   "v10b": false
+  },
+  {
+   "symbol": "VCI",
+   "rank": 155,
+   "diem": -54,
+   "group": null,
+   "star": false,
+   "v10b": true
+  },
+  {
+   "symbol": "FCN",
    "rank": 156,
    "diem": -55,
    "group": null,
@@ -1258,7 +1258,7 @@
    "v10b": false
   },
   {
-   "symbol": "DHC",
+   "symbol": "VCG",
    "rank": 157,
    "diem": -56,
    "group": null,
@@ -1266,7 +1266,7 @@
    "v10b": false
   },
   {
-   "symbol": "HDB",
+   "symbol": "SSI",
    "rank": 158,
    "diem": -57,
    "group": null,
@@ -1274,15 +1274,15 @@
    "v10b": true
   },
   {
-   "symbol": "VSC",
+   "symbol": "DHC",
    "rank": 159,
    "diem": -58,
    "group": null,
    "star": false,
-   "v10b": true
+   "v10b": false
   },
   {
-   "symbol": "PVS",
+   "symbol": "HDB",
    "rank": 160,
    "diem": -59,
    "group": null,
@@ -1290,7 +1290,7 @@
    "v10b": true
   },
   {
-   "symbol": "GEL",
+   "symbol": "SSB",
    "rank": 161,
    "diem": -60,
    "group": null,
@@ -1298,15 +1298,15 @@
    "v10b": true
   },
   {
-   "symbol": "FCN",
+   "symbol": "GEL",
    "rank": 162,
    "diem": -61,
    "group": null,
    "star": false,
-   "v10b": false
+   "v10b": true
   },
   {
-   "symbol": "VDS",
+   "symbol": "YEG",
    "rank": 163,
    "diem": -62,
    "group": null,
@@ -1314,7 +1314,7 @@
    "v10b": false
   },
   {
-   "symbol": "PHP",
+   "symbol": "VDS",
    "rank": 164,
    "diem": -63,
    "group": null,
@@ -1322,7 +1322,7 @@
    "v10b": false
   },
   {
-   "symbol": "YEG",
+   "symbol": "PHP",
    "rank": 165,
    "diem": -64,
    "group": null,
@@ -1330,7 +1330,7 @@
    "v10b": false
   },
   {
-   "symbol": "VOS",
+   "symbol": "DTD",
    "rank": 166,
    "diem": -65,
    "group": null,
@@ -1346,23 +1346,23 @@
    "v10b": false
   },
   {
-   "symbol": "MST",
+   "symbol": "VSC",
    "rank": 168,
    "diem": -67,
+   "group": null,
+   "star": false,
+   "v10b": true
+  },
+  {
+   "symbol": "MST",
+   "rank": 169,
+   "diem": -68,
    "group": null,
    "star": false,
    "v10b": false
   },
   {
    "symbol": "MCH",
-   "rank": 169,
-   "diem": -68,
-   "group": null,
-   "star": false,
-   "v10b": true
-  },
-  {
-   "symbol": "VPB",
    "rank": 170,
    "diem": -69,
    "group": null,
@@ -1378,7 +1378,7 @@
    "v10b": true
   },
   {
-   "symbol": "APG",
+   "symbol": "VOS",
    "rank": 172,
    "diem": -71,
    "group": null,
@@ -1386,12 +1386,12 @@
    "v10b": false
   },
   {
-   "symbol": "VCB",
+   "symbol": "APG",
    "rank": 173,
    "diem": -72,
    "group": null,
    "star": false,
-   "v10b": true
+   "v10b": false
   },
   {
    "symbol": "PVC",
@@ -1402,23 +1402,23 @@
    "v10b": false
   },
   {
-   "symbol": "ACV",
+   "symbol": "VCB",
    "rank": 175,
    "diem": -74,
    "group": null,
    "star": false,
-   "v10b": false
+   "v10b": true
   },
   {
-   "symbol": "FTS",
+   "symbol": "VPB",
    "rank": 176,
    "diem": -75,
    "group": null,
    "star": false,
-   "v10b": false
+   "v10b": true
   },
   {
-   "symbol": "ST8",
+   "symbol": "FTS",
    "rank": 177,
    "diem": -76,
    "group": null,
@@ -1434,23 +1434,23 @@
    "v10b": true
   },
   {
-   "symbol": "BVH",
+   "symbol": "ACV",
    "rank": 179,
    "diem": -78,
    "group": null,
    "star": false,
-   "v10b": true
+   "v10b": false
   },
   {
-   "symbol": "DCM",
+   "symbol": "CRC",
    "rank": 180,
    "diem": -79,
    "group": null,
    "star": false,
-   "v10b": true
+   "v10b": false
   },
   {
-   "symbol": "DTD",
+   "symbol": "LAS",
    "rank": 181,
    "diem": -80,
    "group": null,
@@ -1458,7 +1458,7 @@
    "v10b": false
   },
   {
-   "symbol": "VIW",
+   "symbol": "AAA",
    "rank": 182,
    "diem": -81,
    "group": null,
@@ -1466,15 +1466,15 @@
    "v10b": false
   },
   {
-   "symbol": "AAA",
+   "symbol": "KHG",
    "rank": 183,
    "diem": -82,
    "group": null,
    "star": false,
-   "v10b": false
+   "v10b": true
   },
   {
-   "symbol": "KHG",
+   "symbol": "DCM",
    "rank": 184,
    "diem": -83,
    "group": null,
@@ -1482,7 +1482,7 @@
    "v10b": true
   },
   {
-   "symbol": "DDV",
+   "symbol": "VIW",
    "rank": 185,
    "diem": -84,
    "group": null,
@@ -1490,15 +1490,15 @@
    "v10b": false
   },
   {
-   "symbol": "GDA",
+   "symbol": "PLX",
    "rank": 186,
    "diem": -85,
    "group": null,
    "star": false,
-   "v10b": false
+   "v10b": true
   },
   {
-   "symbol": "LPB",
+   "symbol": "BVH",
    "rank": 187,
    "diem": -86,
    "group": null,
@@ -1506,7 +1506,7 @@
    "v10b": true
   },
   {
-   "symbol": "KSB",
+   "symbol": "DDV",
    "rank": 188,
    "diem": -87,
    "group": null,
@@ -1514,12 +1514,12 @@
    "v10b": false
   },
   {
-   "symbol": "CRC",
+   "symbol": "LPB",
    "rank": 189,
    "diem": -88,
    "group": null,
    "star": false,
-   "v10b": false
+   "v10b": true
   },
   {
    "symbol": "HNG",
@@ -1530,20 +1530,20 @@
    "v10b": false
   },
   {
-   "symbol": "PLX",
+   "symbol": "KSB",
    "rank": 191,
    "diem": -90,
    "group": null,
    "star": false,
-   "v10b": true
+   "v10b": false
   },
   {
-   "symbol": "CII",
+   "symbol": "ST8",
    "rank": 192,
    "diem": -91,
    "group": null,
    "star": false,
-   "v10b": true
+   "v10b": false
   },
   {
    "symbol": "HDC",
@@ -1554,7 +1554,7 @@
    "v10b": false
   },
   {
-   "symbol": "MZG",
+   "symbol": "GDA",
    "rank": 194,
    "diem": -93,
    "group": null,
@@ -1562,15 +1562,15 @@
    "v10b": false
   },
   {
-   "symbol": "VHC",
+   "symbol": "CII",
    "rank": 195,
    "diem": -94,
    "group": null,
    "star": false,
-   "v10b": false
+   "v10b": true
   },
   {
-   "symbol": "AGG",
+   "symbol": "OIL",
    "rank": 196,
    "diem": -95,
    "group": null,
@@ -1578,7 +1578,7 @@
    "v10b": false
   },
   {
-   "symbol": "DXP",
+   "symbol": "VHC",
    "rank": 197,
    "diem": -96,
    "group": null,
@@ -1586,7 +1586,7 @@
    "v10b": false
   },
   {
-   "symbol": "KDH",
+   "symbol": "TCM",
    "rank": 198,
    "diem": -97,
    "group": null,
@@ -1594,7 +1594,7 @@
    "v10b": true
   },
   {
-   "symbol": "IDI",
+   "symbol": "AGG",
    "rank": 199,
    "diem": -98,
    "group": null,
@@ -1602,7 +1602,7 @@
    "v10b": false
   },
   {
-   "symbol": "DSE",
+   "symbol": "DXP",
    "rank": 200,
    "diem": -99,
    "group": null,
@@ -1610,7 +1610,7 @@
    "v10b": false
   },
   {
-   "symbol": "GEX",
+   "symbol": "KDH",
    "rank": 201,
    "diem": -100,
    "group": null,
@@ -1618,7 +1618,7 @@
    "v10b": true
   },
   {
-   "symbol": "TCM",
+   "symbol": "MZG",
    "rank": 202,
    "diem": -101,
    "group": null,
@@ -1626,7 +1626,7 @@
    "v10b": false
   },
   {
-   "symbol": "OIL",
+   "symbol": "IDI",
    "rank": 203,
    "diem": -102,
    "group": null,
@@ -1634,7 +1634,7 @@
    "v10b": false
   },
   {
-   "symbol": "HQC",
+   "symbol": "DSE",
    "rank": 204,
    "diem": -103,
    "group": null,
@@ -1642,15 +1642,15 @@
    "v10b": false
   },
   {
-   "symbol": "VNE",
+   "symbol": "GEX",
    "rank": 205,
    "diem": -104,
    "group": null,
    "star": false,
-   "v10b": false
+   "v10b": true
   },
   {
-   "symbol": "SCR",
+   "symbol": "APS",
    "rank": 206,
    "diem": -105,
    "group": null,
@@ -1658,39 +1658,39 @@
    "v10b": false
   },
   {
-   "symbol": "DPM",
+   "symbol": "SCR",
    "rank": 207,
    "diem": -106,
    "group": null,
    "star": false,
-   "v10b": true
+   "v10b": false
   },
   {
-   "symbol": "TTF",
+   "symbol": "DPM",
    "rank": 208,
    "diem": -107,
    "group": null,
    "star": false,
-   "v10b": false
-  },
-  {
-   "symbol": "HBC",
-   "rank": 209,
-   "diem": -108,
-   "group": null,
-   "star": false,
-   "v10b": false
+   "v10b": true
   },
   {
    "symbol": "PVT",
-   "rank": 210,
-   "diem": -109,
+   "rank": 209,
+   "diem": -108,
    "group": null,
    "star": false,
    "v10b": true
   },
   {
-   "symbol": "ASM",
+   "symbol": "VNE",
+   "rank": 210,
+   "diem": -109,
+   "group": null,
+   "star": false,
+   "v10b": false
+  },
+  {
+   "symbol": "HQC",
    "rank": 211,
    "diem": -110,
    "group": null,
@@ -1698,7 +1698,7 @@
    "v10b": false
   },
   {
-   "symbol": "BIG",
+   "symbol": "TTF",
    "rank": 212,
    "diem": -111,
    "group": null,
@@ -1706,7 +1706,7 @@
    "v10b": false
   },
   {
-   "symbol": "NLG",
+   "symbol": "ASM",
    "rank": 213,
    "diem": -112,
    "group": null,
@@ -1714,7 +1714,7 @@
    "v10b": false
   },
   {
-   "symbol": "VHE",
+   "symbol": "NLG",
    "rank": 214,
    "diem": -113,
    "group": null,
@@ -1722,7 +1722,7 @@
    "v10b": false
   },
   {
-   "symbol": "FOX",
+   "symbol": "BIG",
    "rank": 215,
    "diem": -114,
    "group": null,
@@ -1730,23 +1730,23 @@
    "v10b": false
   },
   {
-   "symbol": "VHM",
+   "symbol": "FOX",
    "rank": 216,
    "diem": -115,
+   "group": null,
+   "star": false,
+   "v10b": false
+  },
+  {
+   "symbol": "BSR",
+   "rank": 217,
+   "diem": -116,
    "group": null,
    "star": false,
    "v10b": true
   },
   {
    "symbol": "DXS",
-   "rank": 217,
-   "diem": -116,
-   "group": null,
-   "star": false,
-   "v10b": false
-  },
-  {
-   "symbol": "OGC",
    "rank": 218,
    "diem": -117,
    "group": null,
@@ -1754,15 +1754,15 @@
    "v10b": false
   },
   {
-   "symbol": "BCM",
+   "symbol": "VHM",
    "rank": 219,
    "diem": -118,
    "group": null,
    "star": false,
-   "v10b": false
+   "v10b": true
   },
   {
-   "symbol": "HHS",
+   "symbol": "PVP",
    "rank": 220,
    "diem": -119,
    "group": null,
@@ -1770,7 +1770,7 @@
    "v10b": false
   },
   {
-   "symbol": "PVP",
+   "symbol": "OGC",
    "rank": 221,
    "diem": -120,
    "group": null,
@@ -1778,7 +1778,7 @@
    "v10b": false
   },
   {
-   "symbol": "C69",
+   "symbol": "BCM",
    "rank": 222,
    "diem": -121,
    "group": null,
@@ -1786,7 +1786,7 @@
    "v10b": false
   },
   {
-   "symbol": "IDJ",
+   "symbol": "HHS",
    "rank": 223,
    "diem": -122,
    "group": null,
@@ -1794,7 +1794,7 @@
    "v10b": false
   },
   {
-   "symbol": "ACC",
+   "symbol": "C69",
    "rank": 224,
    "diem": -123,
    "group": null,
@@ -1802,15 +1802,15 @@
    "v10b": false
   },
   {
-   "symbol": "BSR",
+   "symbol": "IDJ",
    "rank": 225,
    "diem": -124,
    "group": null,
    "star": false,
-   "v10b": true
+   "v10b": false
   },
   {
-   "symbol": "LDG",
+   "symbol": "ACC",
    "rank": 226,
    "diem": -125,
    "group": null,
@@ -1818,7 +1818,7 @@
    "v10b": false
   },
   {
-   "symbol": "EVG",
+   "symbol": "HBC",
    "rank": 227,
    "diem": -126,
    "group": null,
@@ -1826,7 +1826,7 @@
    "v10b": false
   },
   {
-   "symbol": "RYG",
+   "symbol": "VHE",
    "rank": 228,
    "diem": -127,
    "group": null,
@@ -1834,7 +1834,7 @@
    "v10b": false
   },
   {
-   "symbol": "CRE",
+   "symbol": "LDG",
    "rank": 229,
    "diem": -128,
    "group": null,
@@ -1842,7 +1842,7 @@
    "v10b": false
   },
   {
-   "symbol": "STK",
+   "symbol": "RYG",
    "rank": 230,
    "diem": -129,
    "group": null,
@@ -1850,7 +1850,7 @@
    "v10b": false
   },
   {
-   "symbol": "L14",
+   "symbol": "CRE",
    "rank": 231,
    "diem": -130,
    "group": null,
@@ -1858,7 +1858,7 @@
    "v10b": false
   },
   {
-   "symbol": "TIG",
+   "symbol": "STK",
    "rank": 232,
    "diem": -131,
    "group": null,
@@ -1866,7 +1866,7 @@
    "v10b": false
   },
   {
-   "symbol": "SVN",
+   "symbol": "EVG",
    "rank": 233,
    "diem": -132,
    "group": null,
@@ -1874,7 +1874,7 @@
    "v10b": false
   },
   {
-   "symbol": "HPX",
+   "symbol": "L14",
    "rank": 234,
    "diem": -133,
    "group": null,
@@ -1882,23 +1882,23 @@
    "v10b": false
   },
   {
-   "symbol": "PNJ",
+   "symbol": "TIG",
    "rank": 235,
    "diem": -134,
-   "group": null,
-   "star": false,
-   "v10b": true
-  },
-  {
-   "symbol": "VVS",
-   "rank": 236,
-   "diem": -135,
    "group": null,
    "star": false,
    "v10b": false
   },
   {
-   "symbol": "HID",
+   "symbol": "PNJ",
+   "rank": 236,
+   "diem": -135,
+   "group": null,
+   "star": false,
+   "v10b": true
+  },
+  {
+   "symbol": "SVN",
    "rank": 237,
    "diem": -136,
    "group": null,
@@ -1906,7 +1906,7 @@
    "v10b": false
   },
   {
-   "symbol": "SHN",
+   "symbol": "HPX",
    "rank": 238,
    "diem": -137,
    "group": null,
@@ -1914,12 +1914,12 @@
    "v10b": false
   },
   {
-   "symbol": "BID",
+   "symbol": "VVS",
    "rank": 239,
    "diem": -138,
    "group": null,
    "star": false,
-   "v10b": true
+   "v10b": false
   },
   {
    "symbol": "CKG",
@@ -1930,7 +1930,7 @@
    "v10b": false
   },
   {
-   "symbol": "ABB",
+   "symbol": "HID",
    "rank": 241,
    "diem": -140,
    "group": null,
@@ -1938,15 +1938,15 @@
    "v10b": false
   },
   {
-   "symbol": "HHP",
+   "symbol": "ABB",
    "rank": 242,
    "diem": -141,
    "group": null,
    "star": false,
-   "v10b": true
+   "v10b": false
   },
   {
-   "symbol": "AAN",
+   "symbol": "SHN",
    "rank": 243,
    "diem": -142,
    "group": null,
@@ -1954,23 +1954,23 @@
    "v10b": false
   },
   {
-   "symbol": "FIT",
+   "symbol": "BID",
    "rank": 244,
    "diem": -143,
    "group": null,
    "star": false,
-   "v10b": false
+   "v10b": true
   },
   {
-   "symbol": "VPX",
+   "symbol": "HHP",
    "rank": 245,
    "diem": -144,
    "group": null,
    "star": false,
-   "v10b": false
+   "v10b": true
   },
   {
-   "symbol": "PPT",
+   "symbol": "AAN",
    "rank": 246,
    "diem": -145,
    "group": null,
@@ -1978,7 +1978,7 @@
    "v10b": false
   },
   {
-   "symbol": "AFX",
+   "symbol": "FIT",
    "rank": 247,
    "diem": -146,
    "group": null,
@@ -1986,7 +1986,7 @@
    "v10b": false
   },
   {
-   "symbol": "KOS",
+   "symbol": "VPX",
    "rank": 248,
    "diem": -147,
    "group": null,
@@ -1994,7 +1994,7 @@
    "v10b": false
   },
   {
-   "symbol": "VTD",
+   "symbol": "PPT",
    "rank": 249,
    "diem": -148,
    "group": null,
@@ -2002,7 +2002,7 @@
    "v10b": false
   },
   {
-   "symbol": "DPR",
+   "symbol": "AFX",
    "rank": 250,
    "diem": -149,
    "group": null,
@@ -2010,9 +2010,33 @@
    "v10b": false
   },
   {
-   "symbol": "HSL",
+   "symbol": "KOS",
    "rank": 251,
    "diem": -150,
+   "group": null,
+   "star": false,
+   "v10b": false
+  },
+  {
+   "symbol": "VTD",
+   "rank": 252,
+   "diem": -151,
+   "group": null,
+   "star": false,
+   "v10b": false
+  },
+  {
+   "symbol": "DPR",
+   "rank": 253,
+   "diem": -152,
+   "group": null,
+   "star": false,
+   "v10b": false
+  },
+  {
+   "symbol": "HSL",
+   "rank": 254,
+   "diem": -153,
    "group": null,
    "star": false,
    "v10b": false
