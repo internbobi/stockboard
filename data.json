@@ -1,29 +1,39 @@
 {
  "date": "2026-12-18",
  "source": "vnstock 4.x KBS (live price board)",
- "count_filtered": 90,
+ "count_filtered": 91,
  "count_total_symbols": 1517,
  "failed_symbols": 652,
  "items": [
   {
    "symbol": "BSR",
    "exchange": "HOSE",
-   "close": 22.1,
+   "close": 22.0,
    "prev_close": 20.85,
-   "change": 1.25,
-   "pct": 6.0,
-   "volume": 17289200,
-   "value_billion": 376.49
+   "change": 1.15,
+   "pct": 5.5,
+   "volume": 17652200,
+   "value_billion": 384.49
   },
   {
    "symbol": "FPT",
    "exchange": "HOSE",
-   "close": 47.55,
+   "close": 47.5,
    "prev_close": 47.75,
-   "change": -0.2,
-   "pct": -0.4,
-   "volume": 3751900,
-   "value_billion": 179.34
+   "change": -0.25,
+   "pct": -0.5,
+   "volume": 3980900,
+   "value_billion": 190.2
+  },
+  {
+   "symbol": "VIC",
+   "exchange": "HOSE",
+   "close": 243.8,
+   "prev_close": 243.8,
+   "change": 0.0,
+   "pct": 0.0,
+   "volume": 742600,
+   "value_billion": 181.71
   },
   {
    "symbol": "DCL",
@@ -38,22 +48,22 @@
   {
    "symbol": "VCB",
    "exchange": "HOSE",
-   "close": 47.2,
+   "close": 47.15,
    "prev_close": 46.85,
-   "change": 0.35,
-   "pct": 0.7,
-   "volume": 3517900,
-   "value_billion": 166.21
+   "change": 0.3,
+   "pct": 0.6,
+   "volume": 3597300,
+   "value_billion": 169.95
   },
   {
-   "symbol": "VIC",
+   "symbol": "VIX",
    "exchange": "HOSE",
-   "close": 244.2,
-   "prev_close": 243.8,
-   "change": 0.4,
-   "pct": 0.2,
-   "volume": 658600,
-   "value_billion": 161.23
+   "close": 11.9,
+   "prev_close": 11.95,
+   "change": -0.05,
+   "pct": -0.4,
+   "volume": 12355200,
+   "value_billion": 147.77
   },
   {
    "symbol": "PVT",
@@ -62,38 +72,28 @@
    "prev_close": 18.25,
    "change": 1.25,
    "pct": 6.8,
-   "volume": 6550200,
-   "value_billion": 124.96
-  },
-  {
-   "symbol": "VIX",
-   "exchange": "HOSE",
-   "close": 11.85,
-   "prev_close": 11.95,
-   "change": -0.1,
-   "pct": -0.8,
-   "volume": 10417200,
-   "value_billion": 124.8
-  },
-  {
-   "symbol": "PVS",
-   "exchange": "HNX",
-   "close": 27.4,
-   "prev_close": 26.5,
-   "change": 0.9,
-   "pct": 3.4,
-   "volume": 4438700,
-   "value_billion": 121.23
+   "volume": 6568900,
+   "value_billion": 125.33
   },
   {
    "symbol": "HDB",
    "exchange": "HOSE",
-   "close": 20.35,
+   "close": 20.25,
    "prev_close": 20.3,
-   "change": 0.05,
-   "pct": 0.2,
-   "volume": 5729300,
-   "value_billion": 115.9
+   "change": -0.05,
+   "pct": -0.2,
+   "volume": 6187500,
+   "value_billion": 125.21
+  },
+  {
+   "symbol": "PVS",
+   "exchange": "HNX",
+   "close": 27.5,
+   "prev_close": 26.5,
+   "change": 1.0,
+   "pct": 3.8,
+   "volume": 4539500,
+   "value_billion": 123.99
   },
   {
    "symbol": "SHB",
@@ -102,8 +102,8 @@
    "prev_close": 10.25,
    "change": 0.0,
    "pct": 0.0,
-   "volume": 11120100,
-   "value_billion": 114.25
+   "volume": 11344000,
+   "value_billion": 116.55
   },
   {
    "symbol": "VPI",
@@ -116,24 +116,34 @@
    "value_billion": 113.4
   },
   {
-   "symbol": "GEX",
-   "exchange": "HOSE",
-   "close": 18.8,
-   "prev_close": 19.0,
-   "change": -0.2,
-   "pct": -1.1,
-   "volume": 5591900,
-   "value_billion": 105.71
-  },
-  {
    "symbol": "HPG",
    "exchange": "HOSE",
    "close": 19.9,
    "prev_close": 19.9,
    "change": 0.0,
    "pct": 0.0,
-   "volume": 5273600,
-   "value_billion": 105.25
+   "volume": 5619600,
+   "value_billion": 112.13
+  },
+  {
+   "symbol": "GEX",
+   "exchange": "HOSE",
+   "close": 18.8,
+   "prev_close": 19.0,
+   "change": -0.2,
+   "pct": -1.1,
+   "volume": 5916900,
+   "value_billion": 111.82
+  },
+  {
+   "symbol": "PNJ",
+   "exchange": "HOSE",
+   "close": 14.0,
+   "prev_close": 14.8,
+   "change": -0.8,
+   "pct": -5.4,
+   "volume": 7779900,
+   "value_billion": 110.95
   },
   {
    "symbol": "TCB",
@@ -142,68 +152,8 @@
    "prev_close": 20.4,
    "change": -0.2,
    "pct": -1.0,
-   "volume": 5017800,
-   "value_billion": 102.16
-  },
-  {
-   "symbol": "PNJ",
-   "exchange": "HOSE",
-   "close": 14.1,
-   "prev_close": 14.8,
-   "change": -0.7,
-   "pct": -4.7,
-   "volume": 7018700,
-   "value_billion": 100.28
-  },
-  {
-   "symbol": "MBB",
-   "exchange": "HOSE",
-   "close": 18.0,
-   "prev_close": 18.05,
-   "change": -0.05,
-   "pct": -0.3,
-   "volume": 5127400,
-   "value_billion": 92.58
-  },
-  {
-   "symbol": "PVD",
-   "exchange": "HOSE",
-   "close": 16.2,
-   "prev_close": 15.65,
-   "change": 0.55,
-   "pct": 3.5,
-   "volume": 5566900,
-   "value_billion": 89.84
-  },
-  {
-   "symbol": "ACB",
-   "exchange": "HOSE",
-   "close": 19.9,
-   "prev_close": 19.5,
-   "change": 0.4,
-   "pct": 2.1,
-   "volume": 4432100,
-   "value_billion": 87.38
-  },
-  {
-   "symbol": "VHM",
-   "exchange": "HOSE",
-   "close": 56.1,
-   "prev_close": 55.7,
-   "change": 0.4,
-   "pct": 0.7,
-   "volume": 1535900,
-   "value_billion": 86.05
-  },
-  {
-   "symbol": "VJC",
-   "exchange": "HOSE",
-   "close": 133.7,
-   "prev_close": 134.0,
-   "change": -0.3,
-   "pct": -0.2,
-   "volume": 607400,
-   "value_billion": 80.83
+   "volume": 5300300,
+   "value_billion": 107.87
   },
   {
    "symbol": "SHS",
@@ -212,48 +162,98 @@
    "prev_close": 12.0,
    "change": 0.0,
    "pct": 0.0,
-   "volume": 6419800,
-   "value_billion": 77.06
+   "volume": 8897000,
+   "value_billion": 106.78
+  },
+  {
+   "symbol": "MBB",
+   "exchange": "HOSE",
+   "close": 17.95,
+   "prev_close": 18.05,
+   "change": -0.1,
+   "pct": -0.6,
+   "volume": 5422100,
+   "value_billion": 97.87
+  },
+  {
+   "symbol": "VHM",
+   "exchange": "HOSE",
+   "close": 55.9,
+   "prev_close": 55.7,
+   "change": 0.2,
+   "pct": 0.4,
+   "volume": 1637800,
+   "value_billion": 91.76
+  },
+  {
+   "symbol": "PVD",
+   "exchange": "HOSE",
+   "close": 16.15,
+   "prev_close": 15.65,
+   "change": 0.5,
+   "pct": 3.2,
+   "volume": 5619000,
+   "value_billion": 90.69
+  },
+  {
+   "symbol": "ACB",
+   "exchange": "HOSE",
+   "close": 19.9,
+   "prev_close": 19.5,
+   "change": 0.4,
+   "pct": 2.1,
+   "volume": 4581600,
+   "value_billion": 90.35
+  },
+  {
+   "symbol": "VJC",
+   "exchange": "HOSE",
+   "close": 133.2,
+   "prev_close": 134.0,
+   "change": -0.8,
+   "pct": -0.6,
+   "volume": 621600,
+   "value_billion": 82.73
   },
   {
    "symbol": "PLX",
    "exchange": "HOSE",
-   "close": 29.9,
+   "close": 29.85,
    "prev_close": 29.25,
-   "change": 0.65,
-   "pct": 2.2,
-   "volume": 2570600,
-   "value_billion": 76.7
+   "change": 0.6,
+   "pct": 2.1,
+   "volume": 2618300,
+   "value_billion": 78.12
   },
   {
    "symbol": "VNM",
    "exchange": "HOSE",
-   "close": 52.3,
+   "close": 52.2,
    "prev_close": 51.8,
-   "change": 0.5,
-   "pct": 1.0,
-   "volume": 1383300,
-   "value_billion": 72.91
+   "change": 0.4,
+   "pct": 0.8,
+   "volume": 1446500,
+   "value_billion": 76.2
   },
   {
    "symbol": "LPB",
    "exchange": "HOSE",
-   "close": 34.6,
+   "close": 34.55,
    "prev_close": 34.0,
-   "change": 0.6,
-   "pct": 1.8,
-   "volume": 2017700,
-   "value_billion": 70.32
+   "change": 0.55,
+   "pct": 1.6,
+   "volume": 2145100,
+   "value_billion": 74.73
   },
   {
    "symbol": "SSI",
    "exchange": "HOSE",
-   "close": 18.3,
+   "close": 18.35,
    "prev_close": 18.35,
-   "change": -0.05,
-   "pct": -0.3,
-   "volume": 3732600,
-   "value_billion": 68.61
+   "change": 0.0,
+   "pct": 0.0,
+   "volume": 3893500,
+   "value_billion": 71.56
   },
   {
    "symbol": "GEE",
@@ -262,18 +262,8 @@
    "prev_close": 63.9,
    "change": -1.1,
    "pct": -1.7,
-   "volume": 1069500,
-   "value_billion": 67.49
-  },
-  {
-   "symbol": "VIB",
-   "exchange": "HOSE",
-   "close": 13.25,
-   "prev_close": 13.0,
-   "change": 0.25,
-   "pct": 1.9,
-   "volume": 4947500,
-   "value_billion": 65.45
+   "volume": 1101100,
+   "value_billion": 69.47
   },
   {
    "symbol": "MSN",
@@ -282,8 +272,18 @@
    "prev_close": 66.0,
    "change": -0.2,
    "pct": -0.3,
-   "volume": 964600,
-   "value_billion": 63.59
+   "volume": 1013200,
+   "value_billion": 66.79
+  },
+  {
+   "symbol": "VIB",
+   "exchange": "HOSE",
+   "close": 13.2,
+   "prev_close": 13.0,
+   "change": 0.2,
+   "pct": 1.5,
+   "volume": 4995800,
+   "value_billion": 66.09
   },
   {
    "symbol": "BID",
@@ -292,18 +292,8 @@
    "prev_close": 24.4,
    "change": 0.35,
    "pct": 1.4,
-   "volume": 2546500,
-   "value_billion": 62.86
-  },
-  {
-   "symbol": "GAS",
-   "exchange": "HOSE",
-   "close": 72.3,
-   "prev_close": 70.3,
-   "change": 2.0,
-   "pct": 2.8,
-   "volume": 868500,
-   "value_billion": 62.59
+   "volume": 2639000,
+   "value_billion": 65.15
   },
   {
    "symbol": "MWG",
@@ -312,8 +302,28 @@
    "prev_close": 69.6,
    "change": -0.1,
    "pct": -0.1,
-   "volume": 871600,
-   "value_billion": 60.78
+   "volume": 929500,
+   "value_billion": 64.8
+  },
+  {
+   "symbol": "VPB",
+   "exchange": "HOSE",
+   "close": 19.85,
+   "prev_close": 19.95,
+   "change": -0.1,
+   "pct": -0.5,
+   "volume": 3200200,
+   "value_billion": 63.76
+  },
+  {
+   "symbol": "GAS",
+   "exchange": "HOSE",
+   "close": 72.1,
+   "prev_close": 70.3,
+   "change": 1.8,
+   "pct": 2.6,
+   "volume": 884500,
+   "value_billion": 63.75
   },
   {
    "symbol": "NAF",
@@ -328,32 +338,42 @@
   {
    "symbol": "VCI",
    "exchange": "HOSE",
-   "close": 17.4,
+   "close": 17.35,
    "prev_close": 17.45,
-   "change": -0.05,
-   "pct": -0.3,
-   "volume": 3260700,
-   "value_billion": 56.84
+   "change": -0.1,
+   "pct": -0.6,
+   "volume": 3366200,
+   "value_billion": 58.67
   },
   {
    "symbol": "EIB",
    "exchange": "HOSE",
-   "close": 15.0,
+   "close": 14.95,
    "prev_close": 15.2,
-   "change": -0.2,
-   "pct": -1.3,
-   "volume": 3563800,
-   "value_billion": 53.84
+   "change": -0.25,
+   "pct": -1.6,
+   "volume": 3756700,
+   "value_billion": 56.73
+  },
+  {
+   "symbol": "MSB",
+   "exchange": "HOSE",
+   "close": 15.8,
+   "prev_close": 15.75,
+   "change": 0.05,
+   "pct": 0.3,
+   "volume": 3371800,
+   "value_billion": 53.04
   },
   {
    "symbol": "CTG",
    "exchange": "HOSE",
-   "close": 29.65,
+   "close": 29.6,
    "prev_close": 29.6,
-   "change": 0.05,
-   "pct": 0.2,
-   "volume": 1657200,
-   "value_billion": 49.13
+   "change": 0.0,
+   "pct": 0.0,
+   "volume": 1771100,
+   "value_billion": 52.5
   },
   {
    "symbol": "VND",
@@ -362,18 +382,8 @@
    "prev_close": 13.3,
    "change": -0.1,
    "pct": -0.8,
-   "volume": 3497100,
-   "value_billion": 46.35
-  },
-  {
-   "symbol": "TPB",
-   "exchange": "HOSE",
-   "close": 12.1,
-   "prev_close": 12.15,
-   "change": -0.05,
-   "pct": -0.4,
-   "volume": 3678200,
-   "value_billion": 44.67
+   "volume": 3640900,
+   "value_billion": 48.24
   },
   {
    "symbol": "DXG",
@@ -382,78 +392,78 @@
    "prev_close": 10.05,
    "change": -0.15,
    "pct": -1.5,
-   "volume": 4307100,
-   "value_billion": 43.09
+   "volume": 4525300,
+   "value_billion": 45.25
   },
   {
-   "symbol": "MSB",
+   "symbol": "TPB",
    "exchange": "HOSE",
-   "close": 15.75,
-   "prev_close": 15.75,
-   "change": 0.0,
-   "pct": 0.0,
-   "volume": 2709700,
-   "value_billion": 42.6
-  },
-  {
-   "symbol": "NVB",
-   "exchange": "HNX",
-   "close": 18.5,
-   "prev_close": 18.5,
-   "change": 0.0,
-   "pct": 0.0,
-   "volume": 2340900,
-   "value_billion": 42.4
+   "close": 12.1,
+   "prev_close": 12.15,
+   "change": -0.05,
+   "pct": -0.4,
+   "volume": 3705400,
+   "value_billion": 45.0
   },
   {
    "symbol": "VSC",
    "exchange": "HOSE",
-   "close": 12.4,
+   "close": 12.35,
    "prev_close": 12.35,
-   "change": 0.05,
-   "pct": 0.4,
-   "volume": 3346500,
-   "value_billion": 41.39
+   "change": 0.0,
+   "pct": 0.0,
+   "volume": 3499300,
+   "value_billion": 43.28
   },
   {
-   "symbol": "VPB",
-   "exchange": "HOSE",
-   "close": 19.9,
-   "prev_close": 19.95,
-   "change": -0.05,
-   "pct": -0.3,
-   "volume": 2015900,
-   "value_billion": 40.24
+   "symbol": "NVB",
+   "exchange": "HNX",
+   "close": 18.4,
+   "prev_close": 18.5,
+   "change": -0.1,
+   "pct": -0.5,
+   "volume": 2380200,
+   "value_billion": 43.13
   },
   {
    "symbol": "STB",
    "exchange": "HOSE",
-   "close": 69.5,
+   "close": 69.4,
    "prev_close": 69.5,
-   "change": 0.0,
-   "pct": 0.0,
-   "volume": 578600,
-   "value_billion": 40.17
+   "change": -0.1,
+   "pct": -0.1,
+   "volume": 596600,
+   "value_billion": 41.42
   },
   {
    "symbol": "FRT",
    "exchange": "HOSE",
-   "close": 150.7,
+   "close": 150.5,
    "prev_close": 152.5,
-   "change": -1.8,
-   "pct": -1.2,
-   "volume": 247900,
-   "value_billion": 37.57
+   "change": -2.0,
+   "pct": -1.3,
+   "volume": 259700,
+   "value_billion": 39.34
+  },
+  {
+   "symbol": "KOS",
+   "exchange": "HOSE",
+   "close": 2.89,
+   "prev_close": 2.73,
+   "change": 0.16,
+   "pct": 5.9,
+   "volume": 13366900,
+   "value_billion": 38.47
   },
   {
    "symbol": "GVR",
    "exchange": "HOSE",
-   "close": 28.45,
+   "close": 28.3,
    "prev_close": 27.9,
-   "change": 0.55,
-   "pct": 2.0,
-   "volume": 1290100,
-   "value_billion": 36.42
+   "change": 0.4,
+   "pct": 1.4,
+   "volume": 1339500,
+   "value_billion": 37.82
   },
   {
    "symbol": "VPL",
@@ -462,8 +472,8 @@
    "prev_close": 92.3,
    "change": -0.4,
    "pct": -0.4,
-   "volume": 376000,
-   "value_billion": 34.6
+   "volume": 379600,
+   "value_billion": 34.93
   },
   {
    "symbol": "PDR",
@@ -472,38 +482,8 @@
    "prev_close": 10.3,
    "change": -0.15,
    "pct": -1.5,
-   "volume": 3319900,
-   "value_billion": 33.81
-  },
-  {
-   "symbol": "VCK",
-   "exchange": "HOSE",
-   "close": 25.2,
-   "prev_close": 25.15,
-   "change": 0.05,
-   "pct": 0.2,
-   "volume": 1314200,
-   "value_billion": 33.3
-  },
-  {
-   "symbol": "KOS",
-   "exchange": "HOSE",
-   "close": 2.92,
-   "prev_close": 2.73,
-   "change": 0.19,
-   "pct": 7.0,
-   "volume": 11502400,
-   "value_billion": 33.02
-  },
-  {
-   "symbol": "DPM",
-   "exchange": "HOSE",
-   "close": 17.6,
-   "prev_close": 17.45,
-   "change": 0.15,
-   "pct": 0.9,
-   "volume": 1811600,
-   "value_billion": 31.97
+   "volume": 3370600,
+   "value_billion": 34.33
   },
   {
    "symbol": "CII",
@@ -512,28 +492,48 @@
    "prev_close": 11.8,
    "change": -0.1,
    "pct": -0.8,
-   "volume": 2699100,
-   "value_billion": 31.77
+   "volume": 2870200,
+   "value_billion": 33.77
   },
   {
    "symbol": "TCX",
    "exchange": "HOSE",
-   "close": 27.55,
+   "close": 27.5,
    "prev_close": 27.5,
+   "change": 0.0,
+   "pct": 0.0,
+   "volume": 1218000,
+   "value_billion": 33.75
+  },
+  {
+   "symbol": "VCK",
+   "exchange": "HOSE",
+   "close": 25.25,
+   "prev_close": 25.15,
+   "change": 0.1,
+   "pct": 0.4,
+   "volume": 1325100,
+   "value_billion": 33.57
+  },
+  {
+   "symbol": "DPM",
+   "exchange": "HOSE",
+   "close": 17.5,
+   "prev_close": 17.45,
    "change": 0.05,
-   "pct": 0.2,
-   "volume": 1136900,
-   "value_billion": 31.52
+   "pct": 0.3,
+   "volume": 1898700,
+   "value_billion": 33.5
   },
   {
    "symbol": "SSB",
    "exchange": "HOSE",
-   "close": 15.15,
+   "close": 15.2,
    "prev_close": 15.05,
-   "change": 0.1,
-   "pct": 0.7,
-   "volume": 1785100,
-   "value_billion": 27.49
+   "change": 0.15,
+   "pct": 1.0,
+   "volume": 2010100,
+   "value_billion": 30.91
   },
   {
    "symbol": "POW",
@@ -542,48 +542,48 @@
    "prev_close": 12.85,
    "change": 0.05,
    "pct": 0.4,
-   "volume": 2101600,
-   "value_billion": 27.13
+   "volume": 2125100,
+   "value_billion": 27.43
   },
   {
    "symbol": "PET",
    "exchange": "HOSE",
-   "close": 52.5,
+   "close": 52.4,
    "prev_close": 53.8,
-   "change": -1.3,
-   "pct": -2.4,
-   "volume": 477700,
-   "value_billion": 25.59
-  },
-  {
-   "symbol": "HDG",
-   "exchange": "HOSE",
-   "close": 16.1,
-   "prev_close": 16.45,
-   "change": -0.35,
-   "pct": -2.1,
-   "volume": 1518000,
-   "value_billion": 24.71
+   "change": -1.4,
+   "pct": -2.6,
+   "volume": 483300,
+   "value_billion": 25.88
   },
   {
    "symbol": "NVL",
    "exchange": "HOSE",
-   "close": 9.95,
+   "close": 9.96,
    "prev_close": 10.0,
-   "change": -0.05,
-   "pct": -0.5,
-   "volume": 2467800,
-   "value_billion": 24.61
+   "change": -0.04,
+   "pct": -0.4,
+   "volume": 2546600,
+   "value_billion": 25.4
+  },
+  {
+   "symbol": "HDG",
+   "exchange": "HOSE",
+   "close": 16.05,
+   "prev_close": 16.45,
+   "change": -0.4,
+   "pct": -2.4,
+   "volume": 1551900,
+   "value_billion": 25.26
   },
   {
    "symbol": "DCM",
    "exchange": "HOSE",
-   "close": 28.55,
+   "close": 28.5,
    "prev_close": 28.45,
-   "change": 0.1,
-   "pct": 0.4,
-   "volume": 817700,
-   "value_billion": 23.44
+   "change": 0.05,
+   "pct": 0.2,
+   "volume": 879600,
+   "value_billion": 25.21
   },
   {
    "symbol": "VRE",
@@ -592,28 +592,8 @@
    "prev_close": 23.15,
    "change": -0.2,
    "pct": -0.9,
-   "volume": 1013100,
-   "value_billion": 23.3
-  },
-  {
-   "symbol": "DIG",
-   "exchange": "HOSE",
-   "close": 8.93,
-   "prev_close": 8.9,
-   "change": 0.03,
-   "pct": 0.3,
-   "volume": 2394100,
-   "value_billion": 21.46
-  },
-  {
-   "symbol": "HCM",
-   "exchange": "HOSE",
-   "close": 22.3,
-   "prev_close": 22.25,
-   "change": 0.05,
-   "pct": 0.2,
-   "volume": 934500,
-   "value_billion": 20.9
+   "volume": 1064500,
+   "value_billion": 24.48
   },
   {
    "symbol": "KDH",
@@ -622,58 +602,18 @@
    "prev_close": 13.15,
    "change": -0.05,
    "pct": -0.4,
-   "volume": 1557100,
-   "value_billion": 20.47
+   "volume": 1781500,
+   "value_billion": 23.41
   },
   {
-   "symbol": "DGC",
+   "symbol": "DIG",
    "exchange": "HOSE",
-   "close": 34.25,
-   "prev_close": 35.3,
-   "change": -1.05,
-   "pct": -3.0,
-   "volume": 574000,
-   "value_billion": 19.94
-  },
-  {
-   "symbol": "CEO",
-   "exchange": "HNX",
-   "close": 10.4,
-   "prev_close": 10.5,
-   "change": -0.1,
-   "pct": -1.0,
-   "volume": 1889900,
-   "value_billion": 19.74
-  },
-  {
-   "symbol": "VC3",
-   "exchange": "HNX",
-   "close": 23.1,
-   "prev_close": 23.1,
-   "change": 0.0,
-   "pct": 0.0,
-   "volume": 844600,
-   "value_billion": 19.51
-  },
-  {
-   "symbol": "AAS",
-   "exchange": "UPCOM",
-   "close": 11.5,
-   "prev_close": 12.3,
-   "change": -0.8,
-   "pct": -6.5,
-   "volume": 1634500,
-   "value_billion": 19.2
-  },
-  {
-   "symbol": "MCH",
-   "exchange": "HOSE",
-   "close": 117.5,
-   "prev_close": 116.0,
-   "change": 1.5,
-   "pct": 1.3,
-   "volume": 161600,
-   "value_billion": 19.1
+   "close": 8.91,
+   "prev_close": 8.9,
+   "change": 0.01,
+   "pct": 0.1,
+   "volume": 2499700,
+   "value_billion": 22.4
   },
   {
    "symbol": "IDC",
@@ -682,18 +622,48 @@
    "prev_close": 35.5,
    "change": -0.5,
    "pct": -1.4,
-   "volume": 538100,
-   "value_billion": 18.86
+   "volume": 606000,
+   "value_billion": 21.24
   },
   {
-   "symbol": "BVH",
+   "symbol": "HCM",
    "exchange": "HOSE",
-   "close": 53.3,
-   "prev_close": 52.5,
-   "change": 0.8,
-   "pct": 1.5,
-   "volume": 354800,
-   "value_billion": 18.85
+   "close": 22.3,
+   "prev_close": 22.25,
+   "change": 0.05,
+   "pct": 0.2,
+   "volume": 938600,
+   "value_billion": 20.99
+  },
+  {
+   "symbol": "CEO",
+   "exchange": "HNX",
+   "close": 10.4,
+   "prev_close": 10.5,
+   "change": -0.1,
+   "pct": -1.0,
+   "volume": 1959200,
+   "value_billion": 20.46
+  },
+  {
+   "symbol": "DGC",
+   "exchange": "HOSE",
+   "close": 34.4,
+   "prev_close": 35.3,
+   "change": -0.9,
+   "pct": -2.5,
+   "volume": 576600,
+   "value_billion": 20.03
+  },
+  {
+   "symbol": "AAS",
+   "exchange": "UPCOM",
+   "close": 11.5,
+   "prev_close": 12.3,
+   "change": -0.8,
+   "pct": -6.5,
+   "volume": 1688700,
+   "value_billion": 19.83
   },
   {
    "symbol": "MBS",
@@ -702,8 +672,48 @@
    "prev_close": 14.6,
    "change": -0.1,
    "pct": -0.7,
-   "volume": 1269700,
-   "value_billion": 18.48
+   "volume": 1347200,
+   "value_billion": 19.6
+  },
+  {
+   "symbol": "VC3",
+   "exchange": "HNX",
+   "close": 23.1,
+   "prev_close": 23.1,
+   "change": 0.0,
+   "pct": 0.0,
+   "volume": 845400,
+   "value_billion": 19.53
+  },
+  {
+   "symbol": "HSG",
+   "exchange": "HOSE",
+   "close": 9.95,
+   "prev_close": 9.91,
+   "change": 0.04,
+   "pct": 0.4,
+   "volume": 1932500,
+   "value_billion": 19.25
+  },
+  {
+   "symbol": "MCH",
+   "exchange": "HOSE",
+   "close": 117.3,
+   "prev_close": 116.0,
+   "change": 1.3,
+   "pct": 1.1,
+   "volume": 162600,
+   "value_billion": 19.22
+  },
+  {
+   "symbol": "BVH",
+   "exchange": "HOSE",
+   "close": 53.2,
+   "prev_close": 52.5,
+   "change": 0.7,
+   "pct": 1.3,
+   "volume": 358600,
+   "value_billion": 19.06
   },
   {
    "symbol": "PVP",
@@ -712,18 +722,8 @@
    "prev_close": 15.85,
    "change": 1.1,
    "pct": 6.9,
-   "volume": 1065600,
-   "value_billion": 17.76
-  },
-  {
-   "symbol": "HSG",
-   "exchange": "HOSE",
-   "close": 9.93,
-   "prev_close": 9.91,
-   "change": 0.02,
-   "pct": 0.2,
-   "volume": 1717900,
-   "value_billion": 17.12
+   "volume": 1079800,
+   "value_billion": 18.0
   },
   {
    "symbol": "BAF",
@@ -732,68 +732,28 @@
    "prev_close": 30.65,
    "change": -0.1,
    "pct": -0.3,
-   "volume": 540300,
-   "value_billion": 16.5
-  },
-  {
-   "symbol": "HAG",
-   "exchange": "HOSE",
-   "close": 13.55,
-   "prev_close": 13.65,
-   "change": -0.1,
-   "pct": -0.7,
-   "volume": 1203800,
-   "value_billion": 16.29
+   "volume": 585900,
+   "value_billion": 17.89
   },
   {
    "symbol": "GMD",
    "exchange": "HOSE",
-   "close": 49.35,
+   "close": 49.3,
    "prev_close": 49.65,
-   "change": -0.3,
-   "pct": -0.6,
-   "volume": 329200,
-   "value_billion": 16.26
+   "change": -0.35,
+   "pct": -0.7,
+   "volume": 343600,
+   "value_billion": 16.97
   },
   {
    "symbol": "ANV",
    "exchange": "HOSE",
-   "close": 17.5,
+   "close": 17.45,
    "prev_close": 17.75,
-   "change": -0.25,
-   "pct": -1.4,
-   "volume": 884100,
-   "value_billion": 15.59
-  },
-  {
-   "symbol": "MSR",
-   "exchange": "UPCOM",
-   "close": 50.5,
-   "prev_close": 51.6,
-   "change": -1.1,
-   "pct": -2.1,
-   "volume": 299600,
-   "value_billion": 15.25
-  },
-  {
-   "symbol": "OIL",
-   "exchange": "UPCOM",
-   "close": 11.1,
-   "prev_close": 10.8,
-   "change": 0.3,
-   "pct": 2.8,
-   "volume": 1312200,
-   "value_billion": 14.49
-  },
-  {
-   "symbol": "SBT",
-   "exchange": "HOSE",
-   "close": 21.2,
-   "prev_close": 21.4,
-   "change": -0.2,
-   "pct": -0.9,
-   "volume": 676700,
-   "value_billion": 14.38
+   "change": -0.3,
+   "pct": -1.7,
+   "volume": 947400,
+   "value_billion": 16.7
   },
   {
    "symbol": "LPS",
@@ -802,48 +762,38 @@
    "prev_close": 16.9,
    "change": 0.6,
    "pct": 3.6,
-   "volume": 822800,
-   "value_billion": 14.23
+   "volume": 951400,
+   "value_billion": 16.48
   },
   {
-   "symbol": "CTD",
+   "symbol": "HAG",
    "exchange": "HOSE",
-   "close": 67.1,
-   "prev_close": 67.6,
-   "change": -0.5,
-   "pct": -0.7,
-   "volume": 211000,
-   "value_billion": 14.19
+   "close": 13.5,
+   "prev_close": 13.65,
+   "change": -0.15,
+   "pct": -1.1,
+   "volume": 1211000,
+   "value_billion": 16.39
+  },
+  {
+   "symbol": "MSR",
+   "exchange": "UPCOM",
+   "close": 50.7,
+   "prev_close": 51.6,
+   "change": -0.9,
+   "pct": -1.7,
+   "volume": 306500,
+   "value_billion": 15.6
   },
   {
    "symbol": "CTS",
    "exchange": "HOSE",
-   "close": 20.95,
+   "close": 20.9,
    "prev_close": 21.1,
-   "change": -0.15,
-   "pct": -0.7,
-   "volume": 671600,
-   "value_billion": 14.16
-  },
-  {
-   "symbol": "PAN",
-   "exchange": "HOSE",
-   "close": 16.6,
-   "prev_close": 16.85,
-   "change": -0.25,
-   "pct": -1.5,
-   "volume": 783200,
-   "value_billion": 13.06
-  },
-  {
-   "symbol": "NLG",
-   "exchange": "HOSE",
-   "close": 18.85,
-   "prev_close": 19.0,
-   "change": -0.15,
-   "pct": -0.8,
-   "volume": 680700,
-   "value_billion": 12.86
+   "change": -0.2,
+   "pct": -0.9,
+   "volume": 729400,
+   "value_billion": 15.37
   },
   {
    "symbol": "TCH",
@@ -852,18 +802,68 @@
    "prev_close": 11.9,
    "change": -0.15,
    "pct": -1.3,
-   "volume": 1077700,
-   "value_billion": 12.79
+   "volume": 1278100,
+   "value_billion": 15.14
+  },
+  {
+   "symbol": "SBT",
+   "exchange": "HOSE",
+   "close": 21.2,
+   "prev_close": 21.4,
+   "change": -0.2,
+   "pct": -0.9,
+   "volume": 701700,
+   "value_billion": 14.91
+  },
+  {
+   "symbol": "OIL",
+   "exchange": "UPCOM",
+   "close": 11.1,
+   "prev_close": 10.8,
+   "change": 0.3,
+   "pct": 2.8,
+   "volume": 1342300,
+   "value_billion": 14.83
+  },
+  {
+   "symbol": "CTD",
+   "exchange": "HOSE",
+   "close": 67.1,
+   "prev_close": 67.6,
+   "change": -0.5,
+   "pct": -0.7,
+   "volume": 213800,
+   "value_billion": 14.38
+  },
+  {
+   "symbol": "NLG",
+   "exchange": "HOSE",
+   "close": 18.8,
+   "prev_close": 19.0,
+   "change": -0.2,
+   "pct": -1.1,
+   "volume": 711600,
+   "value_billion": 13.44
+  },
+  {
+   "symbol": "PAN",
+   "exchange": "HOSE",
+   "close": 16.6,
+   "prev_close": 16.85,
+   "change": -0.25,
+   "pct": -1.5,
+   "volume": 793200,
+   "value_billion": 13.23
   },
   {
    "symbol": "GEL",
    "exchange": "HOSE",
-   "close": 23.45,
+   "close": 23.4,
    "prev_close": 23.75,
-   "change": -0.3,
-   "pct": -1.3,
-   "volume": 504500,
-   "value_billion": 11.89
+   "change": -0.35,
+   "pct": -1.5,
+   "volume": 544600,
+   "value_billion": 12.83
   },
   {
    "symbol": "NAB",
@@ -872,40 +872,50 @@
    "prev_close": 12.45,
    "change": -0.15,
    "pct": -1.2,
-   "volume": 962700,
-   "value_billion": 11.88
-  },
-  {
-   "symbol": "HHP",
-   "exchange": "HOSE",
-   "close": 9.05,
-   "prev_close": 9.12,
-   "change": -0.07,
-   "pct": -0.8,
-   "volume": 1138900,
-   "value_billion": 10.43
+   "volume": 965300,
+   "value_billion": 11.91
   },
   {
    "symbol": "BSI",
    "exchange": "HOSE",
-   "close": 26.1,
+   "close": 26.15,
    "prev_close": 26.6,
-   "change": -0.5,
-   "pct": -1.9,
-   "volume": 392300,
-   "value_billion": 10.36
+   "change": -0.45,
+   "pct": -1.7,
+   "volume": 436900,
+   "value_billion": 11.53
+  },
+  {
+   "symbol": "DGW",
+   "exchange": "HOSE",
+   "close": 37.1,
+   "prev_close": 38.0,
+   "change": -0.9,
+   "pct": -2.4,
+   "volume": 289000,
+   "value_billion": 10.87
+  },
+  {
+   "symbol": "HHP",
+   "exchange": "HOSE",
+   "close": 9.04,
+   "prev_close": 9.12,
+   "change": -0.08,
+   "pct": -0.9,
+   "volume": 1172000,
+   "value_billion": 10.73
   },
   {
    "symbol": "PC1",
    "exchange": "HOSE",
-   "close": 17.45,
+   "close": 17.4,
    "prev_close": 17.45,
-   "change": 0.0,
-   "pct": 0.0,
-   "volume": 573900,
-   "value_billion": 10.04
+   "change": -0.05,
+   "pct": -0.3,
+   "volume": 576200,
+   "value_billion": 10.08
   }
  ],
  "sort_by": "value_billion_desc",
- "updated_at": "2026-12-18T13:40:06+07:00"
+ "updated_at": "2026-12-18T13:45:06+07:00"
 }
