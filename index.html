@@ -62,8 +62,12 @@
   #setupGrid { flex: 0 1 auto; min-height: 0; padding-bottom: 3.1cqw; }
   .setup2-grid { flex: 0 1 auto; max-height: 24vh; min-height: 0; }
   .setup-empty { grid-column: 1 / -1; color: #888; font-size: 1.9cqw; text-align: center; padding: 0.4cqw 0; }
-  .setup-cell { border: 1px solid #fff; border-radius: 4px; background: #BEBEBE; color: #000; font-weight: bold; font-size: 1.9cqw; text-align: center; height: 2.3vh; padding: 0 0.2cqw; display: flex; align-items: center; justify-content: center; line-height: 1.15; white-space: nowrap; overflow: hidden; cursor: pointer; }
-  .setup-cell.selected { outline: 2px solid #fff; outline-offset: -2px; }
+  /* No white border on Block 2 cells (Dat 2026-12-20) — the only
+     white border is the bold one on the symbol selected for the
+     Block 3 chart, in Setup 1 and Setup 2 alike. The 1px transparent
+     border keeps cell size identical to the selected state. */
+  .setup-cell { border: 1px solid transparent; border-radius: 4px; background: #BEBEBE; color: #000; font-weight: bold; font-size: 1.9cqw; text-align: center; height: 2.3vh; padding: 0 0.2cqw; display: flex; align-items: center; justify-content: center; line-height: 1.15; white-space: nowrap; overflow: hidden; cursor: pointer; }
+  .setup-cell.selected { border: 3px solid #fff; }
   .setup-cell .sym-wrap { position: relative; }
   .setup-cell .star { position: absolute; right: 100%; margin-right: 2px; top: 50%; transform: translateY(-50%); font-size: 1.9cqw; line-height: 1; }
   /* Setup 2 exit mark (Dat 2026-12-20): skull right of the symbol,
@@ -287,7 +291,7 @@ function renderSetup() {
   // Button labels carry the live counts so the filter is visible at a glance.
   document.getElementById('setupBtnAll').textContent = 'All (' + all.length + ')';
   document.getElementById('setupBtn10B').textContent = '10B (' + all.filter(it => it.v10b).length + ')';
-  const key = setupView + '|' + shown.map(it => it.symbol + ':' + it.group + ':' + (it.star ? '1' : '0')).join(',');
+  const key = setupView + '|' + selectedStock + '|' + shown.map(it => it.symbol + ':' + it.group + ':' + (it.star ? '1' : '0')).join(',');
   if (key === setupSyms) return; // unchanged — keep scroll position
   setupSyms = key;
   const grid = document.getElementById('setupGrid');
@@ -345,7 +349,7 @@ loadSetup();
 // is kept.
 let setup2Data = null;
 let setup2Key = null;
-const SETUP2_COLORS = {2: '#FF00FF', 1: '#00FF22', 0: '#FFCC00', '-1': '#00FFFF'};
+const SETUP2_COLORS = {2: '#FF00FF', 1: '#00FF22', 0: '#FFCC00', '-1': '#BEBEBE'};
 const SETUP2_STAR_COLORS = {2: '#FFCC00', 1: '#00008B', 0: '#522081', '-1': '#00008B'};
 function renderSetup2() {
   if (!setup2Data) return;
@@ -2207,6 +2211,10 @@ loadDkklSymbols();
 function showStockError(sym, msg) {
   selectedStock = sym;
   document.getElementById('stockTitle').value = sym;
+  // Keep the selected-cell border in sync (Dat 2026-12-20): a typed
+  // symbol outside Setup 1/2 leaves no white border anywhere.
+  if (typeof renderSetup === 'function') renderSetup();
+  if (typeof renderSetup2 === 'function') renderSetup2();
   ['stockinfo', 'tpinfo', 'ncinfo'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.textContent = msg;
