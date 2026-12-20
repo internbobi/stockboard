@@ -52,10 +52,15 @@
      1518-symbol list never stretches Block 1 / Block 2. */
   .setup { width: 33.33%; height: 100vh; container-type: inline-size; padding: 1.5cqw 1.2cqw; display: flex; flex-direction: column; }
   .setup-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 0.5cqw; overflow-y: auto; flex: 1; padding-bottom: 36px; align-content: start; grid-auto-rows: min-content; }
-  /* Setup 2 (Block 2 Layer 2, Dat 2026-12-20): second filter list below
-     Setup 1. Usually only a few symbols, so the grid takes its natural
-     height (capped, own scroll) and Setup 1 keeps the rest. */
-  .setup2-grid { flex: 0 1 auto; max-height: 24vh; }
+  /* Setup 2 (Block 2 Layer 2, Dat 2026-12-20): second filter list right
+     below the Setup 1 grid. Setup 1's grid takes its natural height
+     (shrinks + scrolls on short screens) instead of stretching, so
+     Setup 2 sits directly under it; the gap between the last Setup 1
+     row and the Setup 2 title matches the inter-layer gap in Block 3
+     (3.1cqw grid padding + 0.8cqw title margin = 3.9cqw). Setup 2's
+     grid is natural height capped at 24vh with its own scroll. */
+  #setupGrid { flex: 0 1 auto; min-height: 0; padding-bottom: 3.1cqw; }
+  .setup2-grid { flex: 0 1 auto; max-height: 24vh; min-height: 0; }
   .setup-empty { grid-column: 1 / -1; color: #888; font-size: 1.9cqw; text-align: center; padding: 0.4cqw 0; }
   .setup-cell { border: 1px solid #fff; border-radius: 4px; background: #BEBEBE; color: #000; font-weight: bold; font-size: 1.9cqw; text-align: center; height: 2.3vh; padding: 0 0.2cqw; display: flex; align-items: center; justify-content: center; line-height: 1.15; white-space: nowrap; overflow: hidden; cursor: pointer; }
   .setup-cell.selected { outline: 2px solid #fff; outline-offset: -2px; }
@@ -328,19 +333,24 @@ function loadSetup() {
 }
 loadSetup();
 // ---- Block 2 Layer 2 (Setup 2): second filter list below Setup 1 ----
-// setup2.json: symbols passing the Setup 2 filter (computed server-side),
-// in rank order; star = new vs the previous session, same convention as
-// Setup 1. Reloaded every 30s; re-rendered only when the list or the
-// selected symbol changes, so scroll position is kept.
+// setup2.json: symbols currently on the Setup 2 board (computed
+// server-side), already in display order; each item carries a color
+// code c mapped to the board palette below, and star = new on the
+// board vs the previous session. Star colors follow the Setup 1
+// convention per cell color. Reloaded every 30s; re-rendered only
+// when the list or the selected symbol changes, so scroll position
+// is kept.
 let setup2Data = null;
 let setup2Key = null;
+const SETUP2_COLORS = {2: '#FF00FF', 1: '#00FF22', 0: '#FFCC00'};
+const SETUP2_STAR_COLORS = {2: '#FFCC00', 1: '#00008B', 0: '#522081'};
 function renderSetup2() {
   if (!setup2Data) return;
   document.getElementById('setup2Title').textContent =
     'Setup 2 - ' + fmtDate(setup2Data.date);
   const items = setup2Data.items || [];
   const key = selectedStock + '|' +
-    items.map(it => it.symbol + ':' + (it.star ? '1' : '0')).join(',');
+    items.map(it => it.symbol + ':' + it.c + ':' + (it.star ? '1' : '0')).join(',');
   if (key === setup2Key) return;
   setup2Key = key;
   const grid = document.getElementById('setup2Grid');
@@ -355,9 +365,10 @@ function renderSetup2() {
   items.forEach(it => {
     const d = document.createElement('div');
     d.className = 'setup-cell' + (it.symbol === selectedStock ? ' selected' : '');
-    d.style.background = '#FF00FF';
+    d.style.background = SETUP2_COLORS[it.c] || '#BEBEBE';
     if (it.star) {
-      d.innerHTML = '<span class="sym-wrap"><span class="star" style="color:#FFCC00">★</span>' + it.symbol + '</span>';
+      d.innerHTML = '<span class="sym-wrap"><span class="star" style="color:' +
+        (SETUP2_STAR_COLORS[it.c] || '#FFCC00') + '">★</span>' + it.symbol + '</span>';
     } else {
       d.textContent = it.symbol;
     }
