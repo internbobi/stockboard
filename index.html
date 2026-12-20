@@ -70,9 +70,9 @@
   .setup-cell.selected { border: 3px solid #fff; }
   .setup-cell .sym-wrap { position: relative; }
   .setup-cell .star { position: absolute; right: 100%; margin-right: 2px; top: 50%; transform: translateY(-50%); font-size: 1.9cqw; line-height: 1; }
-  /* Setup 2 exit mark (Dat 2026-12-20): skull right of the symbol,
+  /* Setup 2 exit mark (Dat 2026-12-20): bold circled-cross right of the symbol,
      mirror of the star on the left. */
-  .setup-cell .skull { position: absolute; left: 100%; margin-left: 2px; top: 50%; transform: translateY(-50%); font-size: 1.9cqw; line-height: 1; }
+  .setup-cell .skull { position: absolute; left: 100%; margin-left: 2px; top: 50%; transform: translateY(-50%); font-size: 1.9cqw; line-height: 1; font-weight: bold; }
   /* All / 10B toggle (Dat 2026-11-19): switches the same panel between the
      full Top 30% ("All") and the 10B subset (same cells, colors, stars —
      only fewer symbols). */
@@ -387,7 +387,7 @@ function renderSetup2() {
       d.innerHTML = '<span class="sym-wrap">' +
         (it.star ? '<span class="star" style="color:' + markColor + '">★</span>' : '') +
         it.symbol +
-        (it.skull ? '<span class="skull" style="color:' + markColor + '">☠</span>' : '') +
+        (it.skull ? '<span class="skull" style="color:' + markColor + '">⊗</span>' : '') +
         '</span>';
     } else {
       d.textContent = it.symbol;
