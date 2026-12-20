@@ -176,6 +176,7 @@
 <div class="setup-toggle"><button id="setupBtnAll" class="on">All</button><button id="setupBtn10B">10B</button></div>
 <div class="setup-grid" id="setupGrid"></div>
 <h1 id="setup2Title">Setup 2</h1>
+<div class="setup-toggle"><button id="setup2BtnAll" class="on">All</button><button id="setup2Btn10B">10B</button></div>
 <div class="setup-grid setup2-grid" id="setup2Grid"></div>
 </div>
 <div class="stock" id="b3">
@@ -349,14 +350,21 @@ loadSetup();
 // is kept.
 let setup2Data = null;
 let setup2Key = null;
+// All / 10B toggle for Setup 2 (Dat 2026-12-20), same as Setup 1:
+// "10B" shows only the symbols the server flagged v10b. Independent
+// of the Setup 1 toggle; survives the 30s reloads.
+let setup2View = 'all'; // 'all' or '10b'
 const SETUP2_COLORS = {2: '#FF00FF', 1: '#00FF22', 0: '#FFCC00', '-1': '#BEBEBE'};
 const SETUP2_STAR_COLORS = {2: '#FFCC00', 1: '#00008B', 0: '#522081', '-1': '#00008B'};
 function renderSetup2() {
   if (!setup2Data) return;
   document.getElementById('setup2Title').textContent =
     'Setup 2 - ' + fmtDate(setup2Data.date);
-  const items = setup2Data.items || [];
-  const key = selectedStock + '|' +
+  const all = setup2Data.items || [];
+  const items = setup2View === '10b' ? all.filter(it => it.v10b) : all;
+  document.getElementById('setup2BtnAll').textContent = 'All (' + all.length + ')';
+  document.getElementById('setup2Btn10B').textContent = '10B (' + all.filter(it => it.v10b).length + ')';
+  const key = setup2View + '|' + selectedStock + '|' +
     items.map(it => it.symbol + ':' + it.c + ':' + (it.star ? '1' : '0') +
       ':' + (it.skull ? '1' : '0')).join(',');
   if (key === setup2Key) return;
@@ -389,6 +397,14 @@ function renderSetup2() {
   });
   grid.scrollTop = st;
 }
+function setSetup2View(v) {
+  setup2View = v;
+  document.getElementById('setup2BtnAll').classList.toggle('on', v === 'all');
+  document.getElementById('setup2Btn10B').classList.toggle('on', v === '10b');
+  renderSetup2();
+}
+document.getElementById('setup2BtnAll').onclick = () => setSetup2View('all');
+document.getElementById('setup2Btn10B').onclick = () => setSetup2View('10b');
 function loadSetup2() {
   fetch('setup2.json?t=' + Date.now()).then(r => {
     if (!r.ok) throw new Error('Không tải được setup2.json');
