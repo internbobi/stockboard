@@ -212,6 +212,8 @@
 <canvas id="ncvolchart" class="stock-sub"></canvas>
 <div id="ncsintstrinfo" class="stockinfo">Đang tải dữ liệu…</div>
 <canvas id="ncsintstrchart" class="stock-sub"></canvas>
+<div id="nclintstrinfo" class="stockinfo">Đang tải dữ liệu…</div>
+<canvas id="nclintstrchart" class="stock-sub"></canvas>
 </div>
 </div>
 <div id="countdown"></div>
@@ -1491,6 +1493,7 @@ let stockOHLC = null;   // stock_ohlc.json: {symbol: {dates, opens, highs, lows,
 let scoreHistory = null; // score_history.json: {symbol: {dates, score, group}}
 let scoreLongHistory = null; // score_long_history.json: same structure
 let sintstrHistory = null; // sintstr_history.json: {symbol: {dates, value, dot, arrow}} (Noi cong Layer 3)
+let lintstrHistory = null; // lintstr_history.json: {symbol: {dates, value}} (Noi cong Layer 4)
 let momentumHistory = null; // momentum_history.json: {symbol: {dates, rsi, green, vol_ma20}} (Momentum + volume MA)
 // Block 3 active tab (Dat 2026-11-21): 'sucmanh' (default), 'thanphap',
 // 'sinhkhi', 'noicong. All tabs show the selected symbol's data.
@@ -1801,6 +1804,15 @@ function drawStockChart() {
     const ncSintStrInfo = document.getElementById('ncsintstrinfo');
     if (ncSintStrInfo && latestSintStr != null) {
       ncSintStrInfo.textContent = 'S_IntStr: ' + latestSintStr.toFixed(2);
+    }
+    // Layer 4: L_IntStr (Dat 2026-12-20), drawn exactly like Layer 3.
+    // Its data file carries values only (no dot codes), so every dot
+    // falls back to white — Dat's temporary coloring — with the white
+    // line and red zero line from the shared draw function.
+    const latestLintStr = drawSintStrLayer('nclintstrchart', lintstrHistory);
+    const ncLintStrInfo = document.getElementById('nclintstrinfo');
+    if (ncLintStrInfo && latestLintStr != null) {
+      ncLintStrInfo.textContent = 'L_IntStr: ' + latestLintStr.toFixed(2);
     }
     return;
   }
@@ -2197,7 +2209,8 @@ function attachB3Hover(canvasId) {
   cv.addEventListener('mouseleave', () => clearB3Hover());
 }
 ['stockchart', 'stockvolchart', 'stockrsichart', 'stockscorechart', 'stockscorelongchart',
- 'tpchart', 'tpvolchart', 'ncchart', 'ncvolchart', 'ncsintstrchart'].forEach(attachB3Hover);
+ 'tpchart', 'tpvolchart', 'ncchart', 'ncvolchart', 'ncsintstrchart',
+ 'nclintstrchart'].forEach(attachB3Hover);
 function selectStock(sym) {
   selectedStock = sym;
   b3Hover = null; // new symbol — clear the hover
@@ -2236,13 +2249,13 @@ function showStockError(sym, msg) {
     if (el) el.textContent = msg;
   });
   ['stockvolinfo', 'stockrsiinfo', 'stockscoreinfo', 'stockscorelonginfo',
-   'tpvolinfo', 'ncvolinfo', 'ncsintstrinfo'].forEach(id => {
+   'tpvolinfo', 'ncvolinfo', 'ncsintstrinfo', 'nclintstrinfo'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.textContent = '';
   });
   ['stockchart', 'stockvolchart', 'stockrsichart', 'stockscorechart',
    'stockscorelongchart', 'tpchart', 'tpvolchart', 'ncchart', 'ncvolchart',
-   'ncsintstrchart'].forEach(id => {
+   'ncsintstrchart', 'nclintstrchart'].forEach(id => {
     const cv = document.getElementById(id);
     if (cv) cv.getContext('2d').clearRect(0, 0, cv.width, cv.height);
   });
@@ -2372,6 +2385,19 @@ function loadSintStrData() {
   });
 }
 loadSintStrData();
+// L_IntStr history (Noi cong Layer 4), loaded once like S_IntStr.
+function loadLintStrData() {
+  fetch('lintstr_history.json?t=' + Date.now()).then(r => {
+    if (!r.ok) throw new Error('Không tải được lintstr_history.json');
+    return r.json();
+  }).then(data => {
+    lintstrHistory = data;
+    if (selectedStock) drawStockChart();
+  }).catch(e => {
+    console.warn('L_IntStr history not loaded: ' + e.message);
+  });
+}
+loadLintStrData();
 function loadMomentumData() {
   fetch('momentum_history.json?t=' + Date.now()).then(r => {
     if (!r.ok) throw new Error('Không tải được momentum_history.json');
