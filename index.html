@@ -178,6 +178,9 @@
 <h1 id="setup2Title">Setup 2</h1>
 <div class="setup-toggle"><button id="setup2BtnAll" class="on">All</button><button id="setup2Btn10B">10B</button></div>
 <div class="setup-grid setup2-grid" id="setup2Grid"></div>
+<h1 id="setup3Title">Setup 3</h1>
+<div class="setup-toggle"><button id="setup3BtnAll" class="on">All</button><button id="setup3Btn10B">10B</button></div>
+<div class="setup-grid setup2-grid" id="setup3Grid"></div>
 </div>
 <div class="stock" id="b3">
 <input id="stockTitle" type="text" placeholder="Chọn mã ở Block 2" maxlength="10" autocomplete="off" spellcheck="false">
@@ -253,7 +256,8 @@ function refreshAll() {
   loadData();
   loadSetup();
   loadSetup2();
-  if (typeof loadDkklSymbols === 'function') loadDkklSymbols();
+
+  loadSetup3();  if (typeof loadDkklSymbols === 'function') loadDkklSymbols();
   // Block 2 layers: re-fetch so the 5 layers update every 5 min.
   // BUG (Dat, 2026-11-12): the Block 2 JSONs were only loaded once on
   // page load, so the countdown counted down but the 5 layers never
@@ -419,6 +423,74 @@ function loadSetup2() {
   });
 }
 loadSetup2();
+// Setup 3 (Block 2 Layer 3, Dat 2026-12-20): same state-list display
+// as Setup 2 — sorted server-side, cell color code c, star = entered
+// today, bold circled-cross = exit decided at the close, All/10B
+// toggle on the server v10b flag. Values only; no criteria here.
+let setup3Data = null;
+let setup3Key = null;
+let setup3View = 'all'; // 'all' or '10b'
+function renderSetup3() {
+  if (!setup3Data) return;
+  document.getElementById('setup3Title').textContent =
+    'Setup 3 - ' + fmtDate(setup3Data.date);
+  const all = setup3Data.items || [];
+  const items = setup3View === '10b' ? all.filter(it => it.v10b) : all;
+  document.getElementById('setup3BtnAll').textContent = 'All (' + all.length + ')';
+  document.getElementById('setup3Btn10B').textContent = '10B (' + all.filter(it => it.v10b).length + ')';
+  const key = setup3View + '|' + selectedStock + '|' +
+    items.map(it => it.symbol + ':' + it.c + ':' + (it.star ? '1' : '0') +
+      ':' + (it.skull ? '1' : '0')).join(',');
+  if (key === setup3Key) return;
+  setup3Key = key;
+  const grid = document.getElementById('setup3Grid');
+  const st = grid.scrollTop;
+  grid.innerHTML = '';
+  if (!items.length) {
+    const d = document.createElement('div');
+    d.className = 'setup-empty';
+    d.textContent = 'Không có mã nào';
+    grid.appendChild(d);
+  }
+  items.forEach(it => {
+    const d = document.createElement('div');
+    d.className = 'setup-cell' + (it.symbol === selectedStock ? ' selected' : '');
+    d.style.background = SETUP2_COLORS[it.c] || '#BEBEBE';
+    if (it.star || it.skull) {
+      const markColor = SETUP2_STAR_COLORS[it.c] || '#FFCC00';
+      d.innerHTML = '<span class="sym-wrap">' +
+        (it.star ? '<span class="star" style="color:' + markColor + '">★</span>' : '') +
+        it.symbol +
+        (it.skull ? '<span class="skull" style="color:' + markColor + '">⊗</span>' : '') +
+        '</span>';
+    } else {
+      d.textContent = it.symbol;
+    }
+    d.onclick = () => selectStock(it.symbol);
+    grid.appendChild(d);
+  });
+  grid.scrollTop = st;
+}
+function setSetup3View(v) {
+  setup3View = v;
+  document.getElementById('setup3BtnAll').classList.toggle('on', v === 'all');
+  document.getElementById('setup3Btn10B').classList.toggle('on', v === '10b');
+  renderSetup3();
+}
+document.getElementById('setup3BtnAll').onclick = () => setSetup3View('all');
+document.getElementById('setup3Btn10B').onclick = () => setSetup3View('10b');
+function loadSetup3() {
+  fetch('setup3.json?t=' + Date.now()).then(r => {
+    if (!r.ok) throw new Error('Không tải được setup3.json');
+    return r.json();
+  }).then(data => {
+    setup3Data = data;
+    renderSetup3();
+  }).catch(e => {
+    document.getElementById('setup3Grid').textContent = 'Chưa có dữ liệu: ' + e.message;
+  });
+}
+loadSetup3();
 function nextRefreshDate(now) {
   const day = now.getDay();
   if (day === 0 || day === 6) return null;
@@ -2218,6 +2290,7 @@ function selectStock(sym) {
   if (stockOHLC) drawStockChart();
   if (typeof renderSetup === 'function') renderSetup();
   if (typeof renderSetup2 === 'function') renderSetup2();
+  if (typeof renderSetup3 === 'function') renderSetup3();
 }
 // Today's DKKL list (dkkl_symbols.json, refreshed every 30s with the
 // rest of the page): used only to tell a typed symbol that is in the
@@ -2244,6 +2317,7 @@ function showStockError(sym, msg) {
   // symbol outside Setup 1/2 leaves no white border anywhere.
   if (typeof renderSetup === 'function') renderSetup();
   if (typeof renderSetup2 === 'function') renderSetup2();
+  if (typeof renderSetup3 === 'function') renderSetup3();
   ['stockinfo', 'tpinfo', 'ncinfo'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.textContent = msg;
