@@ -2,7 +2,7 @@
  "date": "2026-12-21",
  "count": 40,
  "source": "Setup 2",
- "updated_at": "2026-12-21T13:40:10+07:00",
+ "updated_at": "2026-12-21T13:45:11+07:00",
  "items": [
   {
    "symbol": "KLB",
@@ -33,15 +33,15 @@
    "v10b": false
   },
   {
-   "symbol": "SGB",
-   "star": false,
+   "symbol": "THD",
+   "star": true,
    "c": 1,
    "skull": false,
    "v10b": false
   },
   {
-   "symbol": "THD",
-   "star": true,
+   "symbol": "SGB",
+   "star": false,
    "c": 1,
    "skull": false,
    "v10b": false
@@ -75,11 +75,11 @@
    "v10b": false
   },
   {
-   "symbol": "NVB",
+   "symbol": "AMS",
    "star": false,
    "c": 0,
    "skull": false,
-   "v10b": true
+   "v10b": false
   },
   {
    "symbol": "L14",
@@ -89,8 +89,8 @@
    "v10b": false
   },
   {
-   "symbol": "AMS",
-   "star": false,
+   "symbol": "AMV",
+   "star": true,
    "c": 0,
    "skull": false,
    "v10b": false
@@ -110,16 +110,23 @@
    "v10b": true
   },
   {
-   "symbol": "BFC",
+   "symbol": "NVB",
    "star": false,
    "c": 0,
    "skull": false,
-   "v10b": false
+   "v10b": true
   },
   {
    "symbol": "TSC",
    "star": true,
    "c": 0,
+   "skull": false,
+   "v10b": false
+  },
+  {
+   "symbol": "BFC",
+   "star": false,
+   "c": -1,
    "skull": false,
    "v10b": false
   },
@@ -138,14 +145,14 @@
    "v10b": false
   },
   {
-   "symbol": "DLG",
+   "symbol": "CAT",
    "star": false,
    "c": -1,
    "skull": false,
    "v10b": false
   },
   {
-   "symbol": "CAT",
+   "symbol": "DLG",
    "star": false,
    "c": -1,
    "skull": false,
@@ -187,13 +194,6 @@
    "v10b": false
   },
   {
-   "symbol": "PV2",
-   "star": false,
-   "c": -1,
-   "skull": false,
-   "v10b": false
-  },
-  {
    "symbol": "NTP",
    "star": false,
    "c": -1,
@@ -208,13 +208,6 @@
    "v10b": true
   },
   {
-   "symbol": "MSB",
-   "star": false,
-   "c": -1,
-   "skull": false,
-   "v10b": true
-  },
-  {
    "symbol": "TIN",
    "star": false,
    "c": -1,
@@ -222,11 +215,11 @@
    "v10b": false
   },
   {
-   "symbol": "AMV",
-   "star": true,
+   "symbol": "MSB",
+   "star": false,
    "c": -1,
    "skull": false,
-   "v10b": false
+   "v10b": true
   },
   {
    "symbol": "SBG",
@@ -265,6 +258,13 @@
   },
   {
    "symbol": "CLI",
+   "star": false,
+   "c": -1,
+   "skull": false,
+   "v10b": false
+  },
+  {
+   "symbol": "PV2",
    "star": false,
    "c": -1,
    "skull": false,
