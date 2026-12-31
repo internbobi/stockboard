@@ -1,10 +1,30 @@
 {
  "date": "2026-12-31",
  "source": "vnstock 4.x KBS (live price board)",
- "count_filtered": 1,
+ "count_filtered": 4,
  "count_total_symbols": 1517,
  "failed_symbols": 652,
  "items": [
+  {
+   "symbol": "SHB",
+   "exchange": "HOSE",
+   "close": 9.21,
+   "prev_close": 9.23,
+   "change": -0.02,
+   "pct": -0.2,
+   "volume": 1574600,
+   "value_billion": 14.5
+  },
+  {
+   "symbol": "VIX",
+   "exchange": "HOSE",
+   "close": 10.5,
+   "prev_close": 10.5,
+   "change": 0.0,
+   "pct": 0.0,
+   "volume": 1239400,
+   "value_billion": 12.92
+  },
   {
    "symbol": "HDB",
    "exchange": "HOSE",
@@ -12,10 +32,20 @@
    "prev_close": 20.5,
    "change": 0.15,
    "pct": 0.7,
-   "volume": 491300,
-   "value_billion": 10.15
+   "volume": 522400,
+   "value_billion": 10.79
+  },
+  {
+   "symbol": "VHM",
+   "exchange": "HOSE",
+   "close": 49.05,
+   "prev_close": 48.6,
+   "change": 0.45,
+   "pct": 0.9,
+   "volume": 206700,
+   "value_billion": 10.14
   }
  ],
  "sort_by": "value_billion_desc",
- "updated_at": "2026-12-31T09:15:04+07:00"
+ "updated_at": "2026-12-31T09:20:03+07:00"
 }
